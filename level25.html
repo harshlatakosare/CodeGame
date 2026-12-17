@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 25</title>
+
+<script src="game.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    background: #17243a;
+    color: #00ff66;
+    text-align: center;
+    padding: 18px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.game-container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.game-area {
+    flex: 1;
+}
+
+.editor-area {
+    flex: 1;
+    background: #1b263b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2,
+h3 {
+    color: #00ff66;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    background: #17243a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.info-box {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+pre {
+    background: #0b1220;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.mission {
+    border-left: 5px solid #00ff66;
+    padding-left: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 300px;
+    background: #0b1220;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.run-btn {
+    background: #20c997;
+    color: white;
+}
+
+.reset-btn {
+    background: #ffb703;
+    color: black;
+}
+
+.hint-btn {
+    background: #457b9d;
+    color: white;
+}
+
+.next-btn {
+    background: #00ff66;
+    color: black;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.output {
+    background: #0b1220;
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 80px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+
+.explanation {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 18px;
+    border-left: 5px solid #00ff66;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#hint {
+    display: none;
+    background: #17243a;
+    border-left: 5px solid #457b9d;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+#nextBtn {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .game-container {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    CODE GAME — LEVEL 25 🔥
+</header>
+
+<div class="game-container">
+
+    <!-- LEFT SIDE -->
+    <div class="game-area">
+
+        <div class="status">
+            <span>Score: <span id="score">0</span> / 10</span>
+            <span>Challenge: <span id="challengeNumber">1</span> / 5</span>
+        </div>
+
+        <div class="info-box">
+
+            <h2>LEVEL 25 — *args & **kwargs 🔥</h2>
+
+            <h3>Concept</h3>
+
+            <p>
+                Sometimes we do not know in advance how many arguments
+                a function will receive.
+            </p>
+
+            <p>
+                Python provides <b>*args</b> and <b>**kwargs</b> to handle
+                a variable number of arguments.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>📚 Learn</h3>
+
+            <p><b>1. *args</b></p>
+
+<pre>
+def show(*args):
+    print(args)
+
+show(10, 20, 30)
+</pre>
+
+            <p>
+                <b>*args</b> allows a function to receive multiple
+                positional arguments.
+            </p>
+
+            <p><b>2. Using *args</b></p>
+
+<pre>
+def display(*items):
+
+    for item in items:
+        print(item)
+</pre>
+
+            <p>
+                The values received through <b>*args</b> can be
+                processed inside the function.
+            </p>
+
+            <p><b>3. **kwargs</b></p>
+
+<pre>
+def details(**data):
+    print(data)
+
+details(name="Aman", age=20)
+</pre>
+
+            <p>
+                <b>**kwargs</b> allows a function to receive multiple
+                keyword arguments.
+            </p>
+
+            <p><b>4. Accessing kwargs</b></p>
+
+<pre>
+def details(**data):
+
+    for key, value in data.items():
+        print(key, value)
+</pre>
+
+            <p>
+                The keyword arguments can be accessed using
+                keys and values.
+            </p>
+
+            <p><b>5. Using Both</b></p>
+
+<pre>
+def information(*args, **kwargs):
+    print(args)
+    print(kwargs)
+</pre>
+
+            <p>
+                A function can receive both positional and keyword
+                arguments.
+            </p>
+
+        </div>
+
+        <div class="info-box mission">
+
+            <h3>🎯 Mission</h3>
+
+            <p id="missionText">
+                Use *args or **kwargs according to the challenge.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>💡 Remember</h3>
+
+            <ul>
+                <li><b>*args</b> handles multiple positional arguments.</li>
+                <li><b>**kwargs</b> handles multiple keyword arguments.</li>
+                <li>Inside a function, <b>args</b> behaves like a tuple.</li>
+                <li>Inside a function, <b>kwargs</b> behaves like a dictionary.</li>
+                <li>Both can be used in the same function.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="editor-area">
+
+        <h2>💻 Write Your Python Code</h2>
+
+        <textarea id="codeEditor"
+placeholder="Write your Python code here..."></textarea>
+
+        <div>
+
+            <button class="run-btn" onclick="runCode()">
+                ▶ Run Code
+            </button>
+
+            <button class="reset-btn" onclick="resetCode()">
+                ↻ Reset
+            </button>
+
+            <button class="hint-btn" onclick="showHint()">
+                💡 Hint
+            </button>
+
+        </div>
+
+        <div id="hint"></div>
+
+        <div id="output" class="output">
+            Output will appear here...
+        </div>
+
+        <div id="message"></div>
+
+        <div id="explanation" class="explanation"></div>
+
+        <button id="nextBtn" class="next-btn" onclick="nextChallenge()">
+            Next Challenge →
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const challenges = [
+
+    {
+        question: "Create a function using *args that receives 10, 20 and 30 and prints them.",
+
+        answer: `def show(*args):
+
+    print(args)
+
+show(10, 20, 30)`,
+
+        output: `(10, 20, 30)`,
+
+        hint: "Define a function with *args and print args. Then call the function with three numbers.",
+
+        explanation: "*args collects multiple positional arguments into one tuple."
+    },
+
+
+    {
+        question: "Create a function using *args that calculates the sum of 10, 20 and 30.",
+
+        answer: `def total(*args):
+
+    result = 0
+
+    for number in args:
+        result = result + number
+
+    print(result)
+
+total(10, 20, 30)`,
+
+        output: `60`,
+
+        hint: "Use *args to receive the numbers. Start a result variable at 0 and add every number from args.",
+
+        explanation: "The function receives all numbers through *args and adds them one by one."
+    },
+
+
+    {
+        question: "Create a function using **kwargs to display the student name and age.",
+
+        answer: `def student(**kwargs):
+
+    print(kwargs)
+
+student(name="Harsh", age=20)`,
+
+        output: `{'name': 'Harsh', 'age': 20}`,
+
+        hint: "Define a function with **kwargs and call it using name and age as keyword arguments.",
+
+        explanation: "**kwargs collects keyword arguments into a dictionary."
+    },
+
+
+    {
+        question: "Create a function using *args that finds the largest number from 10, 25, 15 and 30.",
+
+        answer: `def largest(*args):
+
+    result = args[0]
+
+    for number in args:
+
+        if number > result:
+            result = number
+
+    print(result)
+
+largest(10, 25, 15, 30)`,
+
+        output: `30`,
+
+        hint: "Receive the numbers using *args. Store the first value as the current largest and compare the remaining values.",
+
+        explanation: "*args allows the function to work with any number of positional values."
+    },
+
+
+    {
+        question: "Create a function using both *args and **kwargs. Pass 10 and 20 as args and name='Harsh', course='Python' as kwargs, then print both.",
+
+        answer: `def information(*args, **kwargs):
+
+    print(args)
+    print(kwargs)
+
+information(10, 20, name="Harsh", course="Python")`,
+
+        output: `(10, 20)
+{'name': 'Harsh', 'course': 'Python'}`,
+
+        hint: "Define one function with *args and **kwargs. Pass positional values first and keyword values after them.",
+
+        explanation: "The function stores positional arguments in args and keyword arguments in kwargs."
+    }
+
+];
+
+
+let currentChallenge = 0;
+let score = 0;
+
+
+function normalizeCode(code) {
+
+    return code
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .trim()
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n")
+        .trim();
+
+}
+
+
+function loadChallenge() {
+
+    const challenge = challenges[currentChallenge];
+
+    document.getElementById("challengeNumber").textContent =
+        currentChallenge + 1;
+
+    document.getElementById("score").textContent =
+        score;
+
+    document.getElementById("missionText").textContent =
+        challenge.question;
+
+    document.getElementById("codeEditor").value =
+        "";
+
+    document.getElementById("output").textContent =
+        "Output will appear here...";
+
+    document.getElementById("message").textContent =
+        "";
+
+    document.getElementById("explanation").innerHTML =
+        "";
+
+    document.getElementById("hint").style.display =
+        "none";
+
+    document.getElementById("nextBtn").style.display =
+        "none";
+
+}
+
+
+function runCode() {
+
+    const userCode =
+        document.getElementById("codeEditor").value;
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const output =
+        document.getElementById("output");
+
+    const message =
+        document.getElementById("message");
+
+    const explanation =
+        document.getElementById("explanation");
+
+
+    if (normalizeCode(userCode) === normalizeCode(challenge.answer)) {
+
+        output.textContent =
+            challenge.output;
+
+        message.textContent =
+            "✅ Correct! Excellent work.";
+
+        message.style.color =
+            "#00ff66";
+
+        explanation.innerHTML =
+            "<h3>Explanation</h3><p>" +
+            challenge.explanation +
+            "</p>";
+
+        score += 2;
+
+        document.getElementById("score").textContent =
+            score;
+
+        document.getElementById("nextBtn").style.display =
+            "block";
+
+    } else {
+
+        output.textContent =
+            "Try again. Check your code and syntax.";
+
+        message.textContent =
+            "❌ Your code does not match the expected solution.";
+
+        message.style.color =
+            "#ff4d6d";
+
+        explanation.innerHTML =
+            "";
+
+    }
+
+}
+
+
+function showHint() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const hint =
+        document.getElementById("hint");
+
+    hint.textContent =
+        "💡 Hint: " + challenge.hint;
+
+    hint.style.display =
+        "block";
+
+}
+
+
+function resetCode() {
+
+    document.getElementById("codeEditor").value =
+        "";
+
+    document.getElementById("output").textContent =
+        "Output will appear here...";
+
+    document.getElementById("message").textContent =
+        "";
+
+    document.getElementById("explanation").innerHTML =
+        "";
+
+    document.getElementById("hint").style.display =
+        "none";
+
+    document.getElementById("nextBtn").style.display =
+        "none";
+
+}
+
+
+function nextChallenge() {
+
+    currentChallenge++;
+
+    if (currentChallenge < challenges.length) {
+
+        loadChallenge();
+
+    } else {
+
+        finishLevel25();
+
+    }
+
+}
+
+
+function finishLevel25() {
+
+    localStorage.setItem(
+        "level25Completed",
+        "true"
+    );
+
+    alert(
+        "🎉 Congratulations! Level 25 Completed!"
+    );
+
+    window.location.href =
+        "complete.html";
+
+}
+
+
+loadChallenge();
+
+</script>
+
+</body>
+</html>

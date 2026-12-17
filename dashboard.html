@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>CodeGame - Dashboard</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+
+/* HEADER */
+
+header {
+    background: #17243a;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 2px solid #00ff66;
+}
+
+header h1 {
+    margin: 0;
+    color: #00ff66;
+    text-shadow: 0 0 12px #00ff66;
+}
+
+header p {
+    color: #aaffcc;
+}
+
+
+/* MAIN */
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+
+/* WELCOME */
+
+.welcome {
+    background: #17243a;
+    border-radius: 15px;
+    padding: 25px;
+    border: 1px solid #34445c;
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    color: #00ff66;
+    margin-top: 0;
+}
+
+.welcome p {
+    color: #b8c2cc;
+}
+
+
+/* CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 20px;
+}
+
+
+/* CARD */
+
+.card {
+    background: #17243a;
+    border: 1px solid #34445c;
+    border-radius: 14px;
+    padding: 25px;
+    text-align: center;
+}
+
+.card-icon {
+    font-size: 40px;
+}
+
+.card h3 {
+    color: #aab4c0;
+    font-size: 15px;
+}
+
+.card-value {
+    color: #00ff66;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+
+/* PROGRESS */
+
+.progress-box {
+    background: #17243a;
+    border: 1px solid #34445c;
+    border-radius: 14px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.progress-box h2 {
+    color: #00ff66;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 14px;
+    background: #263247;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #00ff66;
+    transition: 0.5s;
+}
+
+
+/* BUTTONS */
+
+.buttons {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    margin: 7px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* START */
+
+.start-btn {
+    background: #00ff66;
+    color: #061008;
+}
+
+
+/* LEVELS */
+
+.level-btn {
+    color: #00ff66;
+    border: 1px solid #00ff66;
+}
+
+
+/* HOVER */
+
+.start-btn:hover {
+    box-shadow: 0 0 20px #00ff66;
+}
+
+.level-btn:hover {
+    background: #00ff66;
+    color: #061008;
+}
+
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    .container {
+        padding: 20px 15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <h1>🎮 CODE GAME</h1>
+
+    <p>Player Dashboard</p>
+
+</header>
+
+
+<div class="container">
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <h2 id="welcomeText">
+            Welcome to CodeGame! 👋
+        </h2>
+
+        <p>
+            Track your coding progress,
+            score and completed levels here.
+        </p>
+
+    </div>
+
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+
+        <!-- SCORE -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                ⭐
+            </div>
+
+            <h3>
+                TOTAL SCORE
+            </h3>
+
+            <div
+                class="card-value"
+                id="score">
+
+                0 / 500
+
+            </div>
+
+        </div>
+
+
+        <!-- COMPLETED -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                ✅
+            </div>
+
+            <h3>
+                COMPLETED LEVELS
+            </h3>
+
+            <div
+                class="card-value"
+                id="completed">
+
+                0 / 50
+
+            </div>
+
+        </div>
+
+
+        <!-- CURRENT LEVEL -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                🎯
+            </div>
+
+            <h3>
+                CURRENT LEVEL
+            </h3>
+
+            <div
+                class="card-value"
+                id="currentLevel">
+
+                1
+
+            </div>
+
+        </div>
+
+
+        <!-- PROGRESS -->
+
+        <div class="card">
+
+            <div class="card-icon">
+                📊
+            </div>
+
+            <h3>
+                PROGRESS
+            </h3>
+
+            <div
+                class="card-value"
+                id="progress">
+
+                0%
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROGRESS BAR -->
+
+    <div class="progress-box">
+
+        <h2>
+            🚀 Your Coding Journey
+        </h2>
+
+        <p id="progressText">
+            0 of 50 levels completed
+        </p>
+
+        <div class="progress-bar">
+
+            <div
+                class="progress-fill"
+                id="progressFill">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+        <a
+            href="levels.html"
+            class="btn start-btn">
+
+            🎮 CONTINUE GAME
+
+        </a>
+
+
+        <a
+            href="index.html"
+            class="btn level-btn">
+
+            🏠 HOME
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+<!-- ==============================
+     FIREBASE + FIRESTORE
+================================ -->
+
+<script type="module">
+
+
+/* FIREBASE */
+
+import {
+    db
+} from "./firebase-configuration.js";
+
+
+/* FIRESTORE */
+
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+/* =========================
+   TOTAL LEVELS
+========================= */
+
+const TOTAL_LEVELS = 50;
+
+const MAX_SCORE = 500;
+
+
+/* =========================
+   GET PLAYER ID
+========================= */
+
+const playerId =
+    localStorage.getItem("playerId");
+
+
+/* =========================
+   CHECK LOGIN
+========================= */
+
+if (!playerId) {
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+/* =========================
+   LOCAL STORAGE DATA
+========================= */
+
+function getLocalCompletedLevels() {
+
+    const levels = [];
+
+    for (
+        let i = 1;
+        i <= TOTAL_LEVELS;
+        i++
+    ) {
+
+        if (
+            localStorage.getItem(
+                "level" + i + "Completed"
+            ) === "true"
+        ) {
+
+            levels.push(i);
+
+        }
+
+    }
+
+    return levels;
+
+}
+
+
+function getLocalScore() {
+
+    return Number(
+        localStorage.getItem(
+            "gameScore"
+        )
+    ) || 0;
+
+}
+
+
+/* =========================
+   LOAD DASHBOARD
+========================= */
+
+async function loadDashboard() {
+
+    try {
+
+        let completedLevels =
+            getLocalCompletedLevels();
+
+        let score =
+            getLocalScore();
+
+        let playerName =
+            localStorage.getItem(
+                "playerName"
+            ) || "Player";
+
+
+        /* =========================
+           FIRESTORE USER DOCUMENT
+        ========================= */
+
+        const userRef =
+            doc(
+                db,
+                "users",
+                playerId
+            );
+
+
+        const userSnap =
+            await getDoc(userRef);
+
+
+        /* =========================
+           FIRESTORE DATA
+        ========================= */
+
+        if (userSnap.exists()) {
+
+            const userData =
+                userSnap.data();
+
+
+            /* NAME */
+
+            if (userData.name) {
+
+                playerName =
+                    userData.name;
+
+            }
+
+
+            /* FIRESTORE SCORE */
+
+            const firebaseScore =
+                Number(
+                    userData.score
+                ) || 0;
+
+
+            /*
+             * Use the higher score.
+             * This prevents an old Firebase
+             * value of 0 from hiding local
+             * progress.
+             */
+
+            score =
+                Math.max(
+                    score,
+                    firebaseScore
+                );
+
+
+            /* FIRESTORE LEVELS */
+
+            if (
+                Array.isArray(
+                    userData.completedLevels
+                )
+            ) {
+
+                completedLevels =
+                    completedLevels.concat(
+                        userData.completedLevels
+                    );
+
+            }
+
+        }
+
+
+        /* =========================
+           REMOVE DUPLICATES
+        ========================= */
+
+        completedLevels =
+            [
+                ...new Set(
+                    completedLevels
+                        .map(Number)
+                        .filter(
+                            level =>
+                                level >= 1 &&
+                                level <= TOTAL_LEVELS
+                        )
+                )
+            ];
+
+
+        /* =========================
+           SORT LEVELS
+        ========================= */
+
+        completedLevels.sort(
+            (a, b) => a - b
+        );
+
+
+        /* =========================
+           WELCOME
+        ========================= */
+
+        document.getElementById(
+            "welcomeText"
+        ).textContent =
+
+            "Welcome, " +
+            playerName +
+            "! 👋";
+
+
+        /* =========================
+           SCORE
+        ========================= */
+
+        document.getElementById(
+            "score"
+        ).textContent =
+
+            score +
+            " / " +
+            MAX_SCORE;
+
+
+        /* =========================
+           COMPLETED LEVELS
+        ========================= */
+
+        const completed =
+            completedLevels.length;
+
+
+        document.getElementById(
+            "completed"
+        ).textContent =
+
+            completed +
+            " / " +
+            TOTAL_LEVELS;
+
+
+        /* =========================
+           CURRENT LEVEL
+        ========================= */
+
+        let currentLevel =
+            TOTAL_LEVELS;
+
+
+        for (
+            let i = 1;
+            i <= TOTAL_LEVELS;
+            i++
+        ) {
+
+            if (
+                !completedLevels.includes(i)
+            ) {
+
+                currentLevel = i;
+
+                break;
+
+            }
+
+        }
+
+
+        document.getElementById(
+            "currentLevel"
+        ).textContent =
+            currentLevel;
+
+
+        /* =========================
+           PROGRESS
+        ========================= */
+
+        const progress =
+            Math.min(
+                Math.round(
+                    (
+                        completed /
+                        TOTAL_LEVELS
+                    ) * 100
+                ),
+                100
+            );
+
+
+        document.getElementById(
+            "progress"
+        ).textContent =
+            progress + "%";
+
+
+        /* =========================
+           PROGRESS BAR
+        ========================= */
+
+        document.getElementById(
+            "progressFill"
+        ).style.width =
+            progress + "%";
+
+
+        /* =========================
+           PROGRESS TEXT
+        ========================= */
+
+        document.getElementById(
+            "progressText"
+        ).textContent =
+
+            completed +
+            " of " +
+            TOTAL_LEVELS +
+            " levels completed";
+
+
+        /* =========================
+           SAVE LATEST LOCAL SCORE
+        ========================= */
+
+        if (
+            score >
+            getLocalScore()
+        ) {
+
+            localStorage.setItem(
+                "gameScore",
+                score
+            );
+
+        }
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Dashboard Error:",
+            error
+        );
+
+
+        /*
+         * If Firebase fails,
+         * still show local progress.
+         */
+
+        const completedLevels =
+            getLocalCompletedLevels();
+
+        const score =
+            getLocalScore();
+
+        const completed =
+            completedLevels.length;
+
+
+        document.getElementById(
+            "score"
+        ).textContent =
+
+            score +
+            " / " +
+            MAX_SCORE;
+
+
+        document.getElementById(
+            "completed"
+        ).textContent =
+
+            completed +
+            " / " +
+            TOTAL_LEVELS;
+
+
+        const progress =
+            Math.min(
+                Math.round(
+                    (
+                        completed /
+                        TOTAL_LEVELS
+                    ) * 100
+                ),
+                100
+            );
+
+
+        document.getElementById(
+            "progress"
+        ).textContent =
+            progress + "%";
+
+
+        document.getElementById(
+            "progressFill"
+        ).style.width =
+            progress + "%";
+
+
+        document.getElementById(
+            "progressText"
+        ).textContent =
+
+            completed +
+            " of " +
+            TOTAL_LEVELS +
+            " levels completed";
+
+    }
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+loadDashboard();
+
+</script>
+
+
+</body>
+
+</html>

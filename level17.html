@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Code Game - Level 17</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            background: #17243a;
+            color: #00ff66;
+            text-align: center;
+            padding: 18px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .game-container {
+            display: flex;
+            gap: 25px;
+            padding: 25px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .game-area {
+            flex: 1;
+        }
+
+        .editor-area {
+            flex: 1;
+            background: #1b263b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        h2,
+        h3 {
+            color: #00ff66;
+        }
+
+        .status {
+            display: flex;
+            justify-content: space-between;
+            background: #17243a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .info-box {
+            background: #17243a;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        pre {
+            background: #0b1220;
+            color: #00ff66;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .mission {
+            border-left: 5px solid #00ff66;
+            padding-left: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: #0b1220;
+            color: #00ff66;
+            border: 1px solid #00ff66;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: Consolas, monospace;
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        button {
+            border: none;
+            padding: 12px 18px;
+            margin: 8px 5px 8px 0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .run-btn {
+            background: #20c997;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #ffb703;
+            color: black;
+        }
+
+        .hint-btn {
+            background: #457b9d;
+            color: white;
+        }
+
+        .next-btn {
+            background: #00ff66;
+            color: black;
+            width: 100%;
+            display: none;
+        }
+
+        .output {
+            background: #0b1220;
+            border: 1px solid #00ff66;
+            color: #00ff66;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 80px;
+            white-space: pre-wrap;
+            margin-top: 10px;
+        }
+
+        .message {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .explanation {
+            background: #17243a;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 18px;
+            border-left: 5px solid #00ff66;
+            display: none;
+        }
+
+        .hint-box {
+            background: #17243a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 12px;
+            color: white;
+            display: none;
+        }
+
+        @media (max-width: 800px) {
+            .game-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        CODE GAME — LEVEL 17
+    </header>
+
+    <div class="game-container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="game-area">
+
+            <h2>LEVEL 17 — STRING OPERATIONS 🔤</h2>
+
+            <div class="status">
+                <span id="score">Score: 0 / 10</span>
+                <span id="challengeNumber">Challenge: 1 / 5</span>
+            </div>
+
+            <!-- CONCEPT -->
+
+            <div class="info-box">
+
+                <h3>📚 Concept</h3>
+
+                <p>
+                    In this level, you will learn more useful
+                    operations for processing strings.
+                </p>
+
+                <ul>
+                    <li>replace()</li>
+                    <li>count()</li>
+                    <li>find()</li>
+                    <li>startswith()</li>
+                    <li>endswith()</li>
+                    <li>split()</li>
+                    <li>String with loops and conditions</li>
+                </ul>
+
+            </div>
+
+            <!-- LEARN -->
+
+            <div class="info-box">
+
+                <h3>📖 Learn</h3>
+
+                <p><b>1. replace()</b></p>
+
+<pre>
+text = "I like Java"
+
+print(text.replace("Java", "Python"))
+</pre>
+
+                <p>
+                    The <b>replace()</b> method replaces one
+                    part of a string with another.
+                </p>
+
+
+                <p><b>2. count()</b></p>
+
+<pre>
+text = "banana"
+
+print(text.count("a"))
+</pre>
+
+                <p>
+                    The <b>count()</b> method counts how many
+                    times a character or substring occurs.
+                </p>
+
+
+                <p><b>3. find()</b></p>
+
+<pre>
+text = "Hello Python"
+
+print(text.find("Python"))
+</pre>
+
+                <p>
+                    The <b>find()</b> method returns the position
+                    where a substring starts.
+                </p>
+
+
+                <p><b>4. startswith()</b></p>
+
+<pre>
+text = "Python"
+
+print(text.startswith("Py"))
+</pre>
+
+                <p>
+                    It checks whether a string starts with
+                    the specified text.
+                </p>
+
+
+                <p><b>5. endswith()</b></p>
+
+<pre>
+text = "Python"
+
+print(text.endswith("on"))
+</pre>
+
+                <p>
+                    It checks whether a string ends with
+                    the specified text.
+                </p>
+
+
+                <p><b>6. split()</b></p>
+
+<pre>
+text = "Python is easy"
+
+words = text.split()
+
+print(words)
+</pre>
+
+                <p>
+                    The <b>split()</b> method divides a string
+                    into smaller parts.
+                </p>
+
+
+                <p><b>7. split() with a loop</b></p>
+
+<pre>
+text = "Code Game"
+
+words = text.split()
+
+for word in words:
+    print(word)
+</pre>
+
+                <p>
+                    The result of split() can be processed
+                    using a loop.
+                </p>
+
+            </div>
+
+            <!-- EXAMPLE -->
+
+            <div class="info-box">
+
+                <h3>💡 Example</h3>
+
+<pre>
+text = "I like Java"
+
+text = text.replace("Java", "Python")
+
+print(text)
+</pre>
+
+                <p><b>Output:</b></p>
+
+<pre>
+I like Python
+</pre>
+
+            </div>
+
+            <!-- MISSION -->
+
+            <div class="info-box mission">
+
+                <h3>🎯 Mission</h3>
+
+                <p id="question">
+                    Store the string "I like Java" and replace
+                    "Java" with "Python".
+                </p>
+
+                <p>
+                    Write your Python code in the editor and run it.
+                </p>
+
+            </div>
+
+            <!-- REMEMBER -->
+
+            <div class="info-box">
+
+                <h3>🧠 Remember</h3>
+
+                <p>
+                    Different string methods perform different
+                    operations. Read the question carefully and
+                    choose the correct method.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="editor-area">
+
+            <h2>💻 Code Editor</h2>
+
+            <textarea id="code"
+                placeholder="Write your Python code here..."></textarea>
+
+            <br>
+
+            <button class="run-btn" onclick="runCode()">
+                ▶ Run Code
+            </button>
+
+            <button class="reset-btn" onclick="resetCode()">
+                ↺ Reset
+            </button>
+
+            <button class="hint-btn" onclick="showHint()">
+                💡 Hint
+            </button>
+
+            <div id="hintBox" class="hint-box"></div>
+
+            <h3>Output</h3>
+
+            <div id="output" class="output"></div>
+
+            <div id="message" class="message"></div>
+
+            <div id="explanation" class="explanation"></div>
+
+            <button id="nextButton"
+                class="next-btn"
+                onclick="nextChallenge()">
+                Next Challenge →
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const challenges = [
+
+            {
+                question: `Store the string "I like Java" and replace "Java" with "Python".`,
+
+                answer: `text = "I like Java"
+
+text = text.replace("Java", "Python")
+
+print(text)`,
+
+                output: `I like Python`,
+
+                hint: `Store the sentence in a variable and use replace() with the old word and new word.`,
+
+                explanation: `The replace() method replaces the specified part of the string.`
+            },
+
+
+            {
+                question: `Store the string "programming" and count how many times the letter "m" occurs.`,
+
+                answer: `text = "programming"
+
+print(text.count("m"))`,
+
+                output: `2`,
+
+                hint: `Use the count() method and give it the character that needs to be counted.`,
+
+                explanation: `The count() method returns the number of occurrences of the specified character.`
+            },
+
+
+            {
+                question: `Store the string "computer science" and find the position of the word "science".`,
+
+                answer: `text = "computer science"
+
+print(text.find("science"))`,
+
+                output: `9`,
+
+                hint: `Use the find() method with "science".`,
+
+                explanation: `The find() method returns the starting index of the specified substring.`
+            },
+
+
+            {
+                question: `Store the string "Python".
+
+Check whether it starts with "Py" and ends with "on".
+
+If both conditions are true, print "Match".
+Otherwise print "No Match".`,
+
+                answer: `text = "Python"
+
+if text.startswith("Py") and text.endswith("on"):
+    print("Match")
+else:
+    print("No Match")`,
+
+                output: `Match`,
+
+                hint: `Use startswith() and endswith() together with the and operator.`,
+
+                explanation: `Both conditions must be true for "Match" to be printed.`
+            },
+
+
+            {
+                question: `Store the string "Python is easy".
+
+Split the string into words and print each word on a separate line using a for loop.`,
+
+                answer: `text = "Python is easy"
+
+words = text.split()
+
+for word in words:
+    print(word)`,
+
+                output: `Python
+is
+easy`,
+
+                hint: `First use split() to create separate words. Then use a for loop to print each word.`,
+
+                explanation: `split() divides the sentence into words, and the loop prints each word separately.`
+            }
+
+        ];
+
+
+        let currentChallenge = 0;
+        let score = 0;
+
+
+        function normalizeCode(code) {
+
+            return code
+                .replace(/\r\n/g, "\n")
+                .replace(/\r/g, "\n")
+                .trim();
+
+        }
+
+
+        function loadChallenge() {
+
+            const challenge = challenges[currentChallenge];
+
+            document.getElementById("challengeNumber").textContent =
+                `Challenge: ${currentChallenge + 1} / ${challenges.length}`;
+
+            document.getElementById("question").textContent =
+                challenge.question;
+
+            document.getElementById("score").textContent =
+                `Score: ${score} / 10`;
+
+            document.getElementById("code").value = "";
+
+            document.getElementById("output").textContent = "";
+
+            document.getElementById("message").textContent = "";
+
+            document.getElementById("explanation").style.display =
+                "none";
+
+            document.getElementById("hintBox").style.display =
+                "none";
+
+            document.getElementById("nextButton").style.display =
+                "none";
+
+        }
+
+
+        function runCode() {
+
+            const userCode =
+                document.getElementById("code").value;
+
+            const challenge =
+                challenges[currentChallenge];
+
+            const output =
+                document.getElementById("output");
+
+            const message =
+                document.getElementById("message");
+
+            const explanation =
+                document.getElementById("explanation");
+
+
+            if (userCode.trim() === "") {
+
+                output.textContent = "";
+
+                message.textContent =
+                    "⚠️ Please write your code first.";
+
+                message.style.color =
+                    "#ffb703";
+
+                return;
+
+            }
+
+
+            if (
+                normalizeCode(userCode) ===
+                normalizeCode(challenge.answer)
+            ) {
+
+                output.textContent =
+                    challenge.output;
+
+                message.textContent =
+                    "✅ Correct! Excellent work.";
+
+                message.style.color =
+                    "#00ff66";
+
+                explanation.innerHTML =
+                    `<b>Explanation:</b><br>${challenge.explanation}`;
+
+                explanation.style.display =
+                    "block";
+
+
+                score += 2;
+
+                document.getElementById("score").textContent =
+                    `Score: ${score} / 10`;
+
+                document.getElementById("nextButton").style.display =
+                    "block";
+
+            } else {
+
+                output.textContent = "";
+
+                message.textContent =
+                    "❌ Code does not match the expected solution. Check your code and try again.";
+
+                message.style.color =
+                    "#ff6b6b";
+
+                explanation.style.display =
+                    "none";
+
+            }
+
+        }
+
+
+        function showHint() {
+
+            const challenge =
+                challenges[currentChallenge];
+
+            const hintBox =
+                document.getElementById("hintBox");
+
+            hintBox.textContent =
+                "💡 Hint: " + challenge.hint;
+
+            hintBox.style.display =
+                "block";
+
+        }
+
+
+        function resetCode() {
+
+            document.getElementById("code").value = "";
+
+            document.getElementById("output").textContent = "";
+
+            document.getElementById("message").textContent = "";
+
+            document.getElementById("explanation").style.display =
+                "none";
+
+            document.getElementById("hintBox").style.display =
+                "none";
+
+        }
+
+
+        function nextChallenge() {
+
+            currentChallenge++;
+
+            if (currentChallenge < challenges.length) {
+
+                loadChallenge();
+
+            } else {
+
+                finishLevel17();
+
+            }
+
+        }
+
+
+        function finishLevel17() {
+
+            localStorage.setItem(
+                "level17Completed",
+                "true"
+            );
+
+            alert(
+                "🎉 Congratulations! You completed Level 17!"
+            );
+
+            window.location.href =
+                "complete.html";
+
+        }
+
+
+        loadChallenge();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 3</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+/* HEADER */
+
+header {
+    background: #17243a;
+    padding: 18px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: #00ff66;
+}
+
+/* MAIN */
+
+.game-container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+}
+
+.game-area,
+.editor-area {
+    flex: 1;
+}
+
+/* LEFT SIDE */
+
+.game-area h2 {
+    color: #00ff66;
+}
+
+/* INFO BOX */
+
+.info-box {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.info-box h3 {
+    color: #00ff66;
+    margin-top: 0;
+}
+
+/* STATUS */
+
+.status {
+    background: #17243a;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.status span {
+    color: #00ff66;
+    font-weight: bold;
+}
+
+/* EDITOR */
+
+.editor-area {
+    background: #1b263b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2 {
+    color: #00ff66;
+}
+
+/* CODE EXAMPLE */
+
+pre {
+    background: #0b1220;
+    color: #00ff88;
+    padding: 12px;
+    border-radius: 7px;
+    font-family: monospace;
+    overflow-x: auto;
+}
+
+/* TEXTAREA */
+
+textarea {
+    width: 100%;
+    height: 260px;
+
+    background: #0b1220;
+    color: #00ff88;
+
+    border: 1px solid #34445c;
+    border-radius: 8px;
+
+    padding: 14px;
+
+    font-size: 16px;
+    font-family: monospace;
+
+    resize: vertical;
+}
+
+/* BUTTONS */
+
+button {
+    padding: 12px 18px;
+    margin: 10px 5px 0 0;
+
+    border: none;
+    border-radius: 7px;
+
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.run {
+    background: #20c997;
+}
+
+.reset {
+    background: #ffb703;
+}
+
+.hint {
+    background: #457b9d;
+    color: white;
+}
+
+.next {
+    background: #00ff66;
+    color: #07100a;
+}
+
+/* MESSAGE */
+
+#message {
+    margin-top: 18px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* OUTPUT */
+
+.output-box {
+    background: #0b1220;
+    border: 1px solid #34445c;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.output-title {
+    color: #00ff66;
+    font-weight: bold;
+}
+
+#output {
+    margin-top: 10px;
+    color: #00ff88;
+    font-family: monospace;
+    white-space: pre-wrap;
+}
+
+/* EXPLANATION */
+
+.explanation {
+    background: #17243a;
+    border-left: 4px solid #00ff66;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 7px;
+    line-height: 1.5;
+}
+
+/* COMPLETE */
+
+.complete-box {
+    background: #17243a;
+    border: 2px solid #00ff66;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.complete-box h2 {
+    color: #00ff66;
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    .game-container {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<header>
+    🐍 CODE GAME — LEVEL 3
+</header>
+
+
+<div class="game-container">
+
+
+<!-- ================= LEFT SIDE ================= -->
+
+<div class="game-area">
+
+    <h2>LEVEL 3 — IF-ELSE CONDITIONS 🔀</h2>
+
+
+    <div class="status">
+
+        ⭐ Score:
+        <span id="score">0</span> / 10
+
+        &nbsp;&nbsp;&nbsp;
+
+        🏆 Challenge:
+        <span id="challengeNumber">1</span> / 5
+
+    </div>
+
+
+    <!-- CONCEPT -->
+
+    <div class="info-box">
+
+        <h3>📚 Learn: if-else</h3>
+
+        <p>
+            Python mein <b>if-else</b> ka use
+            decision lene ke liye kiya jata hai.
+        </p>
+
+        <p>
+            Agar condition true hai to
+            <b>if</b> wala code chalega.
+            Agar condition false hai to
+            <b>else</b> wala code chalega.
+        </p>
+
+        <pre>if condition:
+    print("Yes")
+else:
+    print("No")</pre>
+
+    </div>
+
+
+    <!-- CHALLENGE -->
+
+    <div class="info-box">
+
+        <h3>🎯 Challenge</h3>
+
+        <p id="missionText">
+            Check whether a number is greater than 10.
+        </p>
+
+    </div>
+
+
+    <!-- EXAMPLE -->
+
+    <div class="info-box">
+
+        <h3>💡 Example</h3>
+
+        <pre>temperature = 25
+
+if temperature < 30:
+    print("Cool")
+else:
+    print("Warm")</pre>
+
+        <p>
+            Notice that Python uses <b>:</b>
+            after the condition.
+        </p>
+
+        <p>
+            The code inside <b>if</b> and <b>else</b>
+            must be indented by <b>4 spaces</b>.
+        </p>
+
+    </div>
+
+
+    <!-- IMPORTANT -->
+
+    <div class="info-box">
+
+        <h3>⚠️ Remember</h3>
+
+        <p>
+            Python mein <b>if</b> aur <b>else</b>
+            ke baad colon <b>:</b> lagta hai.
+        </p>
+
+        <p>
+            <b>print()</b> ke aage <b>4 spaces</b>
+            ki indentation deni hoti hai.
+        </p>
+
+        <pre>if condition:
+    print("Yes")
+else:
+    print("No")</pre>
+
+        <p>
+            Curly brackets <b>{ }</b> ki zarurat nahi hoti.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ================= RIGHT SIDE ================= -->
+
+<div class="editor-area">
+
+    <h2>💻 PYTHON CODE EDITOR</h2>
+
+    <p>
+        Challenge ka Python solution likho:
+    </p>
+
+
+    <textarea
+        id="code"
+        placeholder="Write your Python code here..."></textarea>
+
+
+    <br>
+
+
+    <button class="run" onclick="runCode()">
+        ▶ RUN CODE
+    </button>
+
+
+    <button class="reset" onclick="resetGame()">
+        🔄 RESET
+    </button>
+
+
+    <button class="hint" onclick="showHint()">
+        💡 HINT
+    </button>
+
+
+    <!-- OUTPUT -->
+
+    <div class="output-box">
+
+        <div class="output-title">
+            🖥️ OUTPUT
+        </div>
+
+        <div id="output">
+            Output will appear here...
+        </div>
+
+    </div>
+
+
+    <div id="message"></div>
+
+    <div id="explanation"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   CHALLENGES
+========================= */
+
+const challenges = [
+
+    {
+        question:
+        "Check whether a number is greater than 10.",
+
+        answer:
+`if number > 10:
+    print("Greater")
+else:
+    print("Not Greater")`,
+
+        output:
+        "Greater",
+
+        hint:
+`💡 Hint:
+
+Use the > operator to check whether the number is greater than 10.
+
+Remember:
+• Put : after the if condition.
+• Use 4 spaces of indentation before print().
+• Use else: for the false condition.
+
+Basic structure:
+
+if condition:
+    print("Yes")
+else:
+    print("No")`,
+
+        explanation:
+        "Correct! You used if-else to check whether a number is greater than 10."
+    },
+
+
+    {
+        question:
+        "Check whether age is 18 or above.",
+
+        answer:
+`if age >= 18:
+    print("Eligible")
+else:
+    print("Not Eligible")`,
+
+        output:
+        "Eligible",
+
+        hint:
+`💡 Hint:
+
+Use the >= operator to check whether age is 18 or above.
+
+Remember:
+• Put : after the if condition.
+• Use 4 spaces of indentation before print().
+• Use else: for the false condition.
+
+Basic structure:
+
+if condition:
+    print("Yes")
+else:
+    print("No")`,
+
+        explanation:
+        "Great! You used >= to check whether age is 18 or above."
+    },
+
+
+    {
+        question:
+        "Check whether marks are 40 or above.",
+
+        answer:
+`if marks >= 40:
+    print("Pass")
+else:
+    print("Fail")`,
+
+        output:
+        "Pass",
+
+        hint:
+`💡 Hint:
+
+Use the >= operator to check whether marks are 40 or above.
+
+Remember:
+• Put : after the if condition.
+• Use 4 spaces of indentation before print().
+• Use else: for the false condition.
+
+Basic structure:
+
+if condition:
+    print("Yes")
+else:
+    print("No")`,
+
+        explanation:
+        "Excellent! You created a pass/fail decision using if-else."
+    },
+
+
+    {
+        question:
+        "Check whether a number is even.",
+
+        answer:
+`if number % 2 == 0:
+    print("Even")
+else:
+    print("Odd")`,
+
+        output:
+        "Even",
+
+        hint:
+`💡 Hint:
+
+Use the modulo operator %.
+
+Check whether number % 2 is equal to 0.
+
+Remember:
+• Put : after the if condition.
+• Use 4 spaces of indentation before print().
+• Use else: for the false condition.
+
+Basic structure:
+
+if condition:
+    print("Yes")
+else:
+    print("No")`,
+
+        explanation:
+        "Excellent! You used the modulo operator to check whether a number is even."
+    },
+
+
+    {
+        question:
+        "Check whether temperature is greater than 30.",
+
+        answer:
+`if temperature > 30:
+    print("Hot")
+else:
+    print("Normal")`,
+
+        output:
+        "Hot",
+
+        hint:
+`💡 Hint:
+
+Use the > operator to compare temperature with 30.
+
+Remember:
+• Put : after the if condition.
+• Use 4 spaces of indentation before print().
+• Use else: for the false condition.
+
+Basic structure:
+
+if condition:
+    print("Yes")
+else:
+    print("No")`,
+
+        explanation:
+        "Very good! You used if-else to make a decision based on temperature."
+    }
+
+];
+
+
+let currentChallenge = 0;
+
+let score = 0;
+
+
+/* =========================
+   LOAD CHALLENGE
+========================= */
+
+function loadChallenge() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    document.getElementById("challengeNumber")
+        .innerText = currentChallenge + 1;
+
+    document.getElementById("missionText")
+        .innerText = challenge.question;
+
+    document.getElementById("code").value = "";
+
+    document.getElementById("output").innerText =
+        "Output will appear here...";
+
+    document.getElementById("message").innerHTML = "";
+
+    document.getElementById("explanation").innerHTML = "";
+
+}
+
+
+/* =========================
+   NORMALIZE CODE
+========================= */
+
+function normalizeCode(code) {
+
+    return code
+        .trim()
+        .replace(/\r/g, "")
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n")
+        .replace(/[ \t]+$/gm, "");
+
+}
+
+
+/* =========================
+   RUN CODE
+========================= */
+
+function runCode() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const code =
+        normalizeCode(
+            document.getElementById("code").value
+        );
+
+    const expected =
+        normalizeCode(
+            challenge.answer
+        );
+
+
+    /* CHECK ANSWER */
+
+    if (code === expected) {
+
+        document.getElementById("output")
+            .innerText =
+            challenge.output;
+
+
+        score += 2;
+
+
+        document.getElementById("score")
+            .innerText = score;
+
+
+        document.getElementById("message")
+            .innerHTML =
+            "✅ Correct Answer! 🎉";
+
+
+        document.getElementById("explanation")
+            .innerHTML = `
+
+            <div class="explanation">
+
+                📚 <b>What you learned:</b>
+
+                <br><br>
+
+                ${challenge.explanation}
+
+            </div>
+
+        `;
+
+
+        /* LAST CHALLENGE */
+
+        if (
+            currentChallenge ===
+            challenges.length - 1
+        ) {
+
+            showComplete();
+
+            return;
+
+        }
+
+
+        /* NEXT BUTTON */
+
+        document.getElementById("explanation")
+            .innerHTML += `
+
+            <button
+                class="next"
+                onclick="nextChallenge()">
+
+                ➡️ NEXT CHALLENGE
+
+            </button>
+
+        `;
+
+    }
+
+
+    else {
+
+        document.getElementById("output")
+            .innerText =
+            "No output — code is incorrect.";
+
+
+        document.getElementById("message")
+            .innerHTML =
+            "❌ Incorrect Answer";
+
+
+        document.getElementById("explanation")
+            .innerHTML = `
+
+            <div class="explanation">
+
+                💡 <b>Try Again!</b>
+
+                <br><br>
+
+                Check your condition,
+                colon (:), indentation,
+                and print statement.
+
+                <br><br>
+
+                Remember to use
+                <b>4 spaces</b> before the
+                print() statement.
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* =========================
+   NEXT CHALLENGE
+========================= */
+
+function nextChallenge() {
+
+    currentChallenge++;
+
+    loadChallenge();
+
+}
+
+
+/* =========================
+   HINT
+========================= */
+
+function showHint() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    document.getElementById("message")
+        .innerHTML =
+        "💡 HINT";
+
+
+    document.getElementById("explanation")
+        .innerHTML = `
+
+        <div class="explanation">
+
+            ${challenge.hint}
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+function resetGame() {
+
+    document.getElementById("code")
+        .value = "";
+
+
+    document.getElementById("output")
+        .innerText =
+        "Output will appear here...";
+
+
+    document.getElementById("message")
+        .innerHTML =
+        "🔄 Challenge Reset";
+
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+}
+
+
+/* =========================
+   COMPLETE
+========================= */
+
+function showComplete() {
+
+    document.getElementById("explanation")
+        .innerHTML = `
+
+        <div class="complete-box">
+
+            <h2>
+                🎉 LEVEL 3 COMPLETE!
+            </h2>
+
+            <p>
+                ⭐ Total Score:
+                <b>${score} / 10</b>
+            </p>
+
+            <p>
+                🐍 You learned Python
+                if-else conditions!
+            </p>
+
+            <p>
+                Next concept:
+                <b>Loops</b>
+            </p>
+
+            <button
+                class="next"
+                onclick="location.href='level4.html'">
+
+                ➡️ NEXT LEVEL
+
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+loadChallenge();
+
+</script>
+
+</body>
+
+</html>

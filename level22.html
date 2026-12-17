@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 22</title>
+
+<script src="game.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    background: #17243a;
+    color: #00ff66;
+    text-align: center;
+    padding: 18px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.game-container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.game-area {
+    flex: 1;
+}
+
+.editor-area {
+    flex: 1;
+    background: #1b263b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2,
+h3 {
+    color: #00ff66;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    background: #17243a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.info-box {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+pre {
+    background: #0b1220;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.mission {
+    border-left: 5px solid #00ff66;
+    padding-left: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 300px;
+    background: #0b1220;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.run-btn {
+    background: #20c997;
+    color: white;
+}
+
+.reset-btn {
+    background: #ffb703;
+    color: black;
+}
+
+.hint-btn {
+    background: #457b9d;
+    color: white;
+}
+
+.next-btn {
+    background: #00ff66;
+    color: black;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.output {
+    background: #0b1220;
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 80px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+
+.explanation {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 18px;
+    border-left: 5px solid #00ff66;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#hint {
+    display: none;
+    background: #17243a;
+    border-left: 5px solid #457b9d;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+#nextBtn {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .game-container {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    CODE GAME — LEVEL 22 🔄
+</header>
+
+<div class="game-container">
+
+    <!-- LEFT SIDE -->
+    <div class="game-area">
+
+        <div class="status">
+            <span>Score: <span id="score">0</span> / 10</span>
+            <span>Challenge: <span id="challengeNumber">1</span> / 5</span>
+        </div>
+
+        <div class="info-box">
+
+            <h2>LEVEL 22 — RECURSION 🔄</h2>
+
+            <h3>Concept</h3>
+
+            <p>
+                Recursion means a function calls itself again and again
+                until a stopping condition is reached.
+            </p>
+
+            <p>
+                A recursive function mainly has two important parts:
+            </p>
+
+            <ul>
+                <li><b>Base Case:</b> It stops the recursion.</li>
+                <li><b>Recursive Call:</b> The function calls itself again.</li>
+            </ul>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>📚 Learn</h3>
+
+            <p><b>1. Recursive Function</b></p>
+
+<pre>
+def countdown(n):
+
+    if n == 0:
+        return
+
+    print(n)
+
+    countdown(n - 1)
+</pre>
+
+            <p>
+                Here, <b>countdown()</b> calls itself with a smaller value.
+            </p>
+
+            <p><b>2. Base Case</b></p>
+
+<pre>
+if n == 0:
+    return
+</pre>
+
+            <p>
+                The base case tells the function when to stop.
+            </p>
+
+            <p><b>3. Recursive Call</b></p>
+
+<pre>
+countdown(n - 1)
+</pre>
+
+            <p>
+                This calls the same function again with a changed value.
+            </p>
+
+            <p><b>4. Return Value</b></p>
+
+<pre>
+def square(n):
+
+    return n * n
+</pre>
+
+            <p>
+                A recursive function can also calculate and return a value.
+            </p>
+
+        </div>
+
+        <div class="info-box mission">
+
+            <h3>🎯 Mission</h3>
+
+            <p id="missionText">
+                Write a recursive program according to the given challenge.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>💡 Remember</h3>
+
+            <ul>
+                <li>Every recursion needs a stopping condition.</li>
+                <li>The function should call itself.</li>
+                <li>Use <b>return</b> when a value needs to be sent back.</li>
+                <li>Make sure the recursive value moves toward the base case.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="editor-area">
+
+        <h2>💻 Write Your Python Code</h2>
+
+        <textarea id="codeEditor"
+placeholder="Write your Python code here..."></textarea>
+
+        <div>
+
+            <button class="run-btn" onclick="runCode()">
+                ▶ Run Code
+            </button>
+
+            <button class="reset-btn" onclick="resetCode()">
+                ↻ Reset
+            </button>
+
+            <button class="hint-btn" onclick="showHint()">
+                💡 Hint
+            </button>
+
+        </div>
+
+        <div id="hint"></div>
+
+        <div id="output" class="output">
+            Output will appear here...
+        </div>
+
+        <div id="message"></div>
+
+        <div id="explanation" class="explanation"></div>
+
+        <button id="nextBtn" class="next-btn" onclick="nextChallenge()">
+            Next Challenge →
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const challenges = [
+
+    {
+        question: "Write a recursive function to print numbers from 5 to 1.",
+
+        answer: `def countdown(n):
+
+    if n == 0:
+        return
+
+    print(n)
+
+    countdown(n - 1)
+
+countdown(5)`,
+
+        output: `5
+4
+3
+2
+1`,
+
+        hint: "Create a function named countdown. Use a base case when n becomes 0. Print n and call the function again with n - 1.",
+
+        explanation: "The function calls itself with a smaller value until n becomes 0."
+    },
+
+
+    {
+        question: "Write a recursive program to find the factorial of 5.",
+
+        answer: `def factorial(n):
+
+    if n == 1:
+        return 1
+
+    return n * factorial(n - 1)
+
+print(factorial(5))`,
+
+        output: `120`,
+
+        hint: "Create factorial(n). The base case can return 1 when n becomes 1. Otherwise return n multiplied by factorial(n - 1).",
+
+        explanation: "Factorial uses recursion by multiplying n with the factorial of the previous number."
+    },
+
+
+    {
+        question: "Write a recursive program to find the sum of numbers from 1 to 5.",
+
+        answer: `def sum_numbers(n):
+
+    if n == 0:
+        return 0
+
+    return n + sum_numbers(n - 1)
+
+print(sum_numbers(5))`,
+
+        output: `15`,
+
+        hint: "Use a base case when n becomes 0. Return n plus the result of the function with n - 1.",
+
+        explanation: "The function keeps adding the current number with the result of the smaller problem."
+    },
+
+
+    {
+        question: "Write a recursive program to calculate 2 raised to the power 5.",
+
+        answer: `def power(base, exponent):
+
+    if exponent == 0:
+        return 1
+
+    return base * power(base, exponent - 1)
+
+print(power(2, 5))`,
+
+        output: `32`,
+
+        hint: "When exponent becomes 0, return 1. Otherwise multiply base by the result of power with exponent - 1.",
+
+        explanation: "The exponent decreases one step at a time until it reaches the base case."
+    },
+
+
+    {
+        question: "Write a recursive program to print the first 7 Fibonacci numbers.",
+
+        answer: `def fibonacci(n):
+
+    if n <= 1:
+        return n
+
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+for i in range(7):
+    print(fibonacci(i))`,
+
+        output: `0
+1
+1
+2
+3
+5
+8`,
+
+        hint: "For Fibonacci, return n when n is 0 or 1. Otherwise add fibonacci(n - 1) and fibonacci(n - 2). Use a loop to print the first 7 values.",
+
+        explanation: "Each Fibonacci number is calculated from the previous two numbers using recursive calls."
+    }
+
+];
+
+
+let currentChallenge = 0;
+let score = 0;
+
+
+function normalizeCode(code) {
+
+    return code
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .trim()
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n")
+        .trim();
+
+}
+
+
+function loadChallenge() {
+
+    const challenge = challenges[currentChallenge];
+
+    document.getElementById("challengeNumber").textContent =
+        currentChallenge + 1;
+
+    document.getElementById("score").textContent = score;
+
+    document.getElementById("missionText").textContent =
+        challenge.question;
+
+    document.getElementById("codeEditor").value = "";
+
+    document.getElementById("output").textContent =
+        "Output will appear here...";
+
+    document.getElementById("message").textContent = "";
+
+    document.getElementById("explanation").innerHTML = "";
+
+    document.getElementById("hint").style.display = "none";
+
+    document.getElementById("nextBtn").style.display = "none";
+
+}
+
+
+function runCode() {
+
+    const userCode =
+        document.getElementById("codeEditor").value;
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const output =
+        document.getElementById("output");
+
+    const message =
+        document.getElementById("message");
+
+    const explanation =
+        document.getElementById("explanation");
+
+    if (normalizeCode(userCode) === normalizeCode(challenge.answer)) {
+
+        output.textContent = challenge.output;
+
+        message.textContent =
+            "✅ Correct! Excellent work.";
+
+        message.style.color = "#00ff66";
+
+        explanation.innerHTML =
+            "<h3>Explanation</h3><p>" +
+            challenge.explanation +
+            "</p>";
+
+        score += 2;
+
+        document.getElementById("score").textContent =
+            score;
+
+        document.getElementById("nextBtn").style.display =
+            "block";
+
+    } else {
+
+        output.textContent =
+            "Try again. Check your code and syntax.";
+
+        message.textContent =
+            "❌ Your code does not match the expected solution.";
+
+        message.style.color = "#ff4d6d";
+
+        explanation.innerHTML = "";
+
+    }
+
+}
+
+
+function showHint() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const hint =
+        document.getElementById("hint");
+
+    hint.textContent =
+        "💡 Hint: " + challenge.hint;
+
+    hint.style.display = "block";
+
+}
+
+
+function resetCode() {
+
+    document.getElementById("codeEditor").value = "";
+
+    document.getElementById("output").textContent =
+        "Output will appear here...";
+
+    document.getElementById("message").textContent = "";
+
+    document.getElementById("explanation").innerHTML = "";
+
+    document.getElementById("hint").style.display = "none";
+
+    document.getElementById("nextBtn").style.display = "none";
+
+}
+
+
+function nextChallenge() {
+
+    currentChallenge++;
+
+    if (currentChallenge < challenges.length) {
+
+        loadChallenge();
+
+    } else {
+
+        finishLevel22();
+
+    }
+
+}
+
+
+function finishLevel22() {
+
+    localStorage.setItem("level22Completed", "true");
+
+    alert(
+        "🎉 Congratulations! Level 22 Completed!"
+    );
+
+    window.location.href = "complete.html";
+
+}
+
+
+loadChallenge();
+
+</script>
+
+</body>
+</html>

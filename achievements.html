@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>CodeGame - Achievements</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+
+/* HEADER */
+
+header {
+    background: #17243a;
+    padding: 22px;
+    text-align: center;
+    border-bottom: 2px solid #00ff66;
+}
+
+header h1 {
+    margin: 0;
+    color: #00ff66;
+    text-shadow: 0 0 12px #00ff66;
+}
+
+header p {
+    color: #aaffcc;
+}
+
+
+/* CONTAINER */
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+
+/* PLAYER */
+
+.player {
+    background: #17243a;
+    border: 1px solid #34445c;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 25px;
+}
+
+.player span {
+    color: #00ff66;
+    font-weight: bold;
+}
+
+
+/* PROGRESS */
+
+.progress-box {
+    background: #17243a;
+    border: 1px solid #34445c;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 25px;
+}
+
+.progress-text {
+    color: #aaffcc;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #263247;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #00ff66;
+    transition: width 0.5s;
+}
+
+
+/* ACHIEVEMENTS */
+
+.achievements {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+
+/* CARD */
+
+.achievement {
+    background: #17243a;
+    border: 1px solid #34445c;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+
+/* UNLOCKED */
+
+.achievement.unlocked {
+    border-color: #00ff66;
+    box-shadow:
+        0 0 18px
+        rgba(0,255,102,0.18);
+}
+
+
+/* LOCKED */
+
+.achievement.locked {
+    opacity: 0.45;
+}
+
+
+/* ICON */
+
+.icon {
+    font-size: 55px;
+    margin-bottom: 10px;
+}
+
+
+/* TITLE */
+
+.achievement h2 {
+    color: #00ff66;
+    margin: 10px 0;
+}
+
+
+/* DESCRIPTION */
+
+.achievement p {
+    color: #b8c2cc;
+    line-height: 1.5;
+}
+
+
+/* STATUS */
+
+.status {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+
+/* BUTTONS */
+
+.buttons {
+    text-align: center;
+    margin-top: 35px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    margin: 6px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+
+/* LEVELS */
+
+.level-btn {
+    background: #00ff66;
+    color: #061008;
+}
+
+
+/* HOME */
+
+.home-btn {
+    background: transparent;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+}
+
+
+.level-btn:hover {
+    box-shadow: 0 0 20px #00ff66;
+}
+
+.home-btn:hover {
+    background: #00ff66;
+    color: #061008;
+}
+
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    .container {
+        padding: 20px 15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>🏆 CODE GAME</h1>
+
+    <p>
+        Your Achievements
+    </p>
+
+</header>
+
+
+<div class="container">
+
+
+    <!-- PLAYER -->
+
+    <div class="player">
+
+        👤 Player:
+
+        <span id="playerName">
+            Player
+        </span>
+
+    </div>
+
+
+    <!-- PROGRESS -->
+
+    <div class="progress-box">
+
+        <div
+            class="progress-text"
+            id="progressText">
+
+            Levels Completed: 0 / 50
+
+        </div>
+
+
+        <div class="progress-bar">
+
+            <div
+                class="progress-fill"
+                id="progressFill">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ACHIEVEMENTS -->
+
+    <div
+        class="achievements"
+        id="achievementContainer">
+
+    </div>
+
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+        <a
+            href="levels.html"
+            class="btn level-btn">
+
+            🎮 CONTINUE GAME
+
+        </a>
+
+
+        <a
+            href="index.html"
+            class="btn home-btn">
+
+            🏠 HOME
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+<!-- ==============================
+     FIREBASE
+================================ -->
+
+<script type="module">
+
+
+/* FIREBASE */
+
+import {
+    db
+} from "./firebase-configuration.js";
+
+
+/* FIRESTORE */
+
+import {
+    doc,
+    getDoc
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+/* =========================
+   CONSTANTS
+========================= */
+
+const TOTAL_LEVELS = 50;
+
+
+/* =========================
+   ACHIEVEMENTS
+========================= */
+
+const achievements = [
+
+    {
+        icon: "🥉",
+        title: "First Step",
+        description:
+            "Complete your first level.",
+        requirement: 1
+    },
+
+    {
+        icon: "🥈",
+        title: "Coder",
+        description:
+            "Complete 10 levels.",
+        requirement: 10
+    },
+
+    {
+        icon: "🥇",
+        title: "Skilled Coder",
+        description:
+            "Complete 25 levels.",
+        requirement: 25
+    },
+
+    {
+        icon: "🏆",
+        title: "Code Master",
+        description:
+            "Complete all 50 levels.",
+        requirement: 50
+    }
+
+];
+
+
+/* =========================
+   GET LOCAL LEVELS
+========================= */
+
+function getLocalCompletedLevels() {
+
+    const levels = [];
+
+
+    for (
+        let i = 1;
+        i <= TOTAL_LEVELS;
+        i++
+    ) {
+
+        if (
+            localStorage.getItem(
+                "level" + i + "Completed"
+            ) === "true"
+        ) {
+
+            levels.push(i);
+
+        }
+
+    }
+
+
+    return levels;
+
+}
+
+
+/* =========================
+   DISPLAY ACHIEVEMENTS
+========================= */
+
+function displayAchievements(
+    completedLevels
+) {
+
+    const container =
+        document.getElementById(
+            "achievementContainer"
+        );
+
+
+    container.innerHTML = "";
+
+
+    /* REMOVE DUPLICATES */
+
+    completedLevels =
+        [
+            ...new Set(
+                completedLevels
+                    .map(Number)
+                    .filter(
+                        level =>
+                            level >= 1 &&
+                            level <= TOTAL_LEVELS
+                    )
+            )
+        ];
+
+
+    const completed =
+        completedLevels.length;
+
+
+    /* =========================
+       PROGRESS TEXT
+    ========================= */
+
+    document.getElementById(
+        "progressText"
+    ).textContent =
+
+        "Levels Completed: " +
+        completed +
+        " / " +
+        TOTAL_LEVELS;
+
+
+    /* =========================
+       PROGRESS BAR
+    ========================= */
+
+    const percentage =
+        Math.min(
+            Math.round(
+                (
+                    completed /
+                    TOTAL_LEVELS
+                ) * 100
+            ),
+            100
+        );
+
+
+    document.getElementById(
+        "progressFill"
+    ).style.width =
+        percentage + "%";
+
+
+    /* =========================
+       CREATE CARDS
+    ========================= */
+
+    achievements.forEach(
+        function(achievement) {
+
+            const unlocked =
+                completed >=
+                achievement.requirement;
+
+
+            const card =
+                document.createElement(
+                    "div"
+                );
+
+
+            card.className =
+                unlocked
+                    ? "achievement unlocked"
+                    : "achievement locked";
+
+
+            card.innerHTML = `
+
+                <div class="icon">
+
+                    ${
+                        unlocked
+                            ? achievement.icon
+                            : "🔒"
+                    }
+
+                </div>
+
+                <h2>
+
+                    ${achievement.title}
+
+                </h2>
+
+                <p>
+
+                    ${achievement.description}
+
+                </p>
+
+                <div class="status">
+
+                    ${
+                        unlocked
+                            ? "✅ UNLOCKED"
+                            : "🔒 LOCKED"
+                    }
+
+                </div>
+
+            `;
+
+
+            container.appendChild(card);
+
+        }
+    );
+
+}
+
+
+/* =========================
+   LOAD ACHIEVEMENTS
+========================= */
+
+async function loadAchievements() {
+
+    const playerId =
+        localStorage.getItem(
+            "playerId"
+        );
+
+
+    /* =========================
+       LOGIN CHECK
+    ========================= */
+
+    if (!playerId) {
+
+        window.location.href =
+            "login.html";
+
+        return;
+
+    }
+
+
+    try {
+
+        /* =========================
+           FIRESTORE USER
+        ========================= */
+
+        const userRef =
+            doc(
+                db,
+                "users",
+                playerId
+            );
+
+
+        const userSnap =
+            await getDoc(
+                userRef
+            );
+
+
+        let completedLevels = [];
+
+
+        /* =========================
+           FIRESTORE DATA
+        ========================= */
+
+        if (
+            userSnap.exists()
+        ) {
+
+            const data =
+                userSnap.data();
+
+
+            /* PLAYER NAME */
+
+            document.getElementById(
+                "playerName"
+            ).textContent =
+
+                data.name ||
+                localStorage.getItem(
+                    "playerName"
+                ) ||
+                "Player";
+
+
+            /* COMPLETED LEVELS */
+
+            if (
+                Array.isArray(
+                    data.completedLevels
+                )
+            ) {
+
+                completedLevels =
+                    data.completedLevels;
+
+            }
+
+        }
+
+
+        /* =========================
+           LOCAL FALLBACK
+        ========================= */
+
+        if (
+            completedLevels.length === 0
+        ) {
+
+            completedLevels =
+                getLocalCompletedLevels();
+
+        }
+
+
+        /* =========================
+           DISPLAY
+        ========================= */
+
+        displayAchievements(
+            completedLevels
+        );
+
+    }
+
+    catch (error) {
+
+        console.error(
+            "Achievements Error:",
+            error
+        );
+
+
+        /* =========================
+           FALLBACK
+        ========================= */
+
+        document.getElementById(
+            "playerName"
+        ).textContent =
+
+            localStorage.getItem(
+                "playerName"
+            ) ||
+            "Player";
+
+
+        displayAchievements(
+            getLocalCompletedLevels()
+        );
+
+    }
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+loadAchievements();
+
+</script>
+
+
+</body>
+
+</html>

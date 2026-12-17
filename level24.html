@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 24</title>
+
+<script src="game.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    background: #17243a;
+    color: #00ff66;
+    text-align: center;
+    padding: 18px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.game-container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.game-area {
+    flex: 1;
+}
+
+.editor-area {
+    flex: 1;
+    background: #1b263b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2,
+h3 {
+    color: #00ff66;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    background: #17243a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.info-box {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+pre {
+    background: #0b1220;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.mission {
+    border-left: 5px solid #00ff66;
+    padding-left: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 300px;
+    background: #0b1220;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.run-btn {
+    background: #20c997;
+    color: white;
+}
+
+.reset-btn {
+    background: #ffb703;
+    color: black;
+}
+
+.hint-btn {
+    background: #457b9d;
+    color: white;
+}
+
+.next-btn {
+    background: #00ff66;
+    color: black;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.output {
+    background: #0b1220;
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 80px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+
+.explanation {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 18px;
+    border-left: 5px solid #00ff66;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#hint {
+    display: none;
+    background: #17243a;
+    border-left: 5px solid #457b9d;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+#nextBtn {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .game-container {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    CODE GAME — LEVEL 24 📁
+</header>
+
+<div class="game-container">
+
+    <!-- LEFT SIDE -->
+    <div class="game-area">
+
+        <div class="status">
+            <span>Score: <span id="score">0</span> / 10</span>
+            <span>Challenge: <span id="challengeNumber">1</span> / 5</span>
+        </div>
+
+        <div class="info-box">
+
+            <h2>LEVEL 24 — FILE HANDLING 📁</h2>
+
+            <h3>Concept</h3>
+
+            <p>
+                File handling allows Python programs to create,
+                read, write and update files.
+            </p>
+
+            <p>
+                Python provides the <b>open()</b> function to work
+                with files.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>📚 Learn</h3>
+
+            <p><b>1. Opening a File</b></p>
+
+<pre>
+file = open("data.txt", "r")
+</pre>
+
+            <p>
+                The <b>r</b> mode is used to read a file.
+            </p>
+
+            <p><b>2. Writing to a File</b></p>
+
+<pre>
+file = open("data.txt", "w")
+file.write("Hello")
+file.close()
+</pre>
+
+            <p>
+                The <b>w</b> mode is used to write data.
+                Existing content can be replaced.
+            </p>
+
+            <p><b>3. Appending Data</b></p>
+
+<pre>
+file = open("data.txt", "a")
+file.write("New data")
+file.close()
+</pre>
+
+            <p>
+                The <b>a</b> mode adds new data to the end of the file.
+            </p>
+
+            <p><b>4. Reading Data</b></p>
+
+<pre>
+file = open("data.txt", "r")
+content = file.read()
+print(content)
+file.close()
+</pre>
+
+            <p>
+                The <b>read()</b> function reads the contents of a file.
+            </p>
+
+            <p><b>5. Using with open()</b></p>
+
+<pre>
+with open("data.txt", "r") as file:
+    content = file.read()
+    print(content)
+</pre>
+
+            <p>
+                The <b>with</b> statement automatically handles closing
+                the file after the operation.
+            </p>
+
+        </div>
+
+        <div class="info-box mission">
+
+            <h3>🎯 Mission</h3>
+
+            <p id="missionText">
+                Write a Python program according to the given
+                file-handling challenge.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>💡 Remember</h3>
+
+            <ul>
+                <li><b>r</b> → Read</li>
+                <li><b>w</b> → Write</li>
+                <li><b>a</b> → Append</li>
+                <li><b>read()</b> → Read file content</li>
+                <li><b>write()</b> → Write data into a file</li>
+                <li><b>with open()</b> → Safely work with files</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="editor-area">
+
+        <h2>💻 Write Your Python Code</h2>
+
+        <textarea id="codeEditor"
+placeholder="Write your Python code here..."></textarea>
+
+        <div>
+
+            <button class="run-btn" onclick="runCode()">
+                ▶ Run Code
+            </button>
+
+            <button class="reset-btn" onclick="resetCode()">
+                ↻ Reset
+            </button>
+
+            <button class="hint-btn" onclick="showHint()">
+                💡 Hint
+            </button>
+
+        </div>
+
+        <div id="hint"></div>
+
+        <div id="output" class="output">
+            Output will appear here...
+        </div>
+
+        <div id="message"></div>
+
+        <div id="explanation" class="explanation"></div>
+
+        <button id="nextBtn" class="next-btn" onclick="nextChallenge()">
+            Next Challenge →
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const challenges = [
+
+    {
+        question: "Create a file named notes.txt and write the text 'Python File Handling' into it.",
+
+        answer: `file = open("notes.txt", "w")
+
+file.write("Python File Handling")
+
+file.close()`,
+
+        output: `File written successfully.`,
+
+        hint: "Open notes.txt using write mode. Use write() to store the given text and then close the file.",
+
+        explanation: "The w mode opens the file for writing. The write() function stores the given text."
+    },
+
+
+    {
+        question: "Read the contents of data.txt and print them.",
+
+        answer: `file = open("data.txt", "r")
+
+content = file.read()
+
+print(content)
+
+file.close()`,
+
+        output: `File content displayed.`,
+
+        hint: "Open data.txt using r mode. Store file.read() in a variable, print it and close the file.",
+
+        explanation: "The r mode opens a file for reading and read() returns its contents."
+    },
+
+
+    {
+        question: "Create marks.txt and write the three lines: Math, Python and DBMS.",
+
+        answer: `file = open("marks.txt", "w")
+
+file.write("Math\\n")
+file.write("Python\\n")
+file.write("DBMS")
+
+file.close()`,
+
+        output: `Math
+Python
+DBMS`,
+
+        hint: "Use w mode and call write() three times. Use \\n after the first two lines to move to the next line.",
+
+        explanation: "The write() function can be used multiple times to store multiple lines in a file."
+    },
+
+
+    {
+        question: "Append the text 'New Record' to records.txt.",
+
+        answer: `file = open("records.txt", "a")
+
+file.write("New Record")
+
+file.close()`,
+
+        output: `Data appended successfully.`,
+
+        hint: "Use append mode a instead of w. Then use write() to add the new text.",
+
+        explanation: "The a mode adds new content at the end of an existing file without replacing its previous content."
+    },
+
+
+    {
+        question: "Use with open() to read student.txt and print its contents.",
+
+        answer: `with open("student.txt", "r") as file:
+
+    content = file.read()
+
+    print(content)`,
+
+        output: `Student file content displayed.`,
+
+        hint: "Use with open() as file. Open student.txt in r mode, read its contents and print them.",
+
+        explanation: "with open() manages the file automatically and closes it after the block is completed."
+    }
+
+];
+
+
+let currentChallenge = 0;
+let score = 0;
+
+
+function normalizeCode(code) {
+
+    return code
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .trim()
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n")
+        .trim();
+
+}
+
+
+function loadChallenge() {
+
+    const challenge = challenges[currentChallenge];
+
+    document.getElementById("challengeNumber").textContent =
+        currentChallenge + 1;
+
+    document.getElementById("score").textContent =
+        score;
+
+    document.getElementById("missionText").textContent =
+        challenge.question;
+
+    document.getElementById("codeEditor").value =
+        "";
+
+    document.getElementById("output").textContent =
+        "Output will appear here...";
+
+    document.getElementById("message").textContent =
+        "";
+
+    document.getElementById("explanation").innerHTML =
+        "";
+
+    document.getElementById("hint").style.display =
+        "none";
+
+    document.getElementById("nextBtn").style.display =
+        "none";
+
+}
+
+
+function runCode() {
+
+    const userCode =
+        document.getElementById("codeEditor").value;
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const output =
+        document.getElementById("output");
+
+    const message =
+        document.getElementById("message");
+
+    const explanation =
+        document.getElementById("explanation");
+
+
+    if (normalizeCode(userCode) === normalizeCode(challenge.answer)) {
+
+        output.textContent =
+            challenge.output;
+
+        message.textContent =
+            "✅ Correct! Excellent work.";
+
+        message.style.color =
+            "#00ff66";
+
+        explanation.innerHTML =
+            "<h3>Explanation</h3><p>" +
+            challenge.explanation +
+            "</p>";
+
+        score += 2;
+
+        document.getElementById("score").textContent =
+            score;
+
+        document.getElementById("nextBtn").style.display =
+            "block";
+
+    } else {
+
+        output.textContent =
+            "Try again. Check your code and syntax.";
+
+        message.textContent =
+            "❌ Your code does not match the expected solution.";
+
+        message.style.color =
+            "#ff4d6d";
+
+        explanation.innerHTML =
+            "";
+
+    }
+
+}
+
+
+function showHint() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const hint =
+        document.getElementById("hint");
+
+    hint.textContent =
+        "💡 Hint: " + challenge.hint;
+
+    hint.style.display =
+        "block";
+
+}
+
+
+function resetCode() {
+
+    document.getElementById("codeEditor").value =
+        "";
+
+    document.getElementById("output").textContent =
+        "Output will appear here...";
+
+    document.getElementById("message").textContent =
+        "";
+
+    document.getElementById("explanation").innerHTML =
+        "";
+
+    document.getElementById("hint").style.display =
+        "none";
+
+    document.getElementById("nextBtn").style.display =
+        "none";
+
+}
+
+
+function nextChallenge() {
+
+    currentChallenge++;
+
+    if (currentChallenge < challenges.length) {
+
+        loadChallenge();
+
+    } else {
+
+        finishLevel24();
+
+    }
+
+}
+
+
+function finishLevel24() {
+
+    localStorage.setItem(
+        "level24Completed",
+        "true"
+    );
+
+    alert(
+        "🎉 Congratulations! Level 24 Completed!"
+    );
+
+    window.location.href =
+        "complete.html";
+
+}
+
+
+loadChallenge();
+
+</script>
+
+</body>
+</html>

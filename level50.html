@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CodeGame - Level 50</title>
+
+    <script src="game.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            background: #17243a;
+            color: #00ff66;
+            text-align: center;
+            padding: 18px 24px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .game-container {
+            display: flex;
+            gap: 25px;
+            padding: 25px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .game-area {
+            flex: 1;
+        }
+
+        .editor-area {
+            flex: 1;
+            background: #1b263b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        h2,
+        h3 {
+            color: #00ff66;
+        }
+
+        .status {
+            display: flex;
+            justify-content: space-between;
+            background: #17243a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .info-box {
+            background: #17243a;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .mission {
+            border-left: 4px solid #00ff66;
+        }
+
+        .info-box p {
+            line-height: 1.6;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: #0b1220;
+            color: #00ff66;
+            border: 1px solid #00ff66;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: Consolas, monospace;
+            font-size: 15px;
+            resize: vertical;
+            outline: none;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .run-btn {
+            background: #20c997;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #ffb703;
+            color: black;
+        }
+
+        .hint-btn {
+            background: #457b9d;
+            color: white;
+        }
+
+        .next-btn {
+            background: #00ff66;
+            color: #101827;
+            width: 100%;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .output-box {
+            background: #0b1220;
+            border: 1px solid #00ff66;
+            color: #00ff66;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 18px;
+            min-height: 80px;
+            white-space: pre-wrap;
+            font-family: Consolas, monospace;
+        }
+
+        .explanation-card {
+            display: none;
+            background: #17243a;
+            border-left: 4px solid #00ff66;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 18px;
+            line-height: 1.6;
+        }
+
+        .hint-box {
+            display: none;
+            background: #17243a;
+            border-left: 4px solid #457b9d;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            color: #d9e2ec;
+        }
+
+        .success {
+            color: #00ff66;
+        }
+
+        .error {
+            color: #ff6b6b;
+        }
+
+        /* FINAL POPUP */
+
+        .final-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .popup-box {
+            background: #17243a;
+            border: 2px solid #00ff66;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            width: 90%;
+            max-width: 480px;
+            box-shadow: 0 0 30px rgba(0, 255, 102, 0.35);
+            animation: popupShow 0.4s ease;
+        }
+
+        .popup-icon {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .popup-box h2 {
+            color: #00ff66;
+            font-size: 30px;
+            margin: 10px 0 15px;
+        }
+
+        .popup-box p {
+            color: white;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+
+        .dashboard-btn {
+            margin-top: 20px;
+            background: #00ff66;
+            color: #101827;
+            padding: 13px 25px;
+            font-size: 15px;
+        }
+
+        @keyframes popupShow {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .game-container {
+                flex-direction: column;
+            }
+
+            .buttons {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    CodeGame - Level 50
+</header>
+
+<div class="game-container">
+
+    <!-- LEFT SIDE -->
+    <div class="game-area">
+
+        <div class="status">
+            <span>Level: 50</span>
+            <span id="challengeStatus">Challenge 1 / 5</span>
+            <span>Score: <span id="score">0</span> / 10</span>
+        </div>
+
+        <div class="info-box">
+            <h2>Learn</h2>
+
+            <p>
+                In this level, you will work with useful Pandas operations
+                for analyzing and understanding data.
+            </p>
+
+            <p>
+                You will learn how to calculate descriptive statistics,
+                find unique values, count repeated values, and check
+                whether values belong to a given collection.
+            </p>
+
+            <p>
+                Pandas provides functions such as
+                <b>mean()</b>, <b>min()</b>, <b>max()</b>,
+                <b>unique()</b>, <b>value_counts()</b>, and
+                <b>isin()</b> for these tasks.
+            </p>
+
+            <p>
+                These operations are commonly used while exploring
+                and understanding datasets.
+            </p>
+        </div>
+
+        <div class="info-box mission">
+            <h2 id="challengeTitle">Challenge 1</h2>
+            <p id="challengeQuestion">
+                Calculate the mean of the given Pandas Series.
+            </p>
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="editor-area">
+
+        <h2>Write Your Python Code</h2>
+
+        <textarea id="codeEditor" spellcheck="false"></textarea>
+
+        <div class="buttons">
+            <button class="run-btn" onclick="runCode()">Run Code</button>
+            <button class="reset-btn" onclick="resetCode()">Reset</button>
+            <button class="hint-btn" onclick="showHint()">Hint</button>
+        </div>
+
+        <div id="hintBox" class="hint-box"></div>
+
+        <div id="outputBox" class="output-box">
+            Output will appear here...
+        </div>
+
+        <div id="explanationCard" class="explanation-card"></div>
+
+        <button
+            id="nextBtn"
+            class="next-btn"
+            onclick="nextChallenge()">
+            Next Challenge
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- FINAL LEVEL POPUP -->
+
+<div id="finalPopup" class="final-popup">
+
+    <div class="popup-box">
+
+        <div class="popup-icon">🎉</div>
+
+        <h2>Congratulations!</h2>
+
+        <p>
+            You have successfully completed
+            <strong>all 50 levels</strong> of CodeGame!
+        </p>
+
+        <p>
+            Thank you for playing and learning with CodeGame!
+        </p>
+
+        <button
+            class="dashboard-btn"
+            onclick="goToDashboard()">
+            Go to Dashboard
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+    const challenges = [
+
+        {
+            title: "Challenge 1",
+            question: "Calculate the mean of the given Pandas Series.",
+            hint: "Use the Pandas Series mean() method.",
+            answer: `import pandas as pd
+
+s = pd.Series([10, 20, 30, 40, 50])
+print(s.mean())`,
+            output: `30.0`,
+            explanation:
+                "The mean is calculated using the mean() method. It returns the average value of the Series."
+        },
+
+        {
+            title: "Challenge 2",
+            question: "Find the minimum and maximum marks from the DataFrame.",
+            hint: "Use min() and max() on the Marks column.",
+            answer: `import pandas as pd
+
+data = {
+    "Name": ["Aman", "Riya", "Neha"],
+    "Marks": [85, 92, 78]
+}
+
+df = pd.DataFrame(data)
+print(df["Marks"].min())
+print(df["Marks"].max())`,
+            output: `78
+92`,
+            explanation:
+                "The min() method finds the smallest value, while max() finds the largest value in the Marks column."
+        },
+
+        {
+            title: "Challenge 3",
+            question: "Find all unique cities from the DataFrame.",
+            hint: "Use the unique() method on the City column.",
+            answer: `import pandas as pd
+
+data = {
+    "Name": ["Aman", "Riya", "Neha", "Raj"],
+    "City": ["Bhopal", "Indore", "Bhopal", "Sagar"]
+}
+
+df = pd.DataFrame(data)
+print(df["City"].unique())`,
+            output: `['Bhopal' 'Indore' 'Sagar']`,
+            explanation:
+                "The unique() method returns the different values present in a Series without repeating them."
+        },
+
+        {
+            title: "Challenge 4",
+            question: "Count how many times each city appears in the DataFrame.",
+            hint: "Use value_counts() on the City column.",
+            answer: `import pandas as pd
+
+data = {
+    "Name": ["Aman", "Riya", "Neha", "Raj", "Pooja"],
+    "City": ["Bhopal", "Indore", "Bhopal", "Sagar", "Bhopal"]
+}
+
+df = pd.DataFrame(data)
+print(df["City"].value_counts())`,
+            output: `City
+Bhopal    3
+Indore    1
+Sagar     1
+Name: count, dtype: int64`,
+            explanation:
+                "The value_counts() method counts how many times each unique value occurs in a Series."
+        },
+
+        {
+            title: "Challenge 5",
+            question: "Check which cities belong to the given list of Bhopal and Indore.",
+            hint: "Use the isin() method with Bhopal and Indore.",
+            answer: `import pandas as pd
+
+data = {
+    "Name": ["Aman", "Riya", "Neha", "Raj"],
+    "City": ["Bhopal", "Indore", "Sagar", "Delhi"]
+}
+
+df = pd.DataFrame(data)
+print(df["City"].isin(["Bhopal", "Indore"]))`,
+            output: `0     True
+1     True
+2    False
+3    False
+Name: City, dtype: bool`,
+            explanation:
+                "The isin() method checks whether each value belongs to the specified list and returns True or False."
+        }
+
+    ];
+
+
+    let currentChallenge = 0;
+
+
+    const codeEditor = document.getElementById("codeEditor");
+    const outputBox = document.getElementById("outputBox");
+    const explanationCard = document.getElementById("explanationCard");
+    const nextBtn = document.getElementById("nextBtn");
+    const hintBox = document.getElementById("hintBox");
+
+    let score = 0;
+    let challengeSolved = false;
+
+
+    function normalizeCode(code) {
+
+        return code
+            .replace(/\r\n/g, "\n")
+            .replace(/\r/g, "\n")
+            .trim()
+            .replace(/[ \t]+$/gm, "")
+            .replace(/\n{3,}/g, "\n\n");
+
+    }
+
+
+    function loadChallenge() {
+
+        const challenge = challenges[currentChallenge];
+
+        document.getElementById("challengeTitle").textContent =
+            challenge.title;
+
+        document.getElementById("challengeQuestion").textContent =
+            challenge.question;
+
+        document.getElementById("challengeStatus").textContent =
+            `Challenge ${currentChallenge + 1} / 5`;
+
+        codeEditor.value = "";
+
+        outputBox.textContent =
+            "Output will appear here...";
+
+        explanationCard.style.display = "none";
+
+        hintBox.style.display = "none";
+
+        nextBtn.style.display = "none";
+
+        challengeSolved = false;
+        codeEditor.disabled = false;
+
+    }
+
+
+    function runCode() {
+
+        if (challengeSolved) {
+            return;
+        }
+
+        const userCode = codeEditor.value;
+
+        const challenge = challenges[currentChallenge];
+
+        if (normalizeCode(userCode) === normalizeCode(challenge.answer)) {
+
+            challengeSolved = true;
+            score += 2;
+            document.getElementById("score").textContent = score;
+            codeEditor.disabled = true;
+
+            outputBox.textContent = challenge.output;
+
+            outputBox.className = "output-box success";
+
+            explanationCard.innerHTML =
+                "<strong>Correct!</strong><br><br>" +
+                challenge.explanation;
+
+            explanationCard.style.display = "block";
+
+
+            /*
+             * LEVEL 50 IS THE FINAL LEVEL
+             *
+             * No Next Level button after Challenge 5.
+             */
+
+            if (currentChallenge === challenges.length - 1) {
+
+                nextBtn.style.display = "none";
+
+                completeLevel(50, 10);
+
+                setTimeout(() => {
+
+                    document.getElementById("finalPopup").style.display =
+                        "flex";
+
+                }, 700);
+
+            } else {
+
+                nextBtn.style.display = "block";
+
+            }
+
+        } else {
+
+            outputBox.textContent =
+                "Your code does not match the expected solution.";
+
+            outputBox.className = "output-box error";
+
+            explanationCard.style.display = "none";
+
+            nextBtn.style.display = "none";
+
+        }
+
+    }
+
+
+    function nextChallenge() {
+
+        if (currentChallenge < challenges.length - 1) {
+
+            currentChallenge++;
+
+            loadChallenge();
+
+        }
+
+    }
+
+
+    function resetCode() {
+
+        codeEditor.value = "";
+
+        outputBox.textContent =
+            "Output will appear here...";
+
+        outputBox.className = "output-box";
+
+        explanationCard.style.display = "none";
+
+        hintBox.style.display = "none";
+
+        nextBtn.style.display = "none";
+
+        challengeSolved = false;
+        codeEditor.disabled = false;
+
+    }
+
+
+    function showHint() {
+
+        const challenge = challenges[currentChallenge];
+
+        hintBox.textContent =
+            "Hint: " + challenge.hint;
+
+        hintBox.style.display = "block";
+
+    }
+
+
+    function goToDashboard() {
+
+        window.location.href = "dashboard.html";
+
+    }
+
+
+    loadChallenge();
+
+</script>
+
+</body>
+</html>

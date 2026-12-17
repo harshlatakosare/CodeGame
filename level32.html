@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 32</title>
+
+<script src="game.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    background: #17243a;
+    color: #00ff66;
+    text-align: center;
+    padding: 18px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.game-container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.game-area {
+    flex: 1;
+}
+
+.editor-area {
+    flex: 1;
+    background: #1b263b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2,
+h3 {
+    color: #00ff66;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    background: #17243a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.info-box {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+pre {
+    background: #0b1220;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.mission {
+    border-left: 5px solid #00ff66;
+    padding-left: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 300px;
+    background: #0b1220;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.run-btn {
+    background: #20c997;
+    color: white;
+}
+
+.reset-btn {
+    background: #ffb703;
+    color: black;
+}
+
+.hint-btn {
+    background: #457b9d;
+    color: white;
+}
+
+.next-btn {
+    background: #00ff66;
+    color: black;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.output {
+    background: #0b1220;
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 80px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+
+.explanation {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 18px;
+    border-left: 5px solid #00ff66;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#hint {
+    display: none;
+    background: #17243a;
+    border-left: 5px solid #457b9d;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+#nextBtn {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .game-container {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    CODE GAME — LEVEL 32 📦
+</header>
+
+<div class="game-container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="game-area">
+
+        <div class="status">
+
+            <span>
+                Score:
+                <span id="score">0</span> / 10
+            </span>
+
+            <span>
+                Challenge:
+                <span id="challengeNumber">1</span> / 5
+            </span>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h2>LEVEL 32 — MODULES & IMPORT 📦</h2>
+
+            <h3>Concept</h3>
+
+            <p>
+                A <b>module</b> is a Python file or library that
+                contains useful code such as functions, variables,
+                and classes.
+            </p>
+
+            <p>
+                Python provides many built-in modules that we can
+                import and use in our programs.
+            </p>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h3>📚 Learn</h3>
+
+            <p><b>1. Import a Module</b></p>
+
+<pre>
+import math
+
+print(math.sqrt(25))
+</pre>
+
+            <p>
+                The <b>import</b> keyword is used to load a module.
+            </p>
+
+
+            <p><b>2. Using a Module Function</b></p>
+
+<pre>
+import math
+
+print(math.pow(2, 3))
+</pre>
+
+            <p>
+                Use the module name followed by a dot
+                and the function name.
+            </p>
+
+
+            <p><b>3. Using a Module Constant</b></p>
+
+<pre>
+import math
+
+print(math.pi)
+</pre>
+
+            <p>
+                A module can also provide useful constants such
+                as <b>math.pi</b>.
+            </p>
+
+
+            <p><b>4. Random Module</b></p>
+
+<pre>
+import random
+
+number = random.randint(1, 10)
+
+print(number)
+</pre>
+
+            <p>
+                The <b>random</b> module can generate random values.
+            </p>
+
+
+            <p><b>5. Import Specific Items</b></p>
+
+<pre>
+from math import sqrt
+
+print(sqrt(36))
+</pre>
+
+            <p>
+                <b>from ... import ...</b> allows us to import
+                a specific function or value from a module.
+            </p>
+
+        </div>
+
+
+        <div class="info-box mission">
+
+            <h3>🎯 Mission</h3>
+
+            <p id="missionText">
+                Use Python modules and import useful functions.
+            </p>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h3>💡 Remember</h3>
+
+            <ul>
+                <li><b>import</b> is used to load a module.</li>
+                <li><b>math</b> provides mathematical functions.</li>
+                <li><b>random</b> provides random values.</li>
+                <li>Use <b>module.function()</b> when using an imported module.</li>
+                <li><b>from module import function</b> imports a specific function.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="editor-area">
+
+        <h2>💻 Write Your Python Code</h2>
+
+        <textarea
+            id="codeEditor"
+            placeholder="Write your Python code here..."
+        ></textarea>
+
+
+        <div>
+
+            <button
+                class="run-btn"
+                onclick="runCode()"
+            >
+                ▶ Run Code
+            </button>
+
+            <button
+                class="reset-btn"
+                onclick="resetCode()"
+            >
+                ↻ Reset
+            </button>
+
+            <button
+                class="hint-btn"
+                onclick="showHint()"
+            >
+                💡 Hint
+            </button>
+
+        </div>
+
+
+        <div id="hint"></div>
+
+
+        <div
+            id="output"
+            class="output"
+        >
+            Output will appear here...
+        </div>
+
+
+        <div id="message"></div>
+
+
+        <div
+            id="explanation"
+            class="explanation"
+        ></div>
+
+
+        <button
+            id="nextBtn"
+            class="next-btn"
+            onclick="nextChallenge()"
+        >
+            Next Challenge →
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const challenges = [
+
+    {
+        question:
+        "Import the math module and print the square root of 64 using math.sqrt().",
+
+        answer:
+`import math
+
+print(math.sqrt(64))`,
+
+        output:
+`8.0`,
+
+        hint:
+        "Import math first, then use math.sqrt() with 64.",
+
+        explanation:
+        "The math.sqrt() function returns the square root of a number. The square root of 64 is 8."
+    },
+
+
+    {
+        question:
+        "Import the math module and use math.pow() to calculate 3 raised to the power 4.",
+
+        answer:
+`import math
+
+print(math.pow(3, 4))`,
+
+        output:
+`81.0`,
+
+        hint:
+        "Use math.pow(base, exponent).",
+
+        explanation:
+        "math.pow(3, 4) calculates 3 raised to the power 4, which is 81."
+    },
+
+
+    {
+        question:
+        "Import the math module and print the value of math.pi.",
+
+        answer:
+`import math
+
+print(math.pi)`,
+
+        output:
+`3.141592653589793`,
+
+        hint:
+        "Import math and access pi using math.pi.",
+
+        explanation:
+        "math.pi is a constant provided by the math module that represents the value of π."
+    },
+
+
+    {
+        question:
+        "Import the random module and generate a random integer between 1 and 10 using random.randint().",
+
+        answer:
+`import random
+
+number = random.randint(1, 10)
+
+print(number)`,
+
+        output:
+`A random number between 1 and 10`,
+
+        hint:
+        "Use random.randint(1, 10) and store the result in a variable called number.",
+
+        explanation:
+        "random.randint(1, 10) generates a random integer from 1 through 10."
+    },
+
+
+    {
+        question:
+        "Import sqrt directly from the math module and print the square root of 36.",
+
+        answer:
+`from math import sqrt
+
+print(sqrt(36))`,
+
+        output:
+`6.0`,
+
+        hint:
+        "Use from math import sqrt. After that, use sqrt() directly.",
+
+        explanation:
+        "Using from math import sqrt imports only the sqrt function, so the module name is not needed when calling sqrt()."
+    }
+
+];
+
+
+let currentChallenge = 0;
+let score = 0;
+
+
+function normalizeCode(code) {
+
+    return code
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .trim()
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n")
+        .trim();
+
+}
+
+
+function loadChallenge() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+
+    document.getElementById("challengeNumber")
+        .textContent = currentChallenge + 1;
+
+
+    document.getElementById("score")
+        .textContent = score;
+
+
+    document.getElementById("missionText")
+        .textContent = challenge.question;
+
+
+    document.getElementById("codeEditor")
+        .value = "";
+
+
+    document.getElementById("output")
+        .textContent =
+        "Output will appear here...";
+
+
+    document.getElementById("message")
+        .textContent = "";
+
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+
+    document.getElementById("hint")
+        .style.display = "none";
+
+
+    document.getElementById("nextBtn")
+        .style.display = "none";
+
+}
+
+
+function runCode() {
+
+    const userCode =
+        document.getElementById("codeEditor").value;
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const output =
+        document.getElementById("output");
+
+    const message =
+        document.getElementById("message");
+
+    const explanation =
+        document.getElementById("explanation");
+
+
+    if (
+        normalizeCode(userCode) ===
+        normalizeCode(challenge.answer)
+    ) {
+
+        output.textContent =
+            challenge.output;
+
+
+        message.textContent =
+            "✅ Correct! Excellent work.";
+
+        message.style.color =
+            "#00ff66";
+
+
+        explanation.innerHTML =
+            "<h3>Explanation</h3><p>" +
+            challenge.explanation +
+            "</p>";
+
+
+        score += 2;
+
+
+        document.getElementById("score")
+            .textContent = score;
+
+
+        document.getElementById("nextBtn")
+            .style.display = "block";
+
+    } else {
+
+        output.textContent =
+            "Try again. Check your code and syntax.";
+
+
+        message.textContent =
+            "❌ Your code does not match the expected solution.";
+
+        message.style.color =
+            "#ff4d6d";
+
+
+        explanation.innerHTML = "";
+
+    }
+
+}
+
+
+function showHint() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const hint =
+        document.getElementById("hint");
+
+
+    hint.textContent =
+        "💡 Hint: " + challenge.hint;
+
+
+    hint.style.display =
+        "block";
+
+}
+
+
+function resetCode() {
+
+    document.getElementById("codeEditor")
+        .value = "";
+
+
+    document.getElementById("output")
+        .textContent =
+        "Output will appear here...";
+
+
+    document.getElementById("message")
+        .textContent = "";
+
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+
+    document.getElementById("hint")
+        .style.display = "none";
+
+
+    document.getElementById("nextBtn")
+        .style.display = "none";
+
+}
+
+
+function nextChallenge() {
+
+    currentChallenge++;
+
+
+    if (
+        currentChallenge <
+        challenges.length
+    ) {
+
+        loadChallenge();
+
+    } else {
+
+        finishLevel32();
+
+    }
+
+}
+
+
+function finishLevel32() {
+
+    localStorage.setItem(
+        "level32Completed",
+        "true"
+    );
+
+
+    alert(
+        "🎉 Congratulations! Level 32 Completed!"
+    );
+
+
+    window.location.href =
+        "complete.html";
+
+}
+
+
+loadChallenge();
+
+</script>
+
+</body>
+</html>

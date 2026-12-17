@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 27</title>
+
+<script src="game.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    background: #17243a;
+    color: #00ff66;
+    text-align: center;
+    padding: 18px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.game-container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.game-area {
+    flex: 1;
+}
+
+.editor-area {
+    flex: 1;
+    background: #1b263b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2,
+h3 {
+    color: #00ff66;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    background: #17243a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.info-box {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+pre {
+    background: #0b1220;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.mission {
+    border-left: 5px solid #00ff66;
+    padding-left: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 300px;
+    background: #0b1220;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.run-btn {
+    background: #20c997;
+    color: white;
+}
+
+.reset-btn {
+    background: #ffb703;
+    color: black;
+}
+
+.hint-btn {
+    background: #457b9d;
+    color: white;
+}
+
+.next-btn {
+    background: #00ff66;
+    color: black;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.output {
+    background: #0b1220;
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 80px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+
+.explanation {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 18px;
+    border-left: 5px solid #00ff66;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#hint {
+    display: none;
+    background: #17243a;
+    border-left: 5px solid #457b9d;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+#nextBtn {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .game-container {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    CODE GAME — LEVEL 27 🏗️
+</header>
+
+<div class="game-container">
+
+    <!-- LEFT SIDE -->
+    <div class="game-area">
+
+        <div class="status">
+            <span>
+                Score: <span id="score">0</span> / 10
+            </span>
+
+            <span>
+                Challenge:
+                <span id="challengeNumber">1</span> / 5
+            </span>
+        </div>
+
+
+        <div class="info-box">
+
+            <h2>LEVEL 27 — CONSTRUCTORS & OBJECT ATTRIBUTES 🏗️</h2>
+
+            <h3>Concept</h3>
+
+            <p>
+                In Python, the <b>__init__()</b> method is used to
+                initialize object attributes when an object is created.
+            </p>
+
+            <p>
+                This allows different objects of the same class to
+                store different values.
+            </p>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h3>📚 Learn</h3>
+
+            <p><b>1. __init__() Method</b></p>
+
+<pre>
+class Student:
+
+    def __init__(self):
+        self.name = "Aman"
+</pre>
+
+            <p>
+                The <b>__init__()</b> method runs automatically when
+                an object is created.
+            </p>
+
+
+            <p><b>2. Passing Values to an Object</b></p>
+
+<pre>
+class Student:
+
+    def __init__(self, name):
+        self.name = name
+</pre>
+
+            <p>
+                Values can be passed while creating an object.
+            </p>
+
+
+            <p><b>3. Object-Specific Attributes</b></p>
+
+<pre>
+student1 = Student("Aman")
+student2 = Student("Riya")
+</pre>
+
+            <p>
+                Both objects belong to the same class but can have
+                different values.
+            </p>
+
+
+            <p><b>4. Using self</b></p>
+
+<pre>
+self.name
+self.age
+</pre>
+
+            <p>
+                <b>self</b> refers to the current object.
+            </p>
+
+
+            <p><b>5. Using Attributes in Methods</b></p>
+
+<pre>
+def show(self):
+    print(self.name)
+</pre>
+
+            <p>
+                A method can use the attributes of the current object.
+            </p>
+
+        </div>
+
+
+        <div class="info-box mission">
+
+            <h3>🎯 Mission</h3>
+
+            <p id="missionText">
+                Use __init__() to create objects with different values.
+            </p>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h3>💡 Remember</h3>
+
+            <ul>
+                <li><b>__init__()</b> initializes an object.</li>
+                <li><b>self</b> refers to the current object.</li>
+                <li>Values can be passed during object creation.</li>
+                <li>Different objects can have different attributes.</li>
+                <li>Methods can use object attributes.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="editor-area">
+
+        <h2>💻 Write Your Python Code</h2>
+
+        <textarea
+            id="codeEditor"
+            placeholder="Write your Python code here..."
+        ></textarea>
+
+
+        <div>
+
+            <button
+                class="run-btn"
+                onclick="runCode()"
+            >
+                ▶ Run Code
+            </button>
+
+
+            <button
+                class="reset-btn"
+                onclick="resetCode()"
+            >
+                ↻ Reset
+            </button>
+
+
+            <button
+                class="hint-btn"
+                onclick="showHint()"
+            >
+                💡 Hint
+            </button>
+
+        </div>
+
+
+        <div id="hint"></div>
+
+
+        <div
+            id="output"
+            class="output"
+        >
+            Output will appear here...
+        </div>
+
+
+        <div id="message"></div>
+
+
+        <div
+            id="explanation"
+            class="explanation"
+        ></div>
+
+
+        <button
+            id="nextBtn"
+            class="next-btn"
+            onclick="nextChallenge()"
+        >
+            Next Challenge →
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const challenges = [
+
+    {
+        question:
+        "Create a Student class with __init__() that accepts a name. Create an object with the name 'Harsh' and print the name.",
+
+        answer:
+`class Student:
+
+    def __init__(self, name):
+        self.name = name
+
+student1 = Student("Harsh")
+
+print(student1.name)`,
+
+        output:
+`Harsh`,
+
+        hint:
+        "Create __init__(self, name), store the value using self.name, then create the object by passing 'Harsh'.",
+
+        explanation:
+        "__init__() receives the name and stores it in the object's self.name attribute."
+    },
+
+
+    {
+        question:
+        "Create a Student class with __init__() that accepts name and age. Create one object and print both values.",
+
+        answer:
+`class Student:
+
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+student1 = Student("Harsh", 20)
+
+print(student1.name)
+print(student1.age)`,
+
+        output:
+`Harsh
+20`,
+
+        hint:
+        "Pass name and age to __init__(). Store them using self.name and self.age.",
+
+        explanation:
+        "The constructor initializes two attributes of the Student object: name and age."
+    },
+
+
+    {
+        question:
+        "Create a Student class that accepts name and age. Create two objects with different values and print their names and ages.",
+
+        answer:
+`class Student:
+
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+student1 = Student("Harsh", 20)
+student2 = Student("Aman", 21)
+
+print(student1.name)
+print(student1.age)
+
+print(student2.name)
+print(student2.age)`,
+
+        output:
+`Harsh
+20
+Aman
+21`,
+
+        hint:
+        "Create two Student objects and pass different name and age values to each object.",
+
+        explanation:
+        "The same class can create multiple objects, and each object can store its own values."
+    },
+
+
+    {
+        question:
+        "Create a Rectangle class with length and width. Use a method area() to calculate and print the area.",
+
+        answer:
+`class Rectangle:
+
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
+
+    def area(self):
+        print(self.length * self.width)
+
+rectangle1 = Rectangle(10, 5)
+
+rectangle1.area()`,
+
+        output:
+`50`,
+
+        hint:
+        "Store length and width in __init__(). In area(), multiply self.length by self.width.",
+
+        explanation:
+        "The Rectangle object stores length and width, and the area() method uses those attributes to calculate the area."
+    },
+
+
+    {
+        question:
+        "Create a BankAccount class with account holder name and balance. Use a display() method to print both values.",
+
+        answer:
+`class BankAccount:
+
+    def __init__(self, name, balance):
+        self.name = name
+        self.balance = balance
+
+    def display(self):
+        print(self.name)
+        print(self.balance)
+
+account1 = BankAccount("Harsh", 5000)
+
+account1.display()`,
+
+        output:
+`Harsh
+5000`,
+
+        hint:
+        "Use __init__(self, name, balance) and store both values. Then create display() to print them.",
+
+        explanation:
+        "The BankAccount object stores the account holder and balance as object attributes."
+    }
+
+];
+
+
+let currentChallenge = 0;
+let score = 0;
+
+
+function normalizeCode(code) {
+
+    return code
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .trim()
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n")
+        .trim();
+
+}
+
+
+function loadChallenge() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+
+    document.getElementById("challengeNumber")
+        .textContent = currentChallenge + 1;
+
+
+    document.getElementById("score")
+        .textContent = score;
+
+
+    document.getElementById("missionText")
+        .textContent = challenge.question;
+
+
+    document.getElementById("codeEditor")
+        .value = "";
+
+
+    document.getElementById("output")
+        .textContent = "Output will appear here...";
+
+
+    document.getElementById("message")
+        .textContent = "";
+
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+
+    document.getElementById("hint")
+        .style.display = "none";
+
+
+    document.getElementById("nextBtn")
+        .style.display = "none";
+
+}
+
+
+function runCode() {
+
+    const userCode =
+        document.getElementById("codeEditor").value;
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const output =
+        document.getElementById("output");
+
+    const message =
+        document.getElementById("message");
+
+    const explanation =
+        document.getElementById("explanation");
+
+
+    if (
+        normalizeCode(userCode) ===
+        normalizeCode(challenge.answer)
+    ) {
+
+        output.textContent =
+            challenge.output;
+
+
+        message.textContent =
+            "✅ Correct! Excellent work.";
+
+        message.style.color =
+            "#00ff66";
+
+
+        explanation.innerHTML =
+            "<h3>Explanation</h3><p>" +
+            challenge.explanation +
+            "</p>";
+
+
+        score += 2;
+
+
+        document.getElementById("score")
+            .textContent = score;
+
+
+        document.getElementById("nextBtn")
+            .style.display = "block";
+
+    } else {
+
+        output.textContent =
+            "Try again. Check your code and syntax.";
+
+
+        message.textContent =
+            "❌ Your code does not match the expected solution.";
+
+        message.style.color =
+            "#ff4d6d";
+
+
+        explanation.innerHTML = "";
+
+    }
+
+}
+
+
+function showHint() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const hint =
+        document.getElementById("hint");
+
+
+    hint.textContent =
+        "💡 Hint: " + challenge.hint;
+
+
+    hint.style.display =
+        "block";
+
+}
+
+
+function resetCode() {
+
+    document.getElementById("codeEditor")
+        .value = "";
+
+
+    document.getElementById("output")
+        .textContent =
+        "Output will appear here...";
+
+
+    document.getElementById("message")
+        .textContent = "";
+
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+
+    document.getElementById("hint")
+        .style.display = "none";
+
+
+    document.getElementById("nextBtn")
+        .style.display = "none";
+
+}
+
+
+function nextChallenge() {
+
+    currentChallenge++;
+
+
+    if (
+        currentChallenge <
+        challenges.length
+    ) {
+
+        loadChallenge();
+
+    } else {
+
+        finishLevel27();
+
+    }
+
+}
+
+
+function finishLevel27() {
+
+    localStorage.setItem(
+        "level27Completed",
+        "true"
+    );
+
+
+    alert(
+        "🎉 Congratulations! Level 27 Completed!"
+    );
+
+
+    window.location.href =
+        "complete.html";
+
+}
+
+
+loadChallenge();
+
+</script>
+
+</body>
+</html>

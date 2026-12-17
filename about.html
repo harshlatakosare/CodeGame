@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>CodeGame - About</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+
+/* HEADER */
+
+header {
+    background: #17243a;
+    padding: 25px 20px;
+    text-align: center;
+    border-bottom: 2px solid #00ff66;
+}
+
+header h1 {
+    margin: 0;
+    color: #00ff66;
+    font-size: 32px;
+    text-shadow: 0 0 12px #00ff66;
+}
+
+header p {
+    color: #aaffcc;
+}
+
+
+/* MAIN */
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+
+/* SECTION */
+
+.section {
+    background: #17243a;
+    border: 1px solid #34445c;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.section h2 {
+    color: #00ff66;
+    margin-top: 0;
+}
+
+.section p {
+    color: #c2cad4;
+    line-height: 1.7;
+}
+
+
+/* FEATURES */
+
+.features {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(200px, 1fr));
+
+    gap: 18px;
+}
+
+.feature {
+    background: #101827;
+    border: 1px solid #34445c;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.feature-icon {
+    font-size: 40px;
+}
+
+.feature h3 {
+    color: #00ff66;
+}
+
+.feature p {
+    color: #aeb8c4;
+    line-height: 1.5;
+}
+
+
+/* STEPS */
+
+.steps {
+    counter-reset: step;
+}
+
+.step {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    margin: 18px 0;
+}
+
+.step-number {
+    min-width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #00ff66;
+    color: #061008;
+
+    border-radius: 50%;
+
+    font-weight: bold;
+}
+
+.step-content h3 {
+    margin: 0 0 5px;
+    color: #00ff66;
+}
+
+.step-content p {
+    margin: 0;
+}
+
+
+/* CONCEPTS */
+
+.concepts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.concept {
+    padding: 9px 15px;
+
+    border: 1px solid #00ff66;
+
+    border-radius: 20px;
+
+    color: #aaffcc;
+}
+
+
+/* BUTTONS */
+
+.buttons {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.btn {
+    display: inline-block;
+
+    padding: 12px 24px;
+
+    margin: 6px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+}
+
+.start-btn {
+    background: #00ff66;
+    color: #061008;
+}
+
+.home-btn {
+    background: transparent;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+}
+
+.start-btn:hover {
+    box-shadow: 0 0 20px #00ff66;
+}
+
+.home-btn:hover {
+    background: #00ff66;
+    color: #061008;
+}
+
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+
+    padding: 20px;
+
+    color: #788493;
+
+    border-top: 1px solid #263247;
+}
+
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    .container {
+        padding: 20px 15px;
+    }
+
+    .section {
+        padding: 20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>💻 CODE GAME</h1>
+
+    <p>
+        Learn Coding • Play • Complete • Achieve
+    </p>
+
+</header>
+
+
+<div class="container">
+
+
+    <!-- ABOUT -->
+
+    <div class="section">
+
+        <h2>
+            📚 What is CodeGame?
+        </h2>
+
+        <p>
+
+            CodeGame is an interactive coding
+            learning platform designed to make
+            programming easier and more enjoyable.
+
+            Instead of only reading theory,
+            players learn programming concepts
+            by solving coding challenges.
+
+            The platform provides 50 progressive
+            levels where learners can practice
+            Python, NumPy and Pandas concepts
+            step by step.
+
+        </p>
+
+    </div>
+
+
+    <!-- HOW TO PLAY -->
+
+    <div class="section">
+
+        <h2>
+            🎮 How to Play
+        </h2>
+
+
+        <div class="steps">
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    1
+                </div>
+
+                <div class="step-content">
+
+                    <h3>
+                        Login
+                    </h3>
+
+                    <p>
+                        Enter your name and mobile
+                        number to start the game.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    2
+                </div>
+
+                <div class="step-content">
+
+                    <h3>
+                        Start Level 1
+                    </h3>
+
+                    <p>
+                        Begin with the first coding
+                        challenge and learn the basics.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    3
+                </div>
+
+                <div class="step-content">
+
+                    <h3>
+                        Solve Challenges
+                    </h3>
+
+                    <p>
+                        Write the correct Python code
+                        and submit your answer.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    4
+                </div>
+
+                <div class="step-content">
+
+                    <h3>
+                        Unlock Levels
+                    </h3>
+
+                    <p>
+                        Complete the current level
+                        to unlock the next level.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    5
+                </div>
+
+                <div class="step-content">
+
+                    <h3>
+                        Earn Achievements
+                    </h3>
+
+                    <p>
+                        Complete milestones and
+                        unlock achievement badges.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- FEATURES -->
+
+    <div class="section">
+
+        <h2>
+            ⭐ Game Features
+        </h2>
+
+
+        <div class="features">
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🔐
+                </div>
+
+                <h3>
+                    Level Unlock
+                </h3>
+
+                <p>
+                    Levels unlock one by one as
+                    you complete the previous level.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    ⭐
+                </div>
+
+                <h3>
+                    Score System
+                </h3>
+
+                <p>
+                    Earn 10 marks for completing
+                    each level through coding challenges.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    🏆
+                </div>
+
+                <h3>
+                    Achievements
+                </h3>
+
+                <p>
+                    Unlock badges as you complete
+                    important learning milestones.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Progress Tracking
+                </h3>
+
+                <p>
+                    Track completed levels and
+                    overall learning progress.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- CONCEPTS -->
+
+    <div class="section">
+
+        <h2>
+            💡 Coding Concepts
+        </h2>
+
+        <p>
+            CodeGame covers programming concepts
+            progressively across 50 levels.
+        </p>
+
+
+        <div class="concepts">
+
+            <div class="concept">
+                Python Basics
+            </div>
+
+            <div class="concept">
+                Variables
+            </div>
+
+            <div class="concept">
+                Data Types
+            </div>
+
+            <div class="concept">
+                Operators
+            </div>
+
+            <div class="concept">
+                Conditions
+            </div>
+
+            <div class="concept">
+                Loops
+            </div>
+
+            <div class="concept">
+                Functions
+            </div>
+
+            <div class="concept">
+                Strings
+            </div>
+
+            <div class="concept">
+                Lists
+            </div>
+
+            <div class="concept">
+                Tuples
+            </div>
+
+            <div class="concept">
+                Dictionaries
+            </div>
+
+            <div class="concept">
+                Sets
+            </div>
+
+            <div class="concept">
+                Exception Handling
+            </div>
+
+            <div class="concept">
+                Recursion
+            </div>
+
+            <div class="concept">
+                Lambda Functions
+            </div>
+
+            <div class="concept">
+                File Handling
+            </div>
+
+            <div class="concept">
+                *args & **kwargs
+            </div>
+
+            <div class="concept">
+                Object-Oriented Programming
+            </div>
+
+            <div class="concept">
+                Classes & Objects
+            </div>
+
+            <div class="concept">
+                Constructors
+            </div>
+
+            <div class="concept">
+                Encapsulation
+            </div>
+
+            <div class="concept">
+                Inheritance
+            </div>
+
+            <div class="concept">
+                Polymorphism
+            </div>
+
+            <div class="concept">
+                Abstraction
+            </div>
+
+            <div class="concept">
+                Modules
+            </div>
+
+            <div class="concept">
+                NumPy
+            </div>
+
+            <div class="concept">
+                NumPy Arrays
+            </div>
+
+            <div class="concept">
+                Indexing & Slicing
+            </div>
+
+            <div class="concept">
+                Boolean Indexing
+            </div>
+
+            <div class="concept">
+                Fancy Indexing
+            </div>
+
+            <div class="concept">
+                Reshape & Transpose
+            </div>
+
+            <div class="concept">
+                NumPy Statistics
+            </div>
+
+            <div class="concept">
+                NumPy Sorting
+            </div>
+
+            <div class="concept">
+                Broadcasting
+            </div>
+
+            <div class="concept">
+                Pandas Series
+            </div>
+
+            <div class="concept">
+                Pandas DataFrame
+            </div>
+
+            <div class="concept">
+                Data Selection
+            </div>
+
+            <div class="concept">
+                Data Filtering
+            </div>
+
+            <div class="concept">
+                Sorting & Ranking
+            </div>
+
+            <div class="concept">
+                Data Analysis
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- COURSE STRUCTURE -->
+
+    <div class="section">
+
+        <h2>
+            📚 Course Structure
+        </h2>
+
+        <p>
+
+            <strong>Levels 1–10:</strong>
+            Python fundamentals and basic coding challenges.
+
+        </p>
+
+        <p>
+
+            <strong>Levels 11–32:</strong>
+            Python programming, functions,
+            exception handling, file handling
+            and Object-Oriented Programming.
+
+        </p>
+
+        <p>
+
+            <strong>Levels 33–45:</strong>
+            NumPy arrays, indexing, slicing,
+            statistics, sorting and broadcasting.
+
+        </p>
+
+        <p>
+
+            <strong>Levels 46–50:</strong>
+            Pandas Series, DataFrames,
+            selection, filtering, sorting,
+            ranking and data analysis.
+
+        </p>
+
+    </div>
+
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+        <a
+            href="levels.html"
+            class="btn start-btn">
+
+            🎮 PLAY GAME
+
+        </a>
+
+
+        <a
+            href="index.html"
+            class="btn home-btn">
+
+            🏠 HOME
+
+        </a>
+
+    </div>
+
+
+</div>
+
+
+<footer>
+
+    © 2026 CodeGame | Learn • Code • Play
+
+</footer>
+
+
+</body>
+
+</html>

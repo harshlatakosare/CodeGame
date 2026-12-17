@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>CodeGame - Login</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    background: #17243a;
+    border: 1px solid #00ff66;
+    border-radius: 18px;
+    padding: 35px;
+    text-align: center;
+    box-shadow: 0 0 25px rgba(0,255,102,0.20);
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: bold;
+    color: #00ff66;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aab4c0;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #aaffcc;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    background: #0b1220;
+    border: 1px solid #34445c;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #00ff66;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+    background: #00ff66;
+    color: #061008;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.error {
+    display: none;
+    color: #ff5555;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+.success {
+    display: none;
+    color: #00ff66;
+    font-size: 14px;
+    margin-top: 15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-page">
+
+<div class="login-box">
+
+<div class="logo">
+    &lt;/&gt; CodeGame
+</div>
+
+<p class="subtitle">
+    Login to start your coding adventure 🚀
+</p>
+
+
+<!-- NAME -->
+
+<div class="form-group">
+
+<label for="name">
+    Enter Your Name
+</label>
+
+<input
+    type="text"
+    id="name"
+    placeholder="Enter your name"
+    required>
+
+</div>
+
+
+<!-- PHONE -->
+
+<div class="form-group">
+
+<label for="phone">
+    Enter Mobile Number
+</label>
+
+<input
+    type="tel"
+    id="phone"
+    placeholder="Enter 10-digit mobile number"
+    maxlength="10"
+    inputmode="numeric"
+    required>
+
+</div>
+
+
+<!-- LOGIN BUTTON -->
+
+<button
+    type="button"
+    id="loginBtn"
+    class="login-btn">
+
+    🚀 Continue to CodeGame
+
+</button>
+
+
+<p id="error" class="error"></p>
+
+<p id="success" class="success"></p>
+
+</div>
+
+</div>
+
+
+<!-- ==============================
+     FIREBASE FIRESTORE
+================================ -->
+
+<script type="module">
+
+import {
+    db
+} from "./firebase-configuration.js";
+
+
+import {
+    doc,
+    getDoc,
+    setDoc
+} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const nameInput =
+    document.getElementById("name");
+
+const phoneInput =
+    document.getElementById("phone");
+
+const loginBtn =
+    document.getElementById("loginBtn");
+
+const error =
+    document.getElementById("error");
+
+const success =
+    document.getElementById("success");
+
+
+/* =========================
+   TOTAL LEVELS
+========================= */
+
+const TOTAL_LEVELS = 50;
+
+
+/* =========================
+   PHONE INPUT
+========================= */
+
+phoneInput.addEventListener(
+    "input",
+    function () {
+
+        this.value =
+            this.value.replace(/\D/g, "");
+
+    }
+);
+
+
+/* =========================
+   CLEAR OLD LOCAL PROGRESS
+========================= */
+
+function clearLocalGameProgress() {
+
+    for (
+        let i = 1;
+        i <= TOTAL_LEVELS;
+        i++
+    ) {
+
+        localStorage.removeItem(
+            "level" + i + "Completed"
+        );
+
+        localStorage.removeItem(
+            "level" + i + "Unlocked"
+        );
+
+    }
+
+
+    localStorage.setItem(
+        "level1Unlocked",
+        "true"
+    );
+
+
+    localStorage.setItem(
+        "gameScore",
+        "0"
+    );
+
+}
+
+
+/* =========================
+   LOAD PLAYER PROGRESS
+========================= */
+
+function loadPlayerProgress(userData) {
+
+    /* SCORE */
+
+    const score =
+        Number(userData.score) || 0;
+
+
+    localStorage.setItem(
+        "gameScore",
+        score
+    );
+
+
+    /* COMPLETED LEVELS */
+
+    let completedLevels =
+        Array.isArray(
+            userData.completedLevels
+        )
+            ? userData.completedLevels
+            : [];
+
+
+    completedLevels =
+        [
+            ...new Set(
+                completedLevels
+                    .map(Number)
+                    .filter(
+                        level =>
+                            level >= 1 &&
+                            level <= TOTAL_LEVELS
+                    )
+            )
+        ];
+
+
+    /* SAVE COMPLETED LEVELS */
+
+    completedLevels.forEach(
+        function(level) {
+
+            localStorage.setItem(
+                "level" + level + "Completed",
+                "true"
+            );
+
+        }
+    );
+
+
+    /* =========================
+       UNLOCK LEVELS
+    ========================= */
+
+    localStorage.setItem(
+        "level1Unlocked",
+        "true"
+    );
+
+
+    completedLevels.forEach(
+        function(level) {
+
+            if (
+                level < TOTAL_LEVELS
+            ) {
+
+                localStorage.setItem(
+                    "level" + (level + 1) + "Unlocked",
+                    "true"
+                );
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================
+   LOGIN
+========================= */
+
+loginBtn.addEventListener(
+    "click",
+    async function () {
+
+        error.style.display = "none";
+        success.style.display = "none";
+
+
+        const name =
+            nameInput.value.trim();
+
+        const phone =
+            phoneInput.value.trim();
+
+
+        /* =========================
+           VALIDATION
+        ========================= */
+
+        if (name === "") {
+
+            error.textContent =
+                "Please enter your name.";
+
+            error.style.display =
+                "block";
+
+            return;
+        }
+
+
+        if (!/^[6-9]\d{9}$/.test(phone)) {
+
+            error.textContent =
+                "Please enter a valid 10-digit mobile number.";
+
+            error.style.display =
+                "block";
+
+            return;
+        }
+
+
+        loginBtn.disabled = true;
+
+        loginBtn.textContent =
+            "Connecting...";
+
+
+        try {
+
+            /* =========================
+               PLAYER ID
+            ========================= */
+
+            const userId =
+                "+91" + phone;
+
+
+            const userRef =
+                doc(
+                    db,
+                    "users",
+                    userId
+                );
+
+
+            const userSnap =
+                await getDoc(userRef);
+
+
+            /* =========================
+               VERY IMPORTANT
+               CLEAR PREVIOUS PLAYER
+               DATA FIRST
+            ========================= */
+
+            clearLocalGameProgress();
+
+
+            /* =========================
+               EXISTING USER
+            ========================= */
+
+            if (userSnap.exists()) {
+
+                const userData =
+                    userSnap.data();
+
+
+                localStorage.setItem(
+                    "playerName",
+                    userData.name || name
+                );
+
+
+                localStorage.setItem(
+                    "playerPhone",
+                    phone
+                );
+
+
+                localStorage.setItem(
+                    "playerId",
+                    userId
+                );
+
+
+                /*
+                 * Load THIS player's
+                 * Firebase progress.
+                 */
+
+                loadPlayerProgress(
+                    userData
+                );
+
+            }
+
+
+            /* =========================
+               NEW USER
+            ========================= */
+
+            else {
+
+                await setDoc(
+                    userRef,
+                    {
+                        name: name,
+                        phone: phone,
+                        uid: userId,
+                        score: 0,
+                        completedLevels: [],
+                        achievements: []
+                    }
+                );
+
+
+                localStorage.setItem(
+                    "playerName",
+                    name
+                );
+
+
+                localStorage.setItem(
+                    "playerPhone",
+                    phone
+                );
+
+
+                localStorage.setItem(
+                    "playerId",
+                    userId
+                );
+
+
+                /*
+                 * New player starts
+                 * from zero.
+                 */
+
+                localStorage.setItem(
+                    "gameScore",
+                    "0"
+                );
+
+
+                localStorage.setItem(
+                    "level1Unlocked",
+                    "true"
+                );
+
+            }
+
+
+            /* =========================
+               SUCCESS
+            ========================= */
+
+            success.textContent =
+                "Login successful! Opening CodeGame...";
+
+            success.style.display =
+                "block";
+
+
+            /* =========================
+               DASHBOARD
+            ========================= */
+
+            setTimeout(
+                function () {
+
+                    window.location.href =
+                        "dashboard.html";
+
+                },
+                800
+            );
+
+        }
+
+        catch (errorObject) {
+
+            console.error(
+                "Firestore Error:",
+                errorObject
+            );
+
+
+            error.textContent =
+                "Unable to login. Please check your Firebase connection and Firestore rules.";
+
+            error.style.display =
+                "block";
+
+
+            loginBtn.disabled =
+                false;
+
+            loginBtn.textContent =
+                "🚀 Continue to CodeGame";
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

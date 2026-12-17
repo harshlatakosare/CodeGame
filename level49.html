@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 49 - Pandas Function Application, Sorting & Ranking</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            background: #17243a;
+            color: #00ff66;
+            text-align: center;
+            padding: 24px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .game-container {
+            display: flex;
+            gap: 25px;
+            padding: 25px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .game-area {
+            flex: 1;
+        }
+
+        .editor-area {
+            flex: 1;
+            background: #1b263b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        h2,
+        h3 {
+            color: #00ff66;
+        }
+
+        .status {
+            display: flex;
+            justify-content: space-between;
+            background: #17243a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .info-box {
+            background: #17243a;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .mission {
+            border-left: 5px solid #00ff66;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: #0b1220;
+            color: #00ff66;
+            border: 1px solid #00ff66;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: Consolas, monospace;
+            font-size: 15px;
+            resize: vertical;
+            outline: none;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin: 8px 5px 0 0;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .run-btn {
+            background: #20c997;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #ffb703;
+            color: black;
+        }
+
+        .hint-btn {
+            background: #457b9d;
+            color: white;
+        }
+
+        .next-btn {
+            background: #00ff66;
+            color: black;
+            width: 100%;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .output-box {
+            background: #0b1220;
+            border: 1px solid #00ff66;
+            color: #00ff66;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 18px;
+            min-height: 80px;
+            white-space: pre-wrap;
+            font-family: Consolas, monospace;
+        }
+
+        .explanation {
+            background: #17243a;
+            border-left: 5px solid #00ff66;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 18px;
+        }
+
+        #hintBox {
+            display: none;
+            background: #17243a;
+            border-left: 5px solid #457b9d;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        #successMessage {
+            color: #00ff66;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        #errorMessage {
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        ul {
+            line-height: 1.8;
+        }
+
+        code {
+            color: #00ff66;
+        }
+
+        @media (max-width: 800px) {
+            .game-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    CodeGame - Level 49: Pandas Function Application, Sorting & Ranking
+</header>
+
+<div class="game-container">
+
+    <div class="game-area">
+
+        <div class="status">
+            <span>Level: 49</span>
+            <span>Score: <span id="score">0</span></span>
+        </div>
+
+        <div class="info-box">
+            <h2>Learn</h2>
+
+            <p>
+                Pandas provides functions to apply operations to Series and
+                DataFrame data.
+            </p>
+
+            <ul>
+                <li><code>apply()</code> can apply a function to data.</li>
+                <li><code>axis=0</code> applies an operation column-wise.</li>
+                <li><code>axis=1</code> applies an operation row-wise.</li>
+                <li><code>map()</code> works with individual values of a Series.</li>
+                <li><code>applymap()</code> can transform elements of a DataFrame.</li>
+                <li><code>sort_values()</code> is used to sort data.</li>
+                <li><code>rank()</code> assigns numerical positions to values.</li>
+            </ul>
+
+            <p>
+                Sorting can be performed in ascending or descending order.
+            </p>
+
+            <p>
+                Ranking assigns a numerical position to values according to
+                their order.
+            </p>
+        </div>
+
+        <div class="info-box mission">
+            <h2>Mission</h2>
+            <p id="challengeText"></p>
+        </div>
+
+        <div class="info-box">
+            <h3>Example</h3>
+            <p id="exampleText"></p>
+        </div>
+
+        <div class="info-box">
+            <h3>Hint</h3>
+
+            <button class="hint-btn" onclick="showHint()">
+                Show Hint
+            </button>
+
+            <div id="hintBox">
+                <p id="hintText"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="editor-area">
+
+        <h2>Write Your Code</h2>
+
+        <textarea
+            id="codeEditor"
+            placeholder="Write your Python code here..."
+        ></textarea>
+
+        <div>
+            <button class="run-btn" onclick="runCode()">
+                Run Code
+            </button>
+
+            <button class="reset-btn" onclick="resetCode()">
+                Reset
+            </button>
+        </div>
+
+        <div id="message"></div>
+
+        <div class="output-box">
+            <strong>Output:</strong>
+            <div id="outputBox"></div>
+        </div>
+
+        <div class="explanation">
+            <h3>Explanation</h3>
+
+            <p id="explanationText">
+                Complete the challenge to see the explanation.
+            </p>
+        </div>
+
+        <button
+            class="next-btn"
+            id="nextButton"
+            onclick="nextChallenge()"
+        >
+            Next Challenge
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+    const challenges = [
+
+        {
+            question:
+                "Create a Series and use apply() with a lambda function to multiply every value by 2.",
+
+            example:
+                "Apply a function that adds 5 to every value.",
+
+            hint:
+                "Use Series.apply() with a lambda expression.",
+
+            answer:
+`import pandas as pd
+
+s = pd.Series([1, 2, 3])
+print(s.apply(lambda x: x * 2))`,
+
+            output:
+`0    2
+1    4
+2    6
+dtype: int64`,
+
+            explanation:
+                "apply() applies a function to the values of a Series. Here, the lambda function multiplies each value by 2."
+        },
+
+        {
+            question:
+                "Create a DataFrame with columns A and B and use apply() with axis=1 to calculate the sum of each row.",
+
+            example:
+                "Apply an operation column-wise using axis=0.",
+
+            hint:
+                "Use df.apply() with sum and set axis to 1 for row-wise operation.",
+
+            answer:
+`import pandas as pd
+
+data = {
+    "A": [1, 2],
+    "B": [3, 4]
+}
+
+df = pd.DataFrame(data)
+print(df.apply(sum, axis=1))`,
+
+            output:
+`0    4
+1    6
+dtype: int64`,
+
+            explanation:
+                "With axis=1, apply() works row-wise. Each row is passed to the sum function."
+        },
+
+        {
+            question:
+                "Create a DataFrame of students and sort it by Marks in ascending order using sort_values().",
+
+            example:
+                "Sort a DataFrame by Age in ascending order.",
+
+            hint:
+                "Use sort_values() and provide Marks as the column to sort by.",
+
+            answer:
+`import pandas as pd
+
+data = {
+    "Name": ["Aman", "Riya", "Neha"],
+    "Marks": [85, 95, 78]
+}
+
+df = pd.DataFrame(data)
+print(df.sort_values(by="Marks"))`,
+
+            output:
+`   Name  Marks
+2  Neha     78
+0  Aman     85
+1  Riya     95`,
+
+            explanation:
+                "sort_values() sorts rows according to the values in the specified column. By default, sorting is ascending."
+        },
+
+        {
+            question:
+                "Create a DataFrame of students and sort it by Marks in descending order.",
+
+            example:
+                "Sort a DataFrame by Marks in ascending order.",
+
+            hint:
+                "Use sort_values() and set ascending to False.",
+
+            answer:
+`import pandas as pd
+
+data = {
+    "Name": ["Aman", "Riya", "Neha"],
+    "Marks": [85, 95, 78]
+}
+
+df = pd.DataFrame(data)
+print(df.sort_values(by="Marks", ascending=False))`,
+
+            output:
+`   Name  Marks
+1  Riya     95
+0  Aman     85
+2  Neha     78`,
+
+            explanation:
+                "Setting ascending=False sorts the values from highest to lowest."
+        },
+
+        {
+            question:
+                "Create a DataFrame of students and add a Rank column based on Marks, with the highest Marks getting rank 1.",
+
+            example:
+                "Create a ranking column where the lowest value receives rank 1.",
+
+            hint:
+                "Use rank() on the Marks column and set ascending to False.",
+
+            answer:
+`import pandas as pd
+
+data = {
+    "Name": ["Aman", "Riya", "Neha"],
+    "Marks": [85, 95, 78]
+}
+
+df = pd.DataFrame(data)
+df["Rank"] = df["Marks"].rank(ascending=False)
+print(df)`,
+
+            output:
+`   Name  Marks  Rank
+0  Aman     85   2.0
+1  Riya     95   1.0
+2  Neha     78   3.0`,
+
+            explanation:
+                "rank() assigns a numerical position to values. With ascending=False, the highest value receives rank 1."
+        }
+
+    ];
+
+    let currentChallenge = 0;
+    let score = 0;
+    let completed = false;
+
+    const codeEditor =
+        document.getElementById("codeEditor");
+
+    const challengeText =
+        document.getElementById("challengeText");
+
+    const exampleText =
+        document.getElementById("exampleText");
+
+    const hintText =
+        document.getElementById("hintText");
+
+    const hintBox =
+        document.getElementById("hintBox");
+
+    const outputBox =
+        document.getElementById("outputBox");
+
+    const explanationText =
+        document.getElementById("explanationText");
+
+    const message =
+        document.getElementById("message");
+
+    const nextButton =
+        document.getElementById("nextButton");
+
+
+    function loadChallenge() {
+
+        const challenge =
+            challenges[currentChallenge];
+
+        challengeText.textContent =
+            challenge.question;
+
+        exampleText.textContent =
+            challenge.example;
+
+        hintText.textContent =
+            challenge.hint;
+
+        codeEditor.value = "";
+
+        outputBox.textContent = "";
+
+        explanationText.textContent =
+            "Complete the challenge to see the explanation.";
+
+        message.innerHTML = "";
+
+        hintBox.style.display = "none";
+
+        nextButton.style.display = "none";
+
+        codeEditor.disabled = false;
+    }
+
+
+    function normalizeCode(code) {
+
+        return code
+            .replace(/\r\n/g, "\n")
+            .trim()
+            .replace(/\s+/g, " ");
+    }
+
+
+    function runCode() {
+
+        if (completed) return;
+
+        const userCode =
+            codeEditor.value;
+
+        if (userCode.trim() === "") {
+
+            message.innerHTML =
+                '<div id="errorMessage">Please write your code first.</div>';
+
+            return;
+        }
+
+        const challenge =
+            challenges[currentChallenge];
+
+        if (
+            normalizeCode(userCode) ===
+            normalizeCode(challenge.answer)
+        ) {
+
+            score += 2;
+
+            document.getElementById("score").textContent =
+                score;
+
+            outputBox.textContent =
+                challenge.output;
+
+            message.innerHTML =
+                '<div id="successMessage">Code executed successfully!</div>';
+
+            explanationText.textContent =
+                challenge.explanation;
+
+            nextButton.style.display =
+                "block";
+
+            codeEditor.disabled = true;
+
+        } else {
+
+            outputBox.textContent =
+                "Your code does not match the expected solution.";
+
+            message.innerHTML =
+                '<div id="errorMessage">Incorrect. Check your code and try again.</div>';
+        }
+    }
+
+
+    function showHint() {
+
+        hintBox.style.display =
+            "block";
+    }
+
+
+    function resetCode() {
+
+        codeEditor.value = "";
+
+        outputBox.textContent = "";
+
+        message.innerHTML = "";
+
+        explanationText.textContent =
+            "Complete the challenge to see the explanation.";
+
+        hintBox.style.display =
+            "none";
+
+        codeEditor.disabled = false;
+
+        nextButton.style.display =
+            "none";
+    }
+
+
+    function nextChallenge() {
+
+        if (
+            currentChallenge <
+            challenges.length - 1
+        ) {
+
+            currentChallenge++;
+
+            loadChallenge();
+
+        } else {
+
+            completed = true;
+
+            localStorage.setItem(
+                "level49Completed",
+                "true"
+            );
+
+            localStorage.setItem(
+                "level49Score",
+                score
+            );
+
+            window.location.href =
+                "complete.html?level=49&score=" + score;
+        }
+    }
+
+
+    loadChallenge();
+
+</script>
+
+</body>
+</html>

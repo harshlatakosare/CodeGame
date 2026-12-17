@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 19</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#101827;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+header{
+    background:#17243a;
+    color:#00ff66;
+    text-align:center;
+    padding:18px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.game-container{
+    display:flex;
+    gap:25px;
+    padding:25px;
+    max-width:1400px;
+    margin:auto;
+}
+
+.game-area{
+    flex:1;
+}
+
+.editor-area{
+    flex:1;
+    background:#1b263b;
+    padding:20px;
+    border-radius:12px;
+}
+
+h2,h3{
+    color:#00ff66;
+}
+
+.status{
+    display:flex;
+    justify-content:space-between;
+    background:#17243a;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:18px;
+}
+
+.info-box{
+    background:#17243a;
+    padding:18px;
+    border-radius:10px;
+    margin-bottom:18px;
+}
+
+pre{
+    background:#0b1220;
+    color:#00ff66;
+    padding:15px;
+    border-radius:8px;
+    overflow-x:auto;
+}
+
+.mission{
+    border-left:4px solid #00ff66;
+    padding-left:15px;
+}
+
+textarea{
+    width:100%;
+    height:300px;
+    background:#0b1220;
+    color:#00ff66;
+    border:1px solid #00ff66;
+    border-radius:8px;
+    padding:15px;
+    font-family:Consolas,monospace;
+    font-size:15px;
+    resize:vertical;
+}
+
+button{
+    border:none;
+    padding:12px 18px;
+    margin-top:10px;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.run-btn{
+    background:#20c997;
+    color:white;
+}
+
+.reset-btn{
+    background:#ffb703;
+    color:black;
+}
+
+.hint-btn{
+    background:#457b9d;
+    color:white;
+}
+
+.next-btn{
+    background:#00ff66;
+    color:black;
+    width:100%;
+}
+
+.output{
+    background:#0b1220;
+    border:1px solid #00ff66;
+    color:#00ff66;
+    padding:15px;
+    border-radius:8px;
+    margin-top:15px;
+    min-height:60px;
+    white-space:pre-wrap;
+}
+
+.message{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.explanation{
+    background:#17243a;
+    padding:18px;
+    border-radius:10px;
+    margin-top:18px;
+    border-left:4px solid #00ff66;
+}
+
+@media(max-width:800px){
+
+    .game-container{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    CODE GAME — LEVEL 19
+</header>
+
+<div class="game-container">
+
+<div class="game-area">
+
+    <h2>LEVEL 19 — LIST MODIFICATION 🛠️</h2>
+
+    <div class="status">
+        <span>Score: <b id="score">0 / 10</b></span>
+        <span>Challenge: <b id="challengeNumber">1 / 5</b></span>
+    </div>
+
+    <div class="info-box">
+
+        <h3>📘 Learn</h3>
+
+        <p>
+            In Python, list elements can be added, removed or deleted
+            using different list methods and keywords.
+        </p>
+
+        <p><b>1. append()</b></p>
+
+<pre>
+numbers = [10, 20, 30]
+
+numbers.append(40)
+
+print(numbers)
+</pre>
+
+        <p>
+            <b>append()</b> adds an element at the end of the list.
+        </p>
+
+        <p><b>2. insert()</b></p>
+
+<pre>
+numbers = [10, 20, 30]
+
+numbers.insert(1, 15)
+
+print(numbers)
+</pre>
+
+        <p>
+            <b>insert()</b> adds an element at a specific position.
+        </p>
+
+        <p><b>3. remove()</b></p>
+
+<pre>
+numbers = [10, 20, 30]
+
+numbers.remove(20)
+
+print(numbers)
+</pre>
+
+        <p>
+            <b>remove()</b> removes a specific value from the list.
+        </p>
+
+        <p><b>4. pop()</b></p>
+
+<pre>
+numbers = [10, 20, 30]
+
+numbers.pop()
+
+print(numbers)
+</pre>
+
+        <p>
+            <b>pop()</b> removes an element from the list.
+            Without an index, it removes the last element.
+        </p>
+
+        <p><b>5. del</b></p>
+
+<pre>
+numbers = [10, 20, 30]
+
+del numbers[1]
+
+print(numbers)
+</pre>
+
+        <p>
+            <b>del</b> can delete an element using its index.
+        </p>
+
+    </div>
+
+
+    <div class="info-box">
+
+        <h3>💡 Example</h3>
+
+<pre>
+fruits = ["Apple", "Mango"]
+
+fruits.append("Banana")
+
+print(fruits)
+</pre>
+
+        <p>Output:</p>
+
+<pre>
+['Apple', 'Mango', 'Banana']
+</pre>
+
+    </div>
+
+
+    <div class="info-box mission">
+
+        <h3>🎯 Mission</h3>
+
+        <p>
+            Modify lists using append(), insert(), remove(),
+            pop() and del.
+        </p>
+
+    </div>
+
+
+    <div class="info-box">
+
+        <h3>🧠 Remember</h3>
+
+        <p>
+            <b>append()</b> → adds at the end
+        </p>
+
+        <p>
+            <b>insert()</b> → adds at a specific position
+        </p>
+
+        <p>
+            <b>remove()</b> → removes a specific value
+        </p>
+
+        <p>
+            <b>pop()</b> → removes an element
+        </p>
+
+        <p>
+            <b>del</b> → deletes using index
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="editor-area">
+
+    <h3>💻 Write Your Python Code</h3>
+
+    <textarea id="code"></textarea>
+
+    <br>
+
+    <button class="run-btn" onclick="runCode()">▶ Run Code</button>
+
+    <button class="reset-btn" onclick="resetCode()">↻ Reset</button>
+
+    <button class="hint-btn" onclick="showHint()">💡 Hint</button>
+
+    <div id="output" class="output">
+        Output will appear here...
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <div id="hint" class="info-box" style="display:none;"></div>
+
+    <div id="explanation" class="explanation" style="display:none;"></div>
+
+    <button id="nextButton" class="next-btn" onclick="nextChallenge()" style="display:none;">
+        Next Challenge →
+    </button>
+
+</div>
+
+</div>
+
+
+<script>
+
+const challenges = [
+
+{
+    question:"Create a list containing 10, 20 and 30. Add 40 at the end of the list and print the list.",
+    answer:`numbers = [10, 20, 30]
+
+numbers.append(40)
+
+print(numbers)`,
+    output:"[10, 20, 30, 40]",
+    hint:"Use the list method that adds an element at the end.",
+    explanation:"append() adds a new element to the end of the list."
+},
+
+{
+    question:"Create a list containing 10, 20 and 30. Insert 15 at index 1 and print the list.",
+    answer:`numbers = [10, 20, 30]
+
+numbers.insert(1, 15)
+
+print(numbers)`,
+    output:"[10, 15, 20, 30]",
+    hint:"Use insert() with the position first and the value second.",
+    explanation:"insert(1, 15) places 15 at index 1."
+},
+
+{
+    question:"Create a list containing 10, 20, 30 and 40. Remove the value 30 and print the list.",
+    answer:`numbers = [10, 20, 30, 40]
+
+numbers.remove(30)
+
+print(numbers)`,
+    output:"[10, 20, 40]",
+    hint:"Use the method that removes a specified value.",
+    explanation:"remove(30) searches for the value 30 and removes it from the list."
+},
+
+{
+    question:"Create a list containing 10, 20, 30 and 40. Remove the last element using pop() and print the list.",
+    answer:`numbers = [10, 20, 30, 40]
+
+numbers.pop()
+
+print(numbers)`,
+    output:"[10, 20, 30]",
+    hint:"Calling pop() without an index removes the last element.",
+    explanation:"pop() without an index removes and returns the last element of the list."
+},
+
+{
+    question:"Create a list containing 10, 20, 30, 40. Delete the element at index 2 using del and print the list.",
+    answer:`numbers = [10, 20, 30, 40]
+
+del numbers[2]
+
+print(numbers)`,
+    output:"[10, 20, 40]",
+    hint:"Use del followed by the list and the index inside square brackets.",
+    explanation:"del numbers[2] deletes the element stored at index 2."
+}
+
+];
+
+
+let currentChallenge = 0;
+let score = 0;
+
+const codeBox = document.getElementById("code");
+const outputBox = document.getElementById("output");
+const messageBox = document.getElementById("message");
+const hintBox = document.getElementById("hint");
+const explanationBox = document.getElementById("explanation");
+const nextButton = document.getElementById("nextButton");
+
+
+function normalizeCode(code){
+
+    return code
+        .replace(/\r\n/g,"\n")
+        .replace(/\r/g,"\n")
+        .trim();
+
+}
+
+
+function loadChallenge(){
+
+    const challenge = challenges[currentChallenge];
+
+    document.getElementById("challengeNumber").textContent =
+        `${currentChallenge + 1} / ${challenges.length}`;
+
+    document.getElementById("score").textContent =
+        `${score} / 10`;
+
+    document.querySelector(".mission p").textContent =
+        challenge.question;
+
+    codeBox.value = "";
+
+    outputBox.textContent =
+        "Output will appear here...";
+
+    messageBox.textContent = "";
+
+    hintBox.style.display = "none";
+
+    explanationBox.style.display = "none";
+
+    nextButton.style.display = "none";
+
+}
+
+
+function runCode(){
+
+    const userCode = normalizeCode(codeBox.value);
+
+    const correctCode =
+        normalizeCode(challenges[currentChallenge].answer);
+
+    if(userCode === correctCode){
+
+        outputBox.textContent =
+            challenges[currentChallenge].output;
+
+        messageBox.textContent =
+            "✅ Correct! Challenge completed.";
+
+        messageBox.style.color = "#00ff66";
+
+        explanationBox.textContent =
+            "📘 " + challenges[currentChallenge].explanation;
+
+        explanationBox.style.display = "block";
+
+        score += 2;
+
+        document.getElementById("score").textContent =
+            `${score} / 10`;
+
+        nextButton.style.display = "block";
+
+    }
+    else{
+
+        outputBox.textContent =
+            "❌ Incorrect code.";
+
+        messageBox.textContent =
+            "Your code does not match the expected solution. Check the hint and try again.";
+
+        messageBox.style.color = "#ff6b6b";
+
+        explanationBox.style.display = "none";
+
+    }
+
+}
+
+
+function showHint(){
+
+    hintBox.textContent =
+        "💡 Hint: " + challenges[currentChallenge].hint;
+
+    hintBox.style.display = "block";
+
+}
+
+
+function resetCode(){
+
+    codeBox.value = "";
+
+    outputBox.textContent =
+        "Output will appear here...";
+
+    messageBox.textContent = "";
+
+    hintBox.style.display = "none";
+
+    explanationBox.style.display = "none";
+
+    nextButton.style.display = "none";
+
+}
+
+
+function nextChallenge(){
+
+    currentChallenge++;
+
+    if(currentChallenge < challenges.length){
+
+        loadChallenge();
+
+    }
+    else{
+
+        finishLevel19();
+
+    }
+
+}
+
+
+function finishLevel19(){
+
+    localStorage.setItem("level19Completed","true");
+
+    alert("🎉 Level 19 Completed!");
+
+    window.location.href = "complete.html";
+
+}
+
+
+loadChallenge();
+
+</script>
+
+</body>
+</html>

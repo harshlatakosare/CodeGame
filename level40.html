@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeGame - Level 40</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            background: #17243a;
+            color: #00ff66;
+            text-align: center;
+            padding: 18px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .game-container {
+            display: flex;
+            gap: 25px;
+            padding: 25px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .game-area {
+            flex: 1;
+        }
+
+        .editor-area {
+            flex: 1;
+            background: #1b263b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        h1, h2, h3 {
+            color: #00ff66;
+        }
+
+        .status {
+            display: flex;
+            justify-content: space-between;
+            background: #17243a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .info-box {
+            background: #17243a;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .mission {
+            border-left: 5px solid #00ff66;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: #0b1220;
+            color: #00ff66;
+            border: 1px solid #00ff66;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: Consolas, monospace;
+            font-size: 15px;
+            resize: vertical;
+            outline: none;
+        }
+
+        button {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 8px 5px 0 0;
+        }
+
+        .run-btn {
+            background: #20c997;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #ffb703;
+            color: black;
+        }
+
+        .hint-btn {
+            background: #457b9d;
+            color: white;
+        }
+
+        .next-btn {
+            background: #00ff66;
+            color: black;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .output {
+            background: #0b1220;
+            border: 1px solid #00ff66;
+            color: #00ff66;
+            padding: 15px;
+            min-height: 80px;
+            margin-top: 15px;
+            border-radius: 8px;
+            white-space: pre-wrap;
+            font-family: Consolas, monospace;
+        }
+
+        .success {
+            color: #00ff66;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #ff4d4d;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .explanation {
+            background: #17243a;
+            border-left: 5px solid #00ff66;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        #hintBox {
+            display: none;
+            background: #17243a;
+            border-left: 5px solid #457b9d;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            color: #dbeafe;
+        }
+
+        @media (max-width: 800px) {
+            .game-container {
+                flex-direction: column;
+            }
+
+            textarea {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    CodeGame - Level 40: NumPy Reshaping, Transpose & Axis
+</header>
+
+<div class="game-container">
+
+    <div class="game-area">
+
+        <div class="status">
+            <span>Level: 40</span>
+            <span>Challenge: <span id="challengeNumber">1</span>/5</span>
+            <span>Score: <span id="score">0</span></span>
+        </div>
+
+        <div class="info-box">
+            <h2>Learn</h2>
+
+            <p>
+                NumPy allows an array to be changed into a different shape
+                without changing its elements.
+            </p>
+
+            <p>
+                <b>Reshape</b> changes the number of rows and columns of an array
+                while keeping the same data.
+            </p>
+
+            <p>
+                <b>Transpose</b> changes rows into columns and columns into rows.
+            </p>
+
+            <p>
+                <b>Axis</b> is used to specify the direction in which an operation
+                is performed on an array.
+            </p>
+
+            <p>
+                The number of elements must remain the same when an array is reshaped.
+            </p>
+        </div>
+
+        <div class="info-box mission">
+            <h2>Mission</h2>
+            <p id="missionText"></p>
+        </div>
+
+    </div>
+
+    <div class="editor-area">
+
+        <h2>Python Code Editor</h2>
+
+        <textarea id="codeEditor"
+            placeholder="Write your Python code here..."></textarea>
+
+        <div>
+            <button class="run-btn" onclick="runCode()">Run Code</button>
+            <button class="reset-btn" onclick="resetCode()">Reset</button>
+            <button class="hint-btn" onclick="showHint()">Hint</button>
+        </div>
+
+        <div id="hintBox"></div>
+
+        <div id="message"></div>
+
+        <h3>Output</h3>
+        <div class="output" id="outputBox">
+            Output will appear here...
+        </div>
+
+        <div class="explanation" id="explanation">
+            Complete the challenge to see the explanation.
+        </div>
+
+        <button class="next-btn" id="nextButton" onclick="nextChallenge()" style="display:none;">
+            Next Challenge
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+    const challenges = [
+
+        {
+            mission: "Create a NumPy array containing numbers from 1 to 6 and reshape it into 2 rows and 3 columns.",
+            answer: `import numpy as np
+
+arr = np.arange(1, 7)
+print(arr.reshape(2, 3))`,
+            output: `[[1 2 3]
+ [4 5 6]]`,
+            hint: "Create the array using np.arange(). Then use reshape() with 2 rows and 3 columns.",
+            explanation: "reshape(2, 3) changes the one-dimensional array into an array with 2 rows and 3 columns."
+        },
+
+        {
+            mission: "Create a 2 × 3 NumPy array and print its transpose.",
+            answer: `import numpy as np
+
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+print(arr.T)`,
+            output: `[[1 4]
+ [2 5]
+ [3 6]]`,
+            hint: "The transpose of a NumPy array can be obtained using the T attribute.",
+            explanation: "The transpose converts rows into columns and columns into rows."
+        },
+
+        {
+            mission: "Create an array from 1 to 6, reshape it into 2 rows and 3 columns, and calculate the sum along axis 0.",
+            answer: `import numpy as np
+
+arr = np.arange(1, 7).reshape(2, 3)
+print(arr.sum(axis=0))`,
+            output: `[5 7 9]`,
+            hint: "Use reshape() first. Then use sum() with axis=0.",
+            explanation: "For a two-dimensional array, axis=0 performs the operation down the rows, giving the sum of each column."
+        },
+
+        {
+            mission: "Create an array from 1 to 6, reshape it into 2 rows and 3 columns, and calculate the sum along axis 1.",
+            answer: `import numpy as np
+
+arr = np.arange(1, 7).reshape(2, 3)
+print(arr.sum(axis=1))`,
+            output: `[ 6 15]`,
+            hint: "Use sum() with axis=1 to calculate the sum for each row.",
+            explanation: "For a two-dimensional array, axis=1 performs the operation across the columns, giving the sum of each row."
+        },
+
+        {
+            mission: "Create a 2 × 3 NumPy array and reshape it into 3 rows and 2 columns.",
+            answer: `import numpy as np
+
+arr = np.array([[1, 2, 3], [4, 5, 6]])
+print(arr.reshape(3, 2))`,
+            output: `[[1 2]
+ [3 4]
+ [5 6]]`,
+            hint: "The array has 6 elements. Use reshape() with 3 rows and 2 columns.",
+            explanation: "The reshape operation changes the structure from 2 × 3 to 3 × 2 while keeping all six elements."
+        }
+
+    ];
+
+    let currentChallenge = 0;
+    let score = 0;
+    let completed = false;
+
+    const codeEditor = document.getElementById("codeEditor");
+    const outputBox = document.getElementById("outputBox");
+    const message = document.getElementById("message");
+    const explanation = document.getElementById("explanation");
+    const nextButton = document.getElementById("nextButton");
+    const hintBox = document.getElementById("hintBox");
+    const missionText = document.getElementById("missionText");
+    const challengeNumber = document.getElementById("challengeNumber");
+    const scoreText = document.getElementById("score");
+
+    function normalizeCode(code) {
+        return code
+            .replace(/\r/g, "")
+            .trim()
+            .split("\n")
+            .map(line => line.trim())
+            .filter(line => line !== "")
+            .join("\n");
+    }
+
+    function loadChallenge() {
+
+        const challenge = challenges[currentChallenge];
+
+        missionText.textContent = challenge.mission;
+        challengeNumber.textContent = currentChallenge + 1;
+
+        codeEditor.value = "";
+
+        outputBox.textContent = "Output will appear here...";
+
+        message.innerHTML = "";
+
+        explanation.textContent =
+            "Complete the challenge to see the explanation.";
+
+        hintBox.style.display = "none";
+        hintBox.textContent = "";
+
+        nextButton.style.display = "none";
+
+        codeEditor.disabled = false;
+        completed = false;
+    }
+
+    function runCode() {
+
+        if (completed) {
+            return;
+        }
+
+        const userCode = codeEditor.value;
+
+        if (userCode.trim() === "") {
+
+            message.innerHTML =
+                '<div class="error">Please write your code first.</div>';
+
+            return;
+        }
+
+        const challenge = challenges[currentChallenge];
+
+        if (
+            normalizeCode(userCode) ===
+            normalizeCode(challenge.answer)
+        ) {
+
+            score += 2;
+
+            scoreText.textContent = score;
+
+            outputBox.textContent = challenge.output;
+
+            message.innerHTML =
+                '<div class="success">Code executed successfully!</div>';
+
+            explanation.textContent =
+                challenge.explanation;
+
+            nextButton.style.display = "block";
+
+            codeEditor.disabled = true;
+
+            completed = true;
+
+        } else {
+
+            outputBox.textContent =
+                "Your code does not match the expected solution.";
+
+            message.innerHTML =
+                '<div class="error">Incorrect. Check your code and try again.</div>';
+        }
+    }
+
+    function resetCode() {
+
+        if (completed) {
+            return;
+        }
+
+        codeEditor.value = "";
+
+        outputBox.textContent =
+            "Output will appear here...";
+
+        message.innerHTML = "";
+
+        explanation.textContent =
+            "Complete the challenge to see the explanation.";
+    }
+
+    function showHint() {
+
+        const challenge = challenges[currentChallenge];
+
+        hintBox.textContent =
+            "Hint: " + challenge.hint;
+
+        hintBox.style.display = "block";
+    }
+
+    function nextChallenge() {
+
+        if (!completed) {
+            return;
+        }
+
+        if (currentChallenge < challenges.length - 1) {
+
+            currentChallenge++;
+
+            loadChallenge();
+
+        } else {
+
+            localStorage.setItem("level40Completed", "true");
+
+            let oldScore =
+                parseInt(localStorage.getItem("gameScore")) || 0;
+
+            localStorage.setItem(
+                "gameScore",
+                oldScore + score
+            );
+
+            localStorage.setItem(
+                "level40Score",
+                score
+            );
+
+            window.location.href = "complete.html";
+        }
+    }
+
+    loadChallenge();
+
+</script>
+
+</body>
+</html>

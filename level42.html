@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeGame - Level 42</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            background: #17243a;
+            color: #00ff66;
+            text-align: center;
+            padding: 18px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .game-container {
+            display: flex;
+            gap: 25px;
+            padding: 25px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .game-area {
+            flex: 1;
+        }
+
+        .editor-area {
+            flex: 1;
+            background: #1b263b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            color: #00ff66;
+        }
+
+        .status {
+            display: flex;
+            justify-content: space-between;
+            background: #17243a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .info-box {
+            background: #17243a;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .mission {
+            border-left: 4px solid #00ff66;
+            padding-left: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: #0b1220;
+            color: #00ff66;
+            border: 1px solid #00ff66;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: Consolas, monospace;
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        button {
+            border: none;
+            padding: 12px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .run-btn {
+            background: #20c997;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #ffb703;
+            color: black;
+            margin-left: 8px;
+        }
+
+        .hint-btn {
+            background: #457b9d;
+            color: white;
+        }
+
+        .next-btn {
+            background: #00ff66;
+            color: black;
+            width: 100%;
+            display: none;
+        }
+
+        .output-box {
+            background: #0b1220;
+            border: 1px solid #00ff66;
+            color: #00ff66;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            min-height: 60px;
+            white-space: pre-wrap;
+            font-family: Consolas, monospace;
+        }
+
+        .explanation {
+            background: #17243a;
+            border-left: 4px solid #00ff66;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        #successMessage {
+            color: #00ff66;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        #errorMessage {
+            color: #ff4d4d;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        #hintText {
+            color: #b8c7d9;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 800px) {
+            .game-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    CodeGame - Level 42: NumPy Mathematical & Statistical Methods
+</header>
+
+<div class="game-container">
+
+    <div class="game-area">
+
+        <div class="status">
+            <span>Level 42</span>
+            <span>Score: <span id="score">0</span></span>
+        </div>
+
+        <div class="info-box">
+            <h2>Learn</h2>
+
+            <p>
+                NumPy provides mathematical and statistical methods for working
+                with numerical arrays.
+            </p>
+
+            <p>
+                These methods can be used to calculate values such as
+                sum, mean, minimum, maximum and standard deviation.
+            </p>
+
+            <p>
+                Statistical methods can also be applied along different axes
+                of a multidimensional array.
+            </p>
+
+            <p>
+                Common NumPy methods include:
+                <b>sum(), mean(), min(), max(), std()</b>.
+            </p>
+        </div>
+
+        <div class="info-box mission">
+            <h2>Mission</h2>
+            <p id="missionText">
+                Complete the NumPy mathematical and statistical challenges
+                using the required NumPy methods.
+            </p>
+        </div>
+
+        <div class="info-box">
+            <h2>Challenge <span id="challengeNumber">1</span>/5</h2>
+            <p id="challengeText"></p>
+
+            <button class="hint-btn" onclick="showHint()">Show Hint</button>
+            <p id="hintText"></p>
+        </div>
+
+    </div>
+
+    <div class="editor-area">
+
+        <h2>Write Your Python Code</h2>
+
+        <textarea id="codeEditor"
+            placeholder="Write your Python code here..."></textarea>
+
+        <br>
+
+        <button class="run-btn" onclick="runCode()">Run Code</button>
+        <button class="reset-btn" onclick="resetCode()">Reset</button>
+
+        <div id="message"></div>
+
+        <h2>Output</h2>
+        <div class="output-box" id="outputBox">
+            Output will appear here...
+        </div>
+
+        <div class="explanation">
+            <h3>Explanation</h3>
+            <p id="explanation">
+                Complete the challenge to see the explanation.
+            </p>
+        </div>
+
+        <button class="next-btn" id="nextButton" onclick="nextChallenge()">
+            Next Challenge
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const challenges = [
+
+    {
+        question: "Find the sum of all elements in the NumPy array.",
+        hint: "Use the NumPy sum() method.",
+        answer: `import numpy as np
+
+arr = np.array([10, 20, 30, 40])
+print(arr.sum())`,
+        output: "100",
+        explanation: "The sum() method adds all elements of the NumPy array."
+    },
+
+    {
+        question: "Find the mean of all elements in the NumPy array.",
+        hint: "Use the NumPy mean() method.",
+        answer: `import numpy as np
+
+arr = np.array([10, 20, 30, 40])
+print(arr.mean())`,
+        output: "25.0",
+        explanation: "The mean() method calculates the average value of the array elements."
+    },
+
+    {
+        question: "Find the minimum value from the NumPy array.",
+        hint: "Use the min() method.",
+        answer: `import numpy as np
+
+arr = np.array([25, 10, 45, 5, 30])
+print(arr.min())`,
+        output: "5",
+        explanation: "The min() method returns the smallest value present in the array."
+    },
+
+    {
+        question: "Find the maximum value from the NumPy array.",
+        hint: "Use the max() method.",
+        answer: `import numpy as np
+
+arr = np.array([25, 10, 45, 5, 30])
+print(arr.max())`,
+        output: "45",
+        explanation: "The max() method returns the largest value present in the array."
+    },
+
+    {
+        question: "Find the standard deviation of the NumPy array.",
+        hint: "Use the std() method.",
+        answer: `import numpy as np
+
+arr = np.array([10, 20, 30, 40])
+print(arr.std())`,
+        output: "11.180339887498949",
+        explanation: "The std() method calculates the standard deviation of the array elements."
+    }
+
+];
+
+let currentChallenge = 0;
+let score = 0;
+let completed = false;
+
+const codeEditor = document.getElementById("codeEditor");
+const outputBox = document.getElementById("outputBox");
+const message = document.getElementById("message");
+const explanation = document.getElementById("explanation");
+const nextButton = document.getElementById("nextButton");
+const challengeText = document.getElementById("challengeText");
+const challengeNumber = document.getElementById("challengeNumber");
+const hintText = document.getElementById("hintText");
+const scoreElement = document.getElementById("score");
+
+function normalizeCode(code) {
+    return code
+        .replace(/\r/g, "")
+        .split("\n")
+        .map(line => line.trim())
+        .filter(line => line !== "")
+        .join("\n")
+        .trim();
+}
+
+function loadChallenge() {
+
+    const challenge = challenges[currentChallenge];
+
+    challengeNumber.textContent = currentChallenge + 1;
+    challengeText.textContent = challenge.question;
+
+    codeEditor.value = "";
+    codeEditor.disabled = false;
+
+    outputBox.textContent = "Output will appear here...";
+    message.innerHTML = "";
+
+    explanation.textContent =
+        "Complete the challenge to see the explanation.";
+
+    hintText.textContent = "";
+
+    nextButton.style.display = "none";
+
+    completed = false;
+}
+
+function showHint() {
+    hintText.textContent = challenges[currentChallenge].hint;
+}
+
+function runCode() {
+
+    if (completed) return;
+
+    const userCode = codeEditor.value;
+
+    if (userCode.trim() === "") {
+        message.innerHTML =
+            '<div id="errorMessage">Please write your code first.</div>';
+        return;
+    }
+
+    const challenge = challenges[currentChallenge];
+
+    if (normalizeCode(userCode) === normalizeCode(challenge.answer)) {
+
+        score += 2;
+
+        scoreElement.textContent = score;
+
+        outputBox.textContent = challenge.output;
+
+        message.innerHTML =
+            '<div id="successMessage">Code executed successfully!</div>';
+
+        explanation.textContent = challenge.explanation;
+
+        nextButton.style.display = "block";
+
+        codeEditor.disabled = true;
+
+        completed = true;
+
+    } else {
+
+        outputBox.textContent =
+            "Your code does not match the expected solution.";
+
+        message.innerHTML =
+            '<div id="errorMessage">Incorrect. Check your code and try again.</div>';
+    }
+}
+
+function resetCode() {
+
+    if (completed) return;
+
+    codeEditor.value = "";
+    outputBox.textContent = "Output will appear here...";
+    message.innerHTML = "";
+    explanation.textContent =
+        "Complete the challenge to see the explanation.";
+    hintText.textContent = "";
+}
+
+function nextChallenge() {
+
+    if (currentChallenge < challenges.length - 1) {
+
+        currentChallenge++;
+        loadChallenge();
+
+    } else {
+
+        localStorage.setItem("level42Completed", "true");
+
+        let oldScore =
+            parseInt(localStorage.getItem("gameScore")) || 0;
+
+        localStorage.setItem(
+            "gameScore",
+            oldScore + score
+        );
+
+        localStorage.setItem(
+            "level42Score",
+            score
+        );
+
+        window.location.href = "complete.html";
+    }
+}
+
+loadChallenge();
+
+</script>
+
+</body>
+</html>

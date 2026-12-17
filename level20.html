@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 20</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#101827;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+header{
+    background:#17243a;
+    color:#00ff66;
+    text-align:center;
+    padding:18px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.game-container{
+    display:flex;
+    gap:25px;
+    padding:25px;
+    max-width:1400px;
+    margin:auto;
+}
+
+.game-area{
+    flex:1;
+}
+
+.editor-area{
+    flex:1;
+    background:#1b263b;
+    padding:20px;
+    border-radius:12px;
+}
+
+h2,h3{
+    color:#00ff66;
+}
+
+.status{
+    display:flex;
+    justify-content:space-between;
+    background:#17243a;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:18px;
+}
+
+.info-box{
+    background:#17243a;
+    padding:18px;
+    border-radius:10px;
+    margin-bottom:18px;
+}
+
+pre{
+    background:#0b1220;
+    color:#00ff66;
+    padding:15px;
+    border-radius:8px;
+    overflow-x:auto;
+}
+
+.mission{
+    border-left:4px solid #00ff66;
+    padding-left:15px;
+}
+
+textarea{
+    width:100%;
+    height:300px;
+    background:#0b1220;
+    color:#00ff66;
+    border:1px solid #00ff66;
+    border-radius:8px;
+    padding:15px;
+    font-family:Consolas,monospace;
+    font-size:15px;
+    resize:vertical;
+}
+
+button{
+    border:none;
+    padding:12px 18px;
+    margin-top:10px;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.run-btn{
+    background:#20c997;
+    color:white;
+}
+
+.reset-btn{
+    background:#ffb703;
+    color:black;
+}
+
+.hint-btn{
+    background:#457b9d;
+    color:white;
+}
+
+.next-btn{
+    background:#00ff66;
+    color:black;
+    width:100%;
+}
+
+.output{
+    background:#0b1220;
+    border:1px solid #00ff66;
+    color:#00ff66;
+    padding:15px;
+    border-radius:8px;
+    margin-top:15px;
+    min-height:60px;
+    white-space:pre-wrap;
+}
+
+.message{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.explanation{
+    background:#17243a;
+    padding:18px;
+    border-radius:10px;
+    margin-top:18px;
+    border-left:4px solid #00ff66;
+}
+
+@media(max-width:800px){
+
+    .game-container{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    CODE GAME — LEVEL 20
+</header>
+
+<div class="game-container">
+
+<div class="game-area">
+
+    <h2>LEVEL 20 — STRING FORMATTING 🎯</h2>
+
+    <div class="status">
+        <span>Score: <b id="score">0 / 10</b></span>
+        <span>Challenge: <b id="challengeNumber">1 / 5</b></span>
+    </div>
+
+    <div class="info-box">
+
+        <h3>📘 Learn</h3>
+
+        <p>
+            String formatting is used to put variables and values
+            inside a sentence easily.
+        </p>
+
+        <p><b>1. f-string</b></p>
+
+<pre>
+name = "Rahul"
+
+print(f"Hello {name}")
+</pre>
+
+        <p>
+            The <b>f</b> before the string allows us to place a
+            variable inside <b>{ }</b>.
+        </p>
+
+        <p><b>2. Multiple Values</b></p>
+
+<pre>
+name = "Aman"
+age = 20
+
+print(f"My name is {name} and I am {age} years old.")
+</pre>
+
+        <p><b>3. Expression inside f-string</b></p>
+
+<pre>
+a = 10
+b = 20
+
+print(f"Total = {a + b}")
+</pre>
+
+        <p><b>4. Decimal Formatting</b></p>
+
+<pre>
+price = 25.6789
+
+print(f"{price:.2f}")
+</pre>
+
+        <p>
+            <b>:.2f</b> displays a number with two decimal places.
+        </p>
+
+    </div>
+
+
+    <div class="info-box">
+
+        <h3>💡 Example</h3>
+
+<pre>
+name = "Python"
+version = 3
+
+print(f"{name} version {version}")
+</pre>
+
+        <p>Output:</p>
+
+<pre>
+Python version 3
+</pre>
+
+    </div>
+
+
+    <div class="info-box mission">
+
+        <h3>🎯 Mission</h3>
+
+        <p>
+            Use f-strings to create formatted output
+            using variables and values.
+        </p>
+
+    </div>
+
+
+    <div class="info-box">
+
+        <h3>🧠 Remember</h3>
+
+        <p>
+            Put <b>f</b> before the string.
+        </p>
+
+        <p>
+            Put variables inside <b>{ }</b>.
+        </p>
+
+        <p>
+            Expressions can also be written inside <b>{ }</b>.
+        </p>
+
+        <p>
+            <b>:.2f</b> is used for two decimal places.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="editor-area">
+
+    <h3>💻 Write Your Python Code</h3>
+
+    <textarea id="code"></textarea>
+
+    <br>
+
+    <button class="run-btn" onclick="runCode()">▶ Run Code</button>
+
+    <button class="reset-btn" onclick="resetCode()">↻ Reset</button>
+
+    <button class="hint-btn" onclick="showHint()">💡 Hint</button>
+
+    <div id="output" class="output">
+        Output will appear here...
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <div id="hint" class="info-box" style="display:none;"></div>
+
+    <div id="explanation" class="explanation" style="display:none;"></div>
+
+    <button id="nextButton" class="next-btn" onclick="nextChallenge()" style="display:none;">
+        Next Challenge →
+    </button>
+
+</div>
+
+</div>
+
+
+<script>
+
+const challenges = [
+
+{
+    question:"Create a variable name with the value 'Harsh' and print 'My name is Harsh' using an f-string.",
+    answer:`name = "Harsh"
+
+print(f"My name is {name}")`,
+    output:"My name is Harsh",
+    hint:"Create the variable first. Then put the variable inside { } in an f-string.",
+    explanation:"An f-string allows a variable to be inserted directly inside a string using { }."
+},
+
+{
+    question:"Create variables name = 'Python' and version = 3. Print 'Python version 3' using an f-string.",
+    answer:`name = "Python"
+version = 3
+
+print(f"{name} version {version}")`,
+    output:"Python version 3",
+    hint:"Use both variables inside the same f-string.",
+    explanation:"Multiple variables can be placed inside one f-string."
+},
+
+{
+    question:"Create a = 15 and b = 25. Print their total using an expression inside an f-string.",
+    answer:`a = 15
+b = 25
+
+print(f"Total = {a + b}")`,
+    output:"Total = 40",
+    hint:"You can write the calculation directly inside { }.",
+    explanation:"Expressions such as a + b can be evaluated inside an f-string."
+},
+
+{
+    question:"Create price = 49.5678 and print the price with exactly two decimal places using an f-string.",
+    answer:`price = 49.5678
+
+print(f"{price:.2f}")`,
+    output:"49.57",
+    hint:"Use the two-decimal-place formatting syntax inside the braces.",
+    explanation:"The .2f format displays a floating-point number with two digits after the decimal point."
+},
+
+{
+    question:"Create item = 'Notebook' and price = 75. Print 'Notebook costs 75 rupees' using an f-string.",
+    answer:`item = "Notebook"
+price = 75
+
+print(f"{item} costs {price} rupees")`,
+    output:"Notebook costs 75 rupees",
+    hint:"Place both variables inside the sentence using { }.",
+    explanation:"f-strings make it easy to combine text and variable values in a formatted sentence."
+}
+
+];
+
+
+let currentChallenge = 0;
+let score = 0;
+
+const codeBox = document.getElementById("code");
+const outputBox = document.getElementById("output");
+const messageBox = document.getElementById("message");
+const hintBox = document.getElementById("hint");
+const explanationBox = document.getElementById("explanation");
+const nextButton = document.getElementById("nextButton");
+
+
+function normalizeCode(code){
+
+    return code
+        .replace(/\r\n/g,"\n")
+        .replace(/\r/g,"\n")
+        .trim();
+
+}
+
+
+function loadChallenge(){
+
+    const challenge = challenges[currentChallenge];
+
+    document.getElementById("challengeNumber").textContent =
+        `${currentChallenge + 1} / ${challenges.length}`;
+
+    document.getElementById("score").textContent =
+        `${score} / 10`;
+
+    document.querySelector(".mission p").textContent =
+        challenge.question;
+
+    codeBox.value = "";
+
+    outputBox.textContent =
+        "Output will appear here...";
+
+    messageBox.textContent = "";
+
+    hintBox.style.display = "none";
+
+    explanationBox.style.display = "none";
+
+    nextButton.style.display = "none";
+
+}
+
+
+function runCode(){
+
+    const userCode = normalizeCode(codeBox.value);
+
+    const correctCode =
+        normalizeCode(challenges[currentChallenge].answer);
+
+    if(userCode === correctCode){
+
+        outputBox.textContent =
+            challenges[currentChallenge].output;
+
+        messageBox.textContent =
+            "✅ Correct! Challenge completed.";
+
+        messageBox.style.color = "#00ff66";
+
+        explanationBox.textContent =
+            "📘 " + challenges[currentChallenge].explanation;
+
+        explanationBox.style.display = "block";
+
+        score += 2;
+
+        document.getElementById("score").textContent =
+            `${score} / 10`;
+
+        nextButton.style.display = "block";
+
+    }
+    else{
+
+        outputBox.textContent =
+            "❌ Incorrect code.";
+
+        messageBox.textContent =
+            "Your code does not match the expected solution. Check the hint and try again.";
+
+        messageBox.style.color = "#ff6b6b";
+
+        explanationBox.style.display = "none";
+
+    }
+
+}
+
+
+function showHint(){
+
+    hintBox.textContent =
+        "💡 Hint: " + challenges[currentChallenge].hint;
+
+    hintBox.style.display = "block";
+
+}
+
+
+function resetCode(){
+
+    codeBox.value = "";
+
+    outputBox.textContent =
+        "Output will appear here...";
+
+    messageBox.textContent = "";
+
+    hintBox.style.display = "none";
+
+    explanationBox.style.display = "none";
+
+    nextButton.style.display = "none";
+
+}
+
+
+function nextChallenge(){
+
+    currentChallenge++;
+
+    if(currentChallenge < challenges.length){
+
+        loadChallenge();
+
+    }
+    else{
+
+        finishLevel20();
+
+    }
+
+}
+
+
+function finishLevel20(){
+
+    localStorage.setItem("level20Completed","true");
+
+    alert("🎉 Level 20 Completed!");
+
+    window.location.href = "complete.html";
+
+}
+
+
+loadChallenge();
+
+</script>
+
+</body>
+</html>

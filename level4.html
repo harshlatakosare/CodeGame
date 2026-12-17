@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 4</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    background: #17243a;
+    padding: 18px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: #00ff66;
+}
+
+.game-container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+}
+
+.game-area,
+.editor-area {
+    flex: 1;
+}
+
+.info-box {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.info-box h3 {
+    color: #00ff66;
+    margin-top: 0;
+}
+
+.status {
+    background: #17243a;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.status span {
+    color: #00ff66;
+    font-weight: bold;
+}
+
+.editor-area {
+    background: #1b263b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2 {
+    color: #00ff66;
+}
+
+pre {
+    background: #0b1220;
+    color: #00ff88;
+    padding: 12px;
+    border-radius: 7px;
+    font-family: monospace;
+    overflow-x: auto;
+}
+
+textarea {
+    width: 100%;
+    height: 260px;
+
+    background: #0b1220;
+    color: #00ff88;
+
+    border: 1px solid #34445c;
+    border-radius: 8px;
+
+    padding: 14px;
+
+    font-size: 16px;
+    font-family: monospace;
+
+    resize: vertical;
+}
+
+button {
+    padding: 12px 18px;
+    margin: 10px 5px 0 0;
+
+    border: none;
+    border-radius: 7px;
+
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.run {
+    background: #20c997;
+}
+
+.reset {
+    background: #ffb703;
+}
+
+.hint {
+    background: #457b9d;
+    color: white;
+}
+
+.next {
+    background: #00ff66;
+    color: #07100a;
+}
+
+#message {
+    margin-top: 18px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.output-box {
+    background: #0b1220;
+    border: 1px solid #34445c;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.output-title {
+    color: #00ff66;
+    font-weight: bold;
+}
+
+#output {
+    margin-top: 10px;
+    color: #00ff88;
+    font-family: monospace;
+    white-space: pre-wrap;
+}
+
+.explanation {
+    background: #17243a;
+    border-left: 4px solid #00ff66;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 7px;
+    line-height: 1.5;
+}
+
+.complete-box {
+    background: #17243a;
+    border: 2px solid #00ff66;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.complete-box h2 {
+    color: #00ff66;
+}
+
+@media (max-width: 800px) {
+
+    .game-container {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<header>
+    🐍 CODE GAME — LEVEL 4
+</header>
+
+
+<div class="game-container">
+
+
+<!-- ================= LEFT SIDE ================= -->
+
+<div class="game-area">
+
+    <h2>LEVEL 4 — FOR LOOPS 🔄</h2>
+
+
+    <div class="status">
+
+        ⭐ Score:
+        <span id="score">0</span> / 10
+
+        &nbsp;&nbsp;&nbsp;
+
+        🏆 Challenge:
+        <span id="challengeNumber">1</span> / 5
+
+    </div>
+
+
+    <!-- CONCEPT -->
+
+    <div class="info-box">
+
+        <h3>📚 Learn: for Loop</h3>
+
+        <p>
+            Python mein <b>for loop</b> ka use
+            kisi code ko baar-baar execute karne
+            ke liye kiya jata hai.
+        </p>
+
+        <p>
+            Example:
+        </p>
+
+        <pre>for i in range(5):
+    print(i)</pre>
+
+        <p>
+            Ye loop 5 baar chalega.
+        </p>
+
+    </div>
+
+
+    <!-- CHALLENGE -->
+
+    <div class="info-box">
+
+        <h3>🎯 Challenge</h3>
+
+        <p id="missionText">
+            Print the numbers from 1 to 5 using
+            a for loop.
+        </p>
+
+    </div>
+
+
+    <!-- EXAMPLE -->
+
+    <div class="info-box">
+
+        <h3>💡 Example</h3>
+
+        <pre>for i in range(3):
+    print("Hello")</pre>
+
+        <p>
+            Yahan <b>Hello</b> 3 times print hoga.
+        </p>
+
+    </div>
+
+
+    <!-- IMPORTANT -->
+
+    <div class="info-box">
+
+        <h3>⚠️ Remember</h3>
+
+        <p>
+            Python mein <b>for</b> loop ke baad
+            colon <b>:</b> lagta hai.
+        </p>
+
+        <p>
+            Loop ke andar ka code indentation
+            ke saath likhna hota hai.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ================= RIGHT SIDE ================= -->
+
+<div class="editor-area">
+
+    <h2>💻 PYTHON CODE EDITOR</h2>
+
+    <p>
+        Challenge ka Python solution likho:
+    </p>
+
+
+<textarea id="code"
+placeholder="Write your Python code here..."></textarea>
+
+
+    <br>
+
+
+    <button class="run" onclick="runCode()">
+        ▶ RUN CODE
+    </button>
+
+
+    <button class="reset" onclick="resetGame()">
+        🔄 RESET
+    </button>
+
+
+    <button class="hint" onclick="showHint()">
+        💡 HINT
+    </button>
+
+
+    <!-- OUTPUT -->
+
+    <div class="output-box">
+
+        <div class="output-title">
+            🖥️ OUTPUT
+        </div>
+
+        <div id="output">
+            Output will appear here...
+        </div>
+
+    </div>
+
+
+    <div id="message"></div>
+
+    <div id="explanation"></div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   CHALLENGES
+========================= */
+
+const challenges = [
+
+    {
+        question:
+        "Print the numbers from 1 to 5 using a for loop.",
+
+        answer:
+`for i in range(1, 6):
+    print(i)`,
+
+        output:
+`1
+2
+3
+4
+5`,
+
+        hint:
+`Use:
+for i in range(1, 6):
+    print(i)`,
+
+        explanation:
+        "Correct! You used a for loop to print numbers from 1 to 5."
+    },
+
+
+    {
+        question:
+        "Print the numbers from 1 to 10 using a for loop.",
+
+        answer:
+`for i in range(1, 11):
+    print(i)`,
+
+        output:
+`1
+2
+3
+4
+5
+6
+7
+8
+9
+10`,
+
+        hint:
+        "Use range(1, 11) to generate numbers from 1 to 10.",
+
+        explanation:
+        "Great! You learned how range() controls the number of loop iterations."
+    },
+
+
+    {
+        question:
+        "Print the word Python 5 times using a for loop.",
+
+        answer:
+`for i in range(5):
+    print("Python")`,
+
+        output:
+`Python
+Python
+Python
+Python
+Python`,
+
+        hint:
+        'Use range(5) and print("Python") inside the loop.',
+
+        explanation:
+        "Excellent! You used a loop to repeat the same statement five times."
+    },
+
+
+    {
+        question:
+        "Print even numbers from 2 to 10 using a for loop.",
+
+        answer:
+`for i in range(2, 11, 2):
+    print(i)`,
+
+        output:
+`2
+4
+6
+8
+10`,
+
+        hint:
+        "Use range(start, stop, step). Try range(2, 11, 2).",
+
+        explanation:
+        "Very good! You used the step value in range() to generate even numbers."
+    },
+
+
+    {
+        question:
+        "Print the numbers from 5 to 1 in reverse order using a for loop.",
+
+        answer:
+`for i in range(5, 0, -1):
+    print(i)`,
+
+        output:
+`5
+4
+3
+2
+1`,
+
+        hint:
+        "Use a negative step: range(5, 0, -1).",
+
+        explanation:
+        "Excellent! You learned how to use a negative step to run a loop backwards."
+    }
+
+];
+
+
+let currentChallenge = 0;
+
+let score = 0;
+
+
+/* =========================
+   LOAD CHALLENGE
+========================= */
+
+function loadChallenge() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    document.getElementById("challengeNumber")
+        .innerText = currentChallenge + 1;
+
+    document.getElementById("missionText")
+        .innerText = challenge.question;
+
+    document.getElementById("code").value = "";
+
+    document.getElementById("output").innerText =
+        "Output will appear here...";
+
+    document.getElementById("message").innerHTML = "";
+
+    document.getElementById("explanation").innerHTML = "";
+
+}
+
+
+/* =========================
+   NORMALIZE CODE
+========================= */
+
+function normalizeCode(code) {
+
+    return code
+        .trim()
+        .replace(/\r/g, "")
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n")
+        .replace(/[ \t]+$/gm, "");
+
+}
+
+
+/* =========================
+   RUN CODE
+========================= */
+
+function runCode() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const code =
+        normalizeCode(
+            document.getElementById("code").value
+        );
+
+    const expected =
+        normalizeCode(
+            challenge.answer
+        );
+
+
+    /* CHECK ANSWER */
+
+    if (code === expected) {
+
+        document.getElementById("output")
+            .innerText =
+            challenge.output;
+
+
+        score += 2;
+
+        document.getElementById("score")
+            .innerText = score;
+
+
+        document.getElementById("message")
+            .innerHTML =
+            "✅ Correct Answer! 🎉";
+
+
+        document.getElementById("explanation")
+            .innerHTML = `
+
+            <div class="explanation">
+
+                📚 <b>What you learned:</b>
+
+                <br><br>
+
+                ${challenge.explanation}
+
+            </div>
+
+        `;
+
+
+        /* LAST CHALLENGE */
+
+        if (
+            currentChallenge ===
+            challenges.length - 1
+        ) {
+
+            showComplete();
+
+            return;
+
+        }
+
+
+        /* NEXT BUTTON */
+
+        document.getElementById("explanation")
+            .innerHTML += `
+
+            <button
+                class="next"
+                onclick="nextChallenge()">
+
+                ➡️ NEXT CHALLENGE
+
+            </button>
+
+        `;
+
+    }
+
+    else {
+
+        document.getElementById("output")
+            .innerText =
+            "No output — code is incorrect.";
+
+
+        document.getElementById("message")
+            .innerHTML =
+            "❌ Incorrect Answer";
+
+
+        document.getElementById("explanation")
+            .innerHTML = `
+
+            <div class="explanation">
+
+                💡 <b>Try Again!</b>
+
+                <br><br>
+
+                Check your for loop,
+                range(), colon (:),
+                and indentation.
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* =========================
+   NEXT CHALLENGE
+========================= */
+
+function nextChallenge() {
+
+    currentChallenge++;
+
+    loadChallenge();
+
+}
+
+
+/* =========================
+   HINT
+========================= */
+
+function showHint() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    document.getElementById("message")
+        .innerHTML =
+        "💡 HINT";
+
+    document.getElementById("explanation")
+        .innerHTML = `
+
+        <div class="explanation">
+
+            ${challenge.hint}
+
+        </div>
+
+        `;
+
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+function resetGame() {
+
+    document.getElementById("code")
+        .value = "";
+
+    document.getElementById("output")
+        .innerText =
+        "Output will appear here...";
+
+    document.getElementById("message")
+        .innerHTML =
+        "🔄 Challenge Reset";
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+}
+
+
+/* =========================
+   COMPLETE
+========================= */
+
+function showComplete() {
+
+    document.getElementById("explanation")
+        .innerHTML = `
+
+        <div class="complete-box">
+
+            <h2>
+                🎉 LEVEL 4 COMPLETE!
+            </h2>
+
+            <p>
+                ⭐ Total Score:
+                <b>${score} / 10</b>
+            </p>
+
+            <p>
+                🐍 You learned Python
+                for loops!
+            </p>
+
+            <p>
+                Next concept:
+                <b>while loops</b>
+            </p>
+
+            <button
+                class="next"
+                onclick="location.href='level5.html'">
+
+                ➡️ NEXT LEVEL
+
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+loadChallenge();
+
+</script>
+
+</body>
+
+</html>

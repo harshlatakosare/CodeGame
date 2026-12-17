@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 34</title>
+
+<script src="game.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    background: #17243a;
+    color: #00ff66;
+    text-align: center;
+    padding: 18px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.game-container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.game-area {
+    flex: 1;
+}
+
+.editor-area {
+    flex: 1;
+    background: #1b263b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2,
+h3 {
+    color: #00ff66;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    background: #17243a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.info-box {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+pre {
+    background: #0b1220;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.mission {
+    border-left: 5px solid #00ff66;
+    padding-left: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 300px;
+    background: #0b1220;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.run-btn {
+    background: #20c997;
+    color: white;
+}
+
+.reset-btn {
+    background: #ffb703;
+    color: black;
+}
+
+.hint-btn {
+    background: #457b9d;
+    color: white;
+}
+
+.next-btn {
+    background: #00ff66;
+    color: black;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.output {
+    background: #0b1220;
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 80px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+
+.explanation {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 18px;
+    border-left: 5px solid #00ff66;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#hint {
+    display: none;
+    background: #17243a;
+    border-left: 5px solid #457b9d;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+#nextBtn {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .game-container {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    CODE GAME — LEVEL 34 🔢
+</header>
+
+<div class="game-container">
+
+<div class="game-area">
+
+<div class="status">
+    <span>
+        Score:
+        <span id="score">0</span> / 10
+    </span>
+
+    <span>
+        Challenge:
+        <span id="challengeNumber">1</span> / 5
+    </span>
+</div>
+
+
+<div class="info-box">
+
+<h2>LEVEL 34 — NUMPY ARRAY CREATION 🔢</h2>
+
+<h3>Concept</h3>
+
+<p>
+    NumPy provides functions that make it easy to create arrays
+    containing a sequence of values.
+</p>
+
+<p>
+    In this level, we will learn about
+    <b>arange()</b> and <b>linspace()</b>.
+</p>
+
+</div>
+
+
+<div class="info-box">
+
+<h3>📚 Learn</h3>
+
+<p><b>np.arange()</b></p>
+
+<p>
+    <b>arange()</b> creates a sequence of values within a specified
+    range.
+</p>
+
+<p>
+    It can work with a <b>start</b>, <b>stop</b> and <b>step</b> value.
+</p>
+
+<p>
+    The stop value is normally not included in the generated sequence.
+</p>
+
+<p><b>np.linspace()</b></p>
+
+<p>
+    <b>linspace()</b> creates a specified number of equally spaced
+    values between a starting value and an ending value.
+</p>
+
+<p>
+    Unlike arange(), linspace() focuses on the number of values
+    that should be generated.
+</p>
+
+</div>
+
+
+<div class="info-box mission">
+
+<h3>🎯 Mission</h3>
+
+<p id="missionText">
+    Create NumPy arrays using sequence-generation functions.
+</p>
+
+</div>
+
+
+<div class="info-box">
+
+<h3>💡 Remember</h3>
+
+<ul>
+    <li><b>arange()</b> creates values using a range and step.</li>
+    <li>The stop value of arange() is generally excluded.</li>
+    <li><b>linspace()</b> creates equally spaced values.</li>
+    <li>linspace() allows you to specify the number of values.</li>
+</ul>
+
+</div>
+
+</div>
+
+
+<div class="editor-area">
+
+<h2>💻 Write Your Python Code</h2>
+
+<textarea
+    id="codeEditor"
+    placeholder="Write your Python code here..."
+></textarea>
+
+<div>
+
+<button class="run-btn" onclick="runCode()">
+    ▶ Run Code
+</button>
+
+<button class="reset-btn" onclick="resetCode()">
+    ↻ Reset
+</button>
+
+<button class="hint-btn" onclick="showHint()">
+    💡 Hint
+</button>
+
+</div>
+
+<div id="hint"></div>
+
+<div id="output" class="output">
+    Output will appear here...
+</div>
+
+<div id="message"></div>
+
+<div id="explanation" class="explanation"></div>
+
+<button
+    id="nextBtn"
+    class="next-btn"
+    onclick="nextChallenge()"
+>
+    Next Challenge →
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+const challenges = [
+
+{
+    question:
+    "Import NumPy and create an array containing the numbers from 0 to 4 using arange(). Print the array.",
+
+    answer:
+`import numpy as np
+arr = np.arange(5)
+print(arr)`,
+
+    output:
+`[0 1 2 3 4]`,
+
+    hint:
+    "Use arange() and choose a stop value that produces five values starting from zero.",
+
+    explanation:
+    "arange() generates a sequence of values within a specified range."
+},
+
+{
+    question:
+    "Create a NumPy array containing the even numbers from 0 to 8 using arange(). Print the array.",
+
+    answer:
+`import numpy as np
+arr = np.arange(0, 10, 2)
+print(arr)`,
+
+    output:
+`[0 2 4 6 8]`,
+
+    hint:
+    "Use start, stop and a step of two.",
+
+    explanation:
+    "The step value controls how much the sequence increases each time."
+},
+
+{
+    question:
+    "Create a NumPy array containing 5, 8, 11 and 14 using arange(). Print the array.",
+
+    answer:
+`import numpy as np
+arr = np.arange(5, 15, 3)
+print(arr)`,
+
+    output:
+`[ 5  8 11 14]`,
+
+    hint:
+    "The sequence starts at 5 and increases by 3.",
+
+    explanation:
+    "arange() can use start, stop and step values to generate a sequence."
+},
+
+{
+    question:
+    "Create a NumPy array containing 5 equally spaced values between 0 and 1 using linspace(). Print the array.",
+
+    answer:
+`import numpy as np
+arr = np.linspace(0, 1, 5)
+print(arr)`,
+
+    output:
+`[0.   0.25 0.5  0.75 1.  ]`,
+
+    hint:
+    "linspace() needs a starting value, ending value and number of values.",
+
+    explanation:
+    "linspace() generates the requested number of equally spaced values."
+},
+
+{
+    question:
+    "Create a NumPy array containing 4 equally spaced values between 10 and 20 using linspace(). Print the array.",
+
+    answer:
+`import numpy as np
+arr = np.linspace(10, 20, 4)
+print(arr)`,
+
+    output:
+`[10.         13.33333333 16.66666667 20.        ]`,
+
+    hint:
+    "Use 10 as the start, 20 as the end and request four values.",
+
+    explanation:
+    "linspace() divides the interval into equally spaced values based on the requested number of elements."
+}
+
+];
+
+
+let currentChallenge = 0;
+let score = 0;
+
+
+function normalizeCode(code) {
+
+    return code
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .trim()
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n")
+        .trim();
+
+}
+
+
+function loadChallenge() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    document.getElementById("challengeNumber")
+        .textContent = currentChallenge + 1;
+
+    document.getElementById("score")
+        .textContent = score;
+
+    document.getElementById("missionText")
+        .textContent = challenge.question;
+
+    document.getElementById("codeEditor")
+        .value = "";
+
+    document.getElementById("output")
+        .textContent =
+        "Output will appear here...";
+
+    document.getElementById("message")
+        .textContent = "";
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+    document.getElementById("hint")
+        .style.display = "none";
+
+    document.getElementById("nextBtn")
+        .style.display = "none";
+
+}
+
+
+function runCode() {
+
+    const userCode =
+        document.getElementById("codeEditor").value;
+
+    const challenge =
+        challenges[currentChallenge];
+
+    if (
+        normalizeCode(userCode) ===
+        normalizeCode(challenge.answer)
+    ) {
+
+        document.getElementById("output")
+            .textContent = challenge.output;
+
+        document.getElementById("message")
+            .textContent =
+            "✅ Correct! Excellent work.";
+
+        document.getElementById("message")
+            .style.color = "#00ff66";
+
+        document.getElementById("explanation")
+            .innerHTML =
+            "<h3>Explanation</h3><p>" +
+            challenge.explanation +
+            "</p>";
+
+        score += 2;
+
+        document.getElementById("score")
+            .textContent = score;
+
+        document.getElementById("nextBtn")
+            .style.display = "block";
+
+    } else {
+
+        document.getElementById("output")
+            .textContent =
+            "Try again. Check your code and syntax.";
+
+        document.getElementById("message")
+            .textContent =
+            "❌ Your code does not match the expected solution.";
+
+        document.getElementById("message")
+            .style.color = "#ff4d6d";
+
+        document.getElementById("explanation")
+            .innerHTML = "";
+    }
+
+}
+
+
+function showHint() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const hint =
+        document.getElementById("hint");
+
+    hint.textContent =
+        "💡 Hint: " + challenge.hint;
+
+    hint.style.display = "block";
+
+}
+
+
+function resetCode() {
+
+    document.getElementById("codeEditor")
+        .value = "";
+
+    document.getElementById("output")
+        .textContent =
+        "Output will appear here...";
+
+    document.getElementById("message")
+        .textContent = "";
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+    document.getElementById("hint")
+        .style.display = "none";
+
+    document.getElementById("nextBtn")
+        .style.display = "none";
+
+}
+
+
+function nextChallenge() {
+
+    currentChallenge++;
+
+    if (
+        currentChallenge <
+        challenges.length
+    ) {
+
+        loadChallenge();
+
+    } else {
+
+        finishLevel34();
+
+    }
+
+}
+
+
+function finishLevel34() {
+
+    localStorage.setItem(
+        "level34Completed",
+        "true"
+    );
+
+    alert(
+        "🎉 Congratulations! Level 34 Completed!"
+    );
+
+    window.location.href =
+        "complete.html";
+
+}
+
+
+loadChallenge();
+
+</script>
+
+</body>
+</html>

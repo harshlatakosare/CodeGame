@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 23</title>
+
+<script src="game.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    background: #17243a;
+    color: #00ff66;
+    text-align: center;
+    padding: 18px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.game-container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.game-area {
+    flex: 1;
+}
+
+.editor-area {
+    flex: 1;
+    background: #1b263b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2,
+h3 {
+    color: #00ff66;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    background: #17243a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.info-box {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+pre {
+    background: #0b1220;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.mission {
+    border-left: 5px solid #00ff66;
+    padding-left: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 300px;
+    background: #0b1220;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.run-btn {
+    background: #20c997;
+    color: white;
+}
+
+.reset-btn {
+    background: #ffb703;
+    color: black;
+}
+
+.hint-btn {
+    background: #457b9d;
+    color: white;
+}
+
+.next-btn {
+    background: #00ff66;
+    color: black;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.output {
+    background: #0b1220;
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 80px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+
+.explanation {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 18px;
+    border-left: 5px solid #00ff66;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#hint {
+    display: none;
+    background: #17243a;
+    border-left: 5px solid #457b9d;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+#nextBtn {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .game-container {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    CODE GAME — LEVEL 23 ⚡
+</header>
+
+<div class="game-container">
+
+    <!-- LEFT SIDE -->
+    <div class="game-area">
+
+        <div class="status">
+            <span>Score: <span id="score">0</span> / 1
+        0</span>
+            <span>Challenge: <span id="challengeNumber">1</span> / 5</span>
+        </div>
+
+        <div class="info-box">
+
+            <h2>LEVEL 23 — LAMBDA & FUNCTIONAL PROGRAMMING ⚡</h2>
+
+            <h3>Concept</h3>
+
+            <p>
+                A <b>lambda function</b> is a small anonymous function
+                written in a single line.
+            </p>
+
+            <p>
+                Python also provides functions such as
+                <b>map()</b> and <b>filter()</b> that can work with
+                lambda functions.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>📚 Learn</h3>
+
+            <p><b>1. Lambda Function</b></p>
+
+<pre>
+square = lambda x: x * x
+
+print(square(5))
+</pre>
+
+            <p>
+                A lambda function can perform a small operation
+                without using the normal <b>def</b> syntax.
+            </p>
+
+            <p><b>2. Multiple Arguments</b></p>
+
+<pre>
+add = lambda a, b: a + b
+
+print(add(4, 6))
+</pre>
+
+            <p>
+                A lambda function can accept more than one argument.
+            </p>
+
+            <p><b>3. map()</b></p>
+
+<pre>
+numbers = [1, 2, 3]
+
+result = list(map(lambda x: x * 2, numbers))
+
+print(result)
+</pre>
+
+            <p>
+                <b>map()</b> applies an operation to every item
+                in a collection.
+            </p>
+
+            <p><b>4. filter()</b></p>
+
+<pre>
+numbers = [1, 2, 3, 4]
+
+result = list(filter(lambda x: x > 2, numbers))
+
+print(result)
+</pre>
+
+            <p>
+                <b>filter()</b> selects items that satisfy a condition.
+            </p>
+
+        </div>
+
+        <div class="info-box mission">
+
+            <h3>🎯 Mission</h3>
+
+            <p id="missionText">
+                Use lambda, map(), or filter() according to the challenge.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>💡 Remember</h3>
+
+            <ul>
+                <li>Lambda is useful for small functions.</li>
+                <li>Lambda uses the <b>lambda</b> keyword.</li>
+                <li><b>map()</b> transforms every item.</li>
+                <li><b>filter()</b> selects matching items.</li>
+                <li>Use <b>list()</b> when you want to display map/filter results as a list.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="editor-area">
+
+        <h2>💻 Write Your Python Code</h2>
+
+        <textarea id="codeEditor"
+placeholder="Write your Python code here..."></textarea>
+
+        <div>
+
+            <button class="run-btn" onclick="runCode()">
+                ▶ Run Code
+            </button>
+
+            <button class="reset-btn" onclick="resetCode()">
+                ↻ Reset
+            </button>
+
+            <button class="hint-btn" onclick="showHint()">
+                💡 Hint
+            </button>
+
+        </div>
+
+        <div id="hint"></div>
+
+        <div id="output" class="output">
+            Output will appear here...
+        </div>
+
+        <div id="message"></div>
+
+        <div id="explanation" class="explanation"></div>
+
+        <button id="nextBtn" class="next-btn" onclick="nextChallenge()">
+            Next Challenge →
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const challenges = [
+
+    {
+        question: "Create a lambda function that finds the square of 6 and print the result.",
+
+        answer: `square = lambda x: x * x
+
+print(square(6))`,
+
+        output: `36`,
+
+        hint: "Create a lambda function named square. It should take one number and multiply it by itself.",
+
+        explanation: "The lambda function receives 6 and returns 6 multiplied by 6."
+    },
+
+
+    {
+        question: "Create a lambda function that adds two numbers and use it to add 15 and 25.",
+
+        answer: `add = lambda a, b: a + b
+
+print(add(15, 25))`,
+
+        output: `40`,
+
+        hint: "Create a lambda with two parameters. Return their sum and then call the lambda with 15 and 25.",
+
+        explanation: "The lambda receives two values and returns their addition."
+    },
+
+
+    {
+        question: "Use map() and lambda to multiply every number in [2, 4, 6, 8] by 3.",
+
+        answer: `numbers = [2, 4, 6, 8]
+
+result = list(map(lambda x: x * 3, numbers))
+
+print(result)`,
+
+        output: `[6, 12, 18, 24]`,
+
+        hint: "Pass a lambda function and the numbers list to map(). The lambda should multiply each value by 3.",
+
+        explanation: "map() applies the lambda operation to every element of the list."
+    },
+
+
+    {
+        question: "Use filter() and lambda to select the even numbers from [1, 2, 3, 4, 5, 6].",
+
+        answer: `numbers = [1, 2, 3, 4, 5, 6]
+
+result = list(filter(lambda x: x % 2 == 0, numbers))
+
+print(result)`,
+
+        output: `[2, 4, 6]`,
+
+        hint: "Use filter() with a lambda condition. The condition should check whether the number is divisible by 2.",
+
+        explanation: "filter() keeps only the numbers for which the lambda condition is true."
+    },
+
+
+    {
+        question: "Use filter() and lambda to select numbers greater than 10 from 1 to 20.",
+
+        answer: `numbers = list(range(1, 21))
+
+result = list(filter(lambda x: x > 10, numbers))
+
+print(result)`,
+
+        output: `[11, 12, 13, 14, 15, 16, 17, 18, 19, 20]`,
+
+        hint: "Create numbers from 1 to 20. Use filter() with a lambda condition that checks whether a number is greater than 10.",
+
+        explanation: "filter() checks every number and keeps only the values greater than 10."
+    }
+
+];
+
+
+let currentChallenge = 0;
+let score = 0;
+
+
+function normalizeCode(code) {
+
+    return code
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .trim()
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n")
+        .trim();
+
+}
+
+
+function loadChallenge() {
+
+    const challenge = challenges[currentChallenge];
+
+    document.getElementById("challengeNumber").textContent =
+        currentChallenge + 1;
+
+    document.getElementById("score").textContent =
+        score;
+
+    document.getElementById("missionText").textContent =
+        challenge.question;
+
+    document.getElementById("codeEditor").value = "";
+
+    document.getElementById("output").textContent =
+        "Output will appear here...";
+
+    document.getElementById("message").textContent =
+        "";
+
+    document.getElementById("explanation").innerHTML =
+        "";
+
+    document.getElementById("hint").style.display =
+        "none";
+
+    document.getElementById("nextBtn").style.display =
+        "none";
+
+}
+
+
+function runCode() {
+
+    const userCode =
+        document.getElementById("codeEditor").value;
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const output =
+        document.getElementById("output");
+
+    const message =
+        document.getElementById("message");
+
+    const explanation =
+        document.getElementById("explanation");
+
+
+    if (normalizeCode(userCode) === normalizeCode(challenge.answer)) {
+
+        output.textContent =
+            challenge.output;
+
+        message.textContent =
+            "✅ Correct! Excellent work.";
+
+        message.style.color =
+            "#00ff66";
+
+        explanation.innerHTML =
+            "<h3>Explanation</h3><p>" +
+            challenge.explanation +
+            "</p>";
+
+        score += 2;
+
+        document.getElementById("score").textContent =
+            score;
+
+        document.getElementById("nextBtn").style.display =
+            "block";
+
+    } else {
+
+        output.textContent =
+            "Try again. Check your code and syntax.";
+
+        message.textContent =
+            "❌ Your code does not match the expected solution.";
+
+        message.style.color =
+            "#ff4d6d";
+
+        explanation.innerHTML =
+            "";
+
+    }
+
+}
+
+
+function showHint() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const hint =
+        document.getElementById("hint");
+
+    hint.textContent =
+        "💡 Hint: " + challenge.hint;
+
+    hint.style.display =
+        "block";
+
+}
+
+
+function resetCode() {
+
+    document.getElementById("codeEditor").value =
+        "";
+
+    document.getElementById("output").textContent =
+        "Output will appear here...";
+
+    document.getElementById("message").textContent =
+        "";
+
+    document.getElementById("explanation").innerHTML =
+        "";
+
+    document.getElementById("hint").style.display =
+        "none";
+
+    document.getElementById("nextBtn").style.display =
+        "none";
+
+}
+
+
+function nextChallenge() {
+
+    currentChallenge++;
+
+    if (currentChallenge < challenges.length) {
+
+        loadChallenge();
+
+    } else {
+
+        finishLevel23();
+
+    }
+
+}
+
+
+function finishLevel23() {
+
+    localStorage.setItem(
+        "level23Completed",
+        "true"
+    );
+
+    alert(
+        "🎉 Congratulations! Level 23 Completed!"
+    );
+
+    window.location.href =
+        "complete.html";
+
+}
+
+
+loadChallenge();
+
+</script>
+
+</body>
+</html>

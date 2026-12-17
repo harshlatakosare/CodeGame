@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 18</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    background:#101827;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+header{
+    background:#17243a;
+    color:#00ff66;
+    text-align:center;
+    padding:18px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+.game-container{
+    display:flex;
+    gap:25px;
+    padding:25px;
+    max-width:1400px;
+    margin:auto;
+}
+
+.game-area{
+    flex:1;
+}
+
+.editor-area{
+    flex:1;
+    background:#1b263b;
+    padding:20px;
+    border-radius:12px;
+}
+
+h2,h3{
+    color:#00ff66;
+}
+
+.status{
+    display:flex;
+    justify-content:space-between;
+    background:#17243a;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:18px;
+}
+
+.info-box{
+    background:#17243a;
+    padding:18px;
+    border-radius:10px;
+    margin-bottom:18px;
+}
+
+pre{
+    background:#0b1220;
+    color:#00ff66;
+    padding:15px;
+    border-radius:8px;
+    overflow-x:auto;
+}
+
+.mission{
+    border-left:4px solid #00ff66;
+    padding-left:15px;
+}
+
+textarea{
+    width:100%;
+    height:300px;
+    background:#0b1220;
+    color:#00ff66;
+    border:1px solid #00ff66;
+    border-radius:8px;
+    padding:15px;
+    font-family:Consolas,monospace;
+    font-size:15px;
+    resize:vertical;
+}
+
+button{
+    border:none;
+    padding:12px 18px;
+    margin-top:10px;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.run-btn{
+    background:#20c997;
+    color:white;
+}
+
+.reset-btn{
+    background:#ffb703;
+    color:black;
+}
+
+.hint-btn{
+    background:#457b9d;
+    color:white;
+}
+
+.next-btn{
+    background:#00ff66;
+    color:black;
+    width:100%;
+}
+
+.output{
+    background:#0b1220;
+    border:1px solid #00ff66;
+    color:#00ff66;
+    padding:15px;
+    border-radius:8px;
+    margin-top:15px;
+    min-height:60px;
+    white-space:pre-wrap;
+}
+
+.message{
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.explanation{
+    background:#17243a;
+    padding:18px;
+    border-radius:10px;
+    margin-top:18px;
+    border-left:4px solid #00ff66;
+}
+
+@media(max-width:800px){
+
+    .game-container{
+        flex-direction:column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    CODE GAME — LEVEL 18
+</header>
+
+<div class="game-container">
+
+<div class="game-area">
+
+    <h2>LEVEL 18 — SETS & SET OPERATIONS 🔥</h2>
+
+    <div class="status">
+        <span>Score: <b id="score">0 / 10</b></span>
+        <span>Challenge: <b id="challengeNumber">1 / 5</b></span>
+    </div>
+
+    <div class="info-box">
+
+        <h3>📘 Learn</h3>
+
+        <p>
+            A <b>set</b> is a collection of unique values.
+            A set does not keep duplicate values.
+        </p>
+
+        <p><b>1. Creating a Set</b></p>
+
+<pre>
+numbers = {10, 20, 30}
+</pre>
+
+        <p><b>2. Duplicate Values</b></p>
+
+<pre>
+numbers = {10, 20, 20, 30}
+
+print(numbers)
+</pre>
+
+        <p>
+            Duplicate values are automatically removed from a set.
+        </p>
+
+        <p><b>3. Adding an Element</b></p>
+
+<pre>
+numbers = {10, 20, 30}
+
+numbers.add(40)
+</pre>
+
+        <p><b>4. Removing an Element</b></p>
+
+<pre>
+numbers = {10, 20, 30}
+
+numbers.remove(20)
+</pre>
+
+        <p><b>5. Union</b></p>
+
+<pre>
+a = {1, 2, 3}
+b = {3, 4, 5}
+
+result = a.union(b)
+</pre>
+
+        <p><b>6. Intersection</b></p>
+
+<pre>
+a = {1, 2, 3}
+b = {2, 3, 4}
+
+result = a.intersection(b)
+</pre>
+
+        <p><b>7. Difference</b></p>
+
+<pre>
+a = {1, 2, 3}
+b = {2, 3, 4}
+
+result = a.difference(b)
+</pre>
+
+    </div>
+
+
+    <div class="info-box">
+
+        <h3>💡 Example</h3>
+
+<pre>
+fruits = {"Apple", "Mango", "Apple"}
+
+print(fruits)
+</pre>
+
+        <p>Output:</p>
+
+<pre>
+{'Apple', 'Mango'}
+</pre>
+
+        <p>
+            The duplicate <b>Apple</b> is stored only once.
+        </p>
+
+    </div>
+
+
+    <div class="info-box mission">
+
+        <h3>🎯 Mission</h3>
+
+        <p>
+            Complete the set challenges one by one.
+            Use set creation, modification and set operations.
+        </p>
+
+    </div>
+
+
+    <div class="info-box">
+
+        <h3>🧠 Remember</h3>
+
+        <p>
+            Set stores <b>unique values</b>.
+        </p>
+
+        <p>
+            <b>add()</b> adds a new element.
+        </p>
+
+        <p>
+            <b>remove()</b> removes an element.
+        </p>
+
+        <p>
+            <b>union()</b> combines elements from two sets.
+        </p>
+
+        <p>
+            <b>intersection()</b> gives common elements.
+        </p>
+
+        <p>
+            <b>difference()</b> gives elements present in the first set but not in the second.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="editor-area">
+
+    <h3>💻 Write Your Python Code</h3>
+
+    <textarea id="code"></textarea>
+
+    <br>
+
+    <button class="run-btn" onclick="runCode()">▶ Run Code</button>
+
+    <button class="reset-btn" onclick="resetCode()">↻ Reset</button>
+
+    <button class="hint-btn" onclick="showHint()">💡 Hint</button>
+
+    <div id="output" class="output">
+        Output will appear here...
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <div id="hint" class="info-box" style="display:none;"></div>
+
+    <div id="explanation" class="explanation" style="display:none;"></div>
+
+    <button id="nextButton" class="next-btn" onclick="nextChallenge()" style="display:none;">
+        Next Challenge →
+    </button>
+
+</div>
+
+</div>
+
+
+<script>
+
+const challenges = [
+
+{
+    question:"Create a set containing 10, 20, 20, 30, 30 and print the set. Duplicate values should appear only once.",
+    answer:`numbers = {10, 20, 20, 30, 30}
+
+print(numbers)`,
+    output:"{10, 20, 30}",
+    hint:"Create the set using curly brackets {}. Python automatically removes duplicate values.",
+    explanation:"A set stores only unique values, so duplicate 20 and 30 are automatically removed."
+},
+
+{
+    question:"Create a set containing 10, 20 and 30. Add 40 to the set and print it.",
+    answer:`numbers = {10, 20, 30}
+
+numbers.add(40)
+
+print(numbers)`,
+    output:"{10, 20, 30, 40}",
+    hint:"Use the set method that adds one new element.",
+    explanation:"The add() method is used to insert a new element into a set."
+},
+
+{
+    question:"Create a set containing 10, 20, 30, 40. Remove 30 and print the set.",
+    answer:`numbers = {10, 20, 30, 40}
+
+numbers.remove(30)
+
+print(numbers)`,
+    output:"{10, 20, 40}",
+    hint:"Use the method that removes a specified element from a set.",
+    explanation:"The remove() method removes the specified element from the set."
+},
+
+{
+    question:"Create sets A = {1, 2, 3} and B = {3, 4, 5}. Find their union and print the result.",
+    answer:`a = {1, 2, 3}
+b = {3, 4, 5}
+
+result = a.union(b)
+
+print(result)`,
+    output:"{1, 2, 3, 4, 5}",
+    hint:"Union combines the elements of both sets and keeps each value only once.",
+    explanation:"The union() operation combines all unique elements from both sets."
+},
+
+{
+    question:"Create sets A = {1, 2, 3, 4} and B = {3, 4, 5, 6}. Find their intersection and print the result.",
+    answer:`a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+
+result = a.intersection(b)
+
+print(result)`,
+    output:"{3, 4}",
+    hint:"Intersection gives only the elements that are common in both sets.",
+    explanation:"The intersection() operation returns the common elements of the two sets."
+}
+
+];
+
+
+let currentChallenge = 0;
+let score = 0;
+
+
+const codeBox = document.getElementById("code");
+const outputBox = document.getElementById("output");
+const messageBox = document.getElementById("message");
+const hintBox = document.getElementById("hint");
+const explanationBox = document.getElementById("explanation");
+const nextButton = document.getElementById("nextButton");
+
+
+function normalizeCode(code){
+
+    return code
+        .replace(/\r\n/g,"\n")
+        .replace(/\r/g,"\n")
+        .trim();
+
+}
+
+
+function loadChallenge(){
+
+    const challenge = challenges[currentChallenge];
+
+    document.getElementById("challengeNumber").textContent =
+        `${currentChallenge + 1} / ${challenges.length}`;
+
+    document.getElementById("score").textContent =
+        `${score} / 10`;
+
+    document.querySelector(".mission p").textContent =
+        challenge.question;
+
+    codeBox.value = "";
+
+    outputBox.textContent =
+        "Output will appear here...";
+
+    messageBox.textContent = "";
+
+    hintBox.style.display = "none";
+
+    explanationBox.style.display = "none";
+
+    nextButton.style.display = "none";
+
+}
+
+
+function runCode(){
+
+    const userCode = normalizeCode(codeBox.value);
+
+    const correctCode =
+        normalizeCode(challenges[currentChallenge].answer);
+
+    if(userCode === correctCode){
+
+        outputBox.textContent =
+            challenges[currentChallenge].output;
+
+        messageBox.textContent =
+            "✅ Correct! Challenge completed.";
+
+        messageBox.style.color = "#00ff66";
+
+        explanationBox.textContent =
+            "📘 " + challenges[currentChallenge].explanation;
+
+        explanationBox.style.display = "block";
+
+        score += 2;
+
+        document.getElementById("score").textContent =
+            `${score} / 10`;
+
+        nextButton.style.display = "block";
+
+    }
+    else{
+
+        outputBox.textContent =
+            "❌ Incorrect code.";
+
+        messageBox.textContent =
+            "Your code does not match the expected solution. Check the hint and try again.";
+
+        messageBox.style.color = "#ff6b6b";
+
+        explanationBox.style.display = "none";
+
+    }
+
+}
+
+
+function showHint(){
+
+    hintBox.textContent =
+        "💡 Hint: " + challenges[currentChallenge].hint;
+
+    hintBox.style.display = "block";
+
+}
+
+
+function resetCode(){
+
+    codeBox.value = "";
+
+    outputBox.textContent =
+        "Output will appear here...";
+
+    messageBox.textContent = "";
+
+    hintBox.style.display = "none";
+
+    explanationBox.style.display = "none";
+
+    nextButton.style.display = "none";
+
+}
+
+
+function nextChallenge(){
+
+    currentChallenge++;
+
+    if(currentChallenge < challenges.length){
+
+        loadChallenge();
+
+    }
+    else{
+
+        finishLevel18();
+
+    }
+
+}
+
+
+function finishLevel18(){
+
+    localStorage.setItem("level18Completed","true");
+
+    alert("🎉 Level 18 Completed!");
+
+    window.location.href = "complete.html";
+
+}
+
+
+loadChallenge();
+
+</script>
+
+</body>
+</html>

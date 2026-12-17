@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeGame - Levels</title>
+<style>
+*{box-sizing:border-box;}body{margin:0;font-family:Arial,sans-serif;background:#101827;color:white;}header{background:#17243a;padding:22px;text-align:center;border-bottom:2px solid #00ff66;}header h1{margin:0;color:#00ff66;font-size:30px;}header p{margin:8px 0 0;color:#aaffcc}.player-box{max-width:950px;margin:25px auto 15px;padding:15px 20px;background:#17243a;border-radius:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}.player-name,.score{color:#00ff66;font-weight:bold}.progress-container{max-width:950px;margin:auto;padding:0 20px 25px}.progress-text{color:#aaffcc;margin-bottom:8px}.progress-bar{width:100%;height:12px;background:#263247;border-radius:20px;overflow:hidden}.progress-fill{height:100%;width:0%;background:#00ff66;transition:width .5s}.level-container{max-width:950px;margin:auto;padding:0 20px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.level-card{background:#17243a;border:1px solid #34445c;border-radius:15px;padding:25px;text-align:center}.level-card.unlocked{border-color:#00ff66}.level-card.completed{border-color:#00ff88;background:#10251c}.level-card.locked{opacity:.55}.level-icon{font-size:45px}.level-card h2{color:#00ff66;margin:10px 0 5px}.level-card h3{margin:5px 0 10px}.level-card p{color:#b8c2cc;min-height:45px;line-height:1.4}.level-btn{display:inline-block;margin-top:12px;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:bold}.start-btn{background:#00ff66;color:#061008}.completed-btn{background:#20c997;color:#061008}.locked-btn{background:#303b4d;color:#9ca6b2}.home-section{text-align:center;padding-bottom:40px}.home-btn{display:inline-block;padding:12px 25px;background:transparent;color:#00ff66;border:1px solid #00ff66;border-radius:8px;text-decoration:none;font-weight:bold}.logout-btn{display:inline-block;padding:12px 25px;background:#ff4d4d;color:white;border:none;border-radius:8px;font-weight:bold;cursor:pointer;margin-left:10px}.logout-btn:hover{opacity:.85}@media(max-width:600px){header h1{font-size:25px}.player-box{margin-left:15px;margin-right:15px}.logout-btn{margin-left:10px;margin-top:10px}}
+</style>
+</head>
+<body>
+<header><h1>🎮 CODE GAME</h1><p>Complete each level to unlock the next one</p></header>
+<div class="player-box"><div>👤 Player: <span class="player-name" id="playerName">Player</span></div><div>⭐ Score: <span class="score" id="score">0</span></div></div>
+<div class="progress-container"><div class="progress-text" id="progressText">Progress: 0 / 50 Levels Completed</div><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div></div>
+<div class="level-container" id="levelContainer"></div>
+<div class="home-section"><a href="index.html" class="home-btn">🏠 Back to Home</a><button type="button" id="logoutBtn" class="logout-btn">🚪 Logout</button></div>
+<script>
+const TOTAL_LEVELS = 50;
+const levels = [
+    {number:1,title:'Python Basics',icon:'🐍',description:'Learn Python print() function.'},
+    {number:2,title:'Variables',icon:'📦',description:'Learn Python variables.'},
+    {number:3,title:'If-Else Conditions',icon:'🔀',description:'Learn if-else conditions.'},
+    {number:4,title:'For Loops',icon:'🔄',description:'Practice Python for loops.'},
+    {number:5,title:'While Loop',icon:'🔄',description:'Practice Python while loops.'},
+    {number:6,title:'Python Lists',icon:'📋',description:'Learn Python lists.'},
+    {number:7,title:'Python Functions',icon:'🔧',description:'Learn Python functions.'},
+    {number:8,title:'Python Strings',icon:'📝',description:'Learn Python strings.'},
+    {number:9,title:'Python Dictionaries',icon:'🗂️',description:'Learn Python dictionaries.'},
+    {number:10,title:'Mini Coding Challenge',icon:'🚀',description:'Complete the mini coding challenge.'},
+    {number:11,title:'Basic Number Programs',icon:'🔢',description:'Practice basic number programs.'},
+    {number:12,title:'Sum Programs',icon:'➕',description:'Practice sum programs.'},
+    {number:13,title:'Even & Odd Programs',icon:'🔢',description:'Practice even and odd number programs.'},
+    {number:14,title:'Loops & Conditions',icon:'🔥',description:'Combine loops and conditions.'},
+    {number:15,title:'Multiple Concepts',icon:'🔥',description:'Practice multiple Python concepts.'},
+    {number:16,title:'String Programs',icon:'🔤',description:'Practice string-based programs.'},
+    {number:17,title:'String Operations',icon:'🔤',description:'Practice common string operations.'},
+    {number:18,title:'Sets & Set Operations',icon:'🔥',description:'Learn sets and set operations.'},
+    {number:19,title:'List Modification',icon:'🛠️',description:'Practice modifying Python lists.'},
+    {number:20,title:'String Formatting',icon:'🎯',description:'Learn string formatting.'},
+    {number:21,title:'Exception Handling',icon:'⚠️',description:'Learn exception handling.'},
+    {number:22,title:'Recursion',icon:'🔄',description:'Learn recursive functions.'},
+    {number:23,title:'Lambda & Functional Programming',icon:'⚡',description:'Practice lambda and functional programming.'},
+    {number:24,title:'File Handling',icon:'📁',description:'Learn Python file handling.'},
+    {number:25,title:'*args & **kwargs',icon:'🔥',description:'Learn variable-length function arguments.'},
+    {number:26,title:'Classes & Objects',icon:'🏗️',description:'Learn classes and objects.'},
+    {number:27,title:'Constructors & Object Attributes',icon:'🏗️',description:'Learn constructors and object attributes.'},
+    {number:28,title:'Getters & Setters',icon:'🔐',description:'Learn getters, setters and encapsulation.'},
+    {number:29,title:'Inheritance',icon:'🧬',description:'Learn inheritance in Python.'},
+    {number:30,title:'Polymorphism',icon:'🔄',description:'Learn polymorphism and method overriding.'},
+    {number:31,title:'Abstraction',icon:'🔐',description:'Learn abstraction in Python.'},
+    {number:32,title:'Modules & Import',icon:'📦',description:'Learn modules and import.'},
+    {number:33,title:'NumPy Basics',icon:'🔢',description:'Learn NumPy arrays and basics.'},
+    {number:34,title:'NumPy Array Creation',icon:'🔢',description:'Create NumPy arrays using different methods.'},
+    {number:35,title:'NumPy Data Types',icon:'🧩',description:'Learn NumPy data types and conversion.'},
+    {number:36,title:'NumPy Array Arithmetic',icon:'➗',description:'Practice NumPy array arithmetic and vectorization.'},
+    {number:37,title:'NumPy Indexing & Slicing',icon:'✂️',description:'Learn NumPy indexing and slicing.'},
+    {number:38,title:'NumPy Boolean Indexing',icon:'🔎',description:'Filter NumPy arrays using boolean indexing.'},
+    {number:39,title:'NumPy Fancy Indexing',icon:'🎯',description:'Select array elements using fancy indexing.'},
+    {number:40,title:'NumPy Reshape, Transpose & Axis',icon:'🔄',description:'Learn reshape, transpose and axis operations.'},
+    {number:41,title:'NumPy Universal Functions',icon:'⚡',description:'Practice NumPy universal functions and ufuncs.'},
+    {number:42,title:'NumPy Statistics',icon:'📊',description:'Calculate statistical values with NumPy.'},
+    {number:43,title:'NumPy Sorting',icon:'↕️',description:'Learn sorting NumPy arrays.'},
+    {number:44,title:'NumPy Unique & Set Logic',icon:'🧩',description:'Practice unique values and set logic.'},
+    {number:45,title:'NumPy Broadcasting',icon:'📡',description:'Learn NumPy broadcasting.'},
+    {number:46,title:'Pandas Series',icon:'📈',description:'Learn Pandas Series.'},
+    {number:47,title:'Pandas DataFrame',icon:'📊',description:'Learn Pandas DataFrame.'},
+    {number:48,title:'Pandas Selection & Filtering',icon:'🔎',description:'Select, filter and modify DataFrame data.'},
+    {number:49,title:'Pandas Function Application, Sorting & Ranking',icon:'⚙️',description:'Apply functions, sort data and create rankings.'},
+    {number:50,title:'Pandas Descriptive Statistics & Data Analysis',icon:'🏆',description:'Practice descriptive statistics and basic data analysis.'}
+];
+function isLevelCompleted(levelNumber){return localStorage.getItem("level"+levelNumber+"Completed")==="true";}
+function isLevelUnlocked(levelNumber){if(levelNumber===1)return true;return isLevelCompleted(levelNumber-1);}
+function getScore(){return Number(localStorage.getItem("gameScore"))||0;}
+function getCompletedLevels(){let count=0;for(let i=1;i<=TOTAL_LEVELS;i++){if(isLevelCompleted(i))count++;}return count;}
+function getProgress(){return Math.round((getCompletedLevels()/TOTAL_LEVELS)*100);}
+function displayLevels(){const container=document.getElementById("levelContainer");container.innerHTML="";levels.forEach(function(level){const completed=isLevelCompleted(level.number);const unlocked=isLevelUnlocked(level.number);const card=document.createElement("div");card.className=completed?"level-card completed":unlocked?"level-card unlocked":"level-card locked";let icon=completed?"✅":unlocked?level.icon:"🔒";let button;if(completed){button=`<a href="level${level.number}.html" class="level-btn completed-btn">🔁 PLAY AGAIN</a>`;}else if(unlocked){button=`<a href="level${level.number}.html" class="level-btn start-btn">▶ START LEVEL</a>`;}else{button=`<span class="level-btn locked-btn">🔒 LOCKED</span>`;}let description=completed?"Level completed! 🎉":unlocked?level.description:"Complete Level "+(level.number-1)+" first.";card.innerHTML=`<div class="level-icon">${icon}</div><h2>Level ${level.number}</h2><h3>${level.title}</h3><p>${description}</p>${button}`;container.appendChild(card);});}
+function updateInfo(){document.getElementById("score").textContent=getScore();const completed=getCompletedLevels();document.getElementById("progressText").textContent="Progress: "+completed+" / "+TOTAL_LEVELS+" Levels Completed";document.getElementById("progressFill").style.width=getProgress()+"%";}
+displayLevels();updateInfo();
+</script>
+<script type="module">
+import {db} from "./firebase-configuration.js";
+import {doc,getDoc} from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+const playerId=localStorage.getItem("playerId");
+if(!playerId){window.location.replace("login.html");}else{try{const userRef=doc(db,"users",playerId);const userSnap=await getDoc(userRef);if(userSnap.exists()){const data=userSnap.data();if(data.name){localStorage.setItem("playerName",data.name);document.getElementById("playerName").textContent=data.name;}if(data.score!==undefined){localStorage.setItem("gameScore",String(data.score));}if(Array.isArray(data.completedLevels)){for(let i=1;i<=TOTAL_LEVELS;i++){localStorage.removeItem("level"+i+"Completed");}data.completedLevels.forEach(function(levelNumber){const n=Number(levelNumber);if(Number.isInteger(n)&&n>=1&&n<=TOTAL_LEVELS){localStorage.setItem("level"+n+"Completed","true");}});}displayLevels();updateInfo();console.log("Game data loaded from Firestore.");}}catch(error){console.error("Firestore error:",error);}}
+const logoutButton=document.getElementById("logoutBtn");logoutButton.addEventListener("click",function(){localStorage.removeItem("playerName");localStorage.removeItem("playerPhone");localStorage.removeItem("playerId");window.location.replace("login.html");});
+</script>
+</body>
+</html>

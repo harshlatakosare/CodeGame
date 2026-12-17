@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 29</title>
+
+<script src="game.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    background: #17243a;
+    color: #00ff66;
+    text-align: center;
+    padding: 18px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.game-container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.game-area {
+    flex: 1;
+}
+
+.editor-area {
+    flex: 1;
+    background: #1b263b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2,
+h3 {
+    color: #00ff66;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    background: #17243a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.info-box {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+pre {
+    background: #0b1220;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.mission {
+    border-left: 5px solid #00ff66;
+    padding-left: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 300px;
+    background: #0b1220;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.run-btn {
+    background: #20c997;
+    color: white;
+}
+
+.reset-btn {
+    background: #ffb703;
+    color: black;
+}
+
+.hint-btn {
+    background: #457b9d;
+    color: white;
+}
+
+.next-btn {
+    background: #00ff66;
+    color: black;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.output {
+    background: #0b1220;
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 80px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+
+.explanation {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 18px;
+    border-left: 5px solid #00ff66;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#hint {
+    display: none;
+    background: #17243a;
+    border-left: 5px solid #457b9d;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+#nextBtn {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .game-container {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    CODE GAME — LEVEL 29 🧬
+</header>
+
+<div class="game-container">
+
+    <!-- LEFT SIDE -->
+    <div class="game-area">
+
+        <div class="status">
+            <span>
+                Score: <span id="score">0</span> / 10
+            </span>
+
+            <span>
+                Challenge:
+                <span id="challengeNumber">1</span> / 5
+            </span>
+        </div>
+
+        <div class="info-box">
+
+            <h2>LEVEL 29 — INHERITANCE 🧬</h2>
+
+            <h3>Concept</h3>
+
+            <p>
+                Inheritance allows one class to use the properties
+                and methods of another class.
+            </p>
+
+            <p>
+                The existing class is called the
+                <b>parent class</b>, and the new class is called the
+                <b>child class</b>.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>📚 Learn</h3>
+
+            <p><b>1. Parent Class</b></p>
+
+<pre>
+class Animal:
+
+    def sound(self):
+        print("Animal Sound")
+</pre>
+
+            <p>
+                The class whose features are inherited is called
+                the parent class.
+            </p>
+
+            <p><b>2. Child Class</b></p>
+
+<pre>
+class Dog(Animal):
+    pass
+</pre>
+
+            <p>
+                A child class can inherit from a parent class.
+            </p>
+
+            <p><b>3. Using Parent Method</b></p>
+
+<pre>
+dog1 = Dog()
+
+dog1.sound()
+</pre>
+
+            <p>
+                The child object's method call can use an inherited
+                method from the parent class.
+            </p>
+
+            <p><b>4. Child's Own Method</b></p>
+
+<pre>
+class Dog(Animal):
+
+    def bark(self):
+        print("Bark")
+</pre>
+
+            <p>
+                A child class can also have its own methods.
+            </p>
+
+            <p><b>5. super()</b></p>
+
+<pre>
+super().__init__()
+</pre>
+
+            <p>
+                <b>super()</b> can be used to access functionality
+                from the parent class.
+            </p>
+
+        </div>
+
+        <div class="info-box mission">
+
+            <h3>🎯 Mission</h3>
+
+            <p id="missionText">
+                Use inheritance to create parent and child classes.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>💡 Remember</h3>
+
+            <ul>
+                <li>The existing class is the <b>parent class</b>.</li>
+                <li>The new class is the <b>child class</b>.</li>
+                <li>Inheritance allows code reuse.</li>
+                <li>A child class can have its own methods.</li>
+                <li><b>super()</b> can access parent-class functionality.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+    <div class="editor-area">
+
+        <h2>💻 Write Your Python Code</h2>
+
+        <textarea
+            id="codeEditor"
+            placeholder="Write your Python code here..."
+        ></textarea>
+
+        <div>
+
+            <button
+                class="run-btn"
+                onclick="runCode()"
+            >
+                ▶ Run Code
+            </button>
+
+            <button
+                class="reset-btn"
+                onclick="resetCode()"
+            >
+                ↻ Reset
+            </button>
+
+            <button
+                class="hint-btn"
+                onclick="showHint()"
+            >
+                💡 Hint
+            </button>
+
+        </div>
+
+        <div id="hint"></div>
+
+        <div
+            id="output"
+            class="output"
+        >
+            Output will appear here...
+        </div>
+
+        <div id="message"></div>
+
+        <div
+            id="explanation"
+            class="explanation"
+        ></div>
+
+        <button
+            id="nextBtn"
+            class="next-btn"
+            onclick="nextChallenge()"
+        >
+            Next Challenge →
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const challenges = [
+
+    {
+        question:
+        "Create an Animal parent class and a Dog child class. Add a sound() method in Animal that prints 'Animal Sound'. Create a Dog object and call the method.",
+
+        answer:
+`class Animal:
+
+    def sound(self):
+        print("Animal Sound")
+
+class Dog(Animal):
+    pass
+
+dog1 = Dog()
+
+dog1.sound()`,
+
+        output:
+`Animal Sound`,
+
+        hint:
+        "Create Dog(Animal). You do not need to create sound() again inside Dog.",
+
+        explanation:
+        "Dog inherits the sound() method from the Animal parent class."
+    },
+
+
+    {
+        question:
+        "Create a Vehicle parent class with a start() method. Create a Car child class and use a Car object to call start().",
+
+        answer:
+`class Vehicle:
+
+    def start(self):
+        print("Vehicle Started")
+
+class Car(Vehicle):
+    pass
+
+car1 = Car()
+
+car1.start()`,
+
+        output:
+`Vehicle Started`,
+
+        hint:
+        "Make Car inherit from Vehicle. Then create a Car object and call start().",
+
+        explanation:
+        "The Car class inherits the start() method from Vehicle."
+    },
+
+
+    {
+        question:
+        "Create an Animal parent class with a sound() method. Create a Dog child class with its own bark() method. Call both methods using a Dog object.",
+
+        answer:
+`class Animal:
+
+    def sound(self):
+        print("Animal Sound")
+
+class Dog(Animal):
+
+    def bark(self):
+        print("Bark")
+
+dog1 = Dog()
+
+dog1.sound()
+dog1.bark()`,
+
+        output:
+`Animal Sound
+Bark`,
+
+        hint:
+        "Dog should inherit sound() from Animal and define its own bark() method.",
+
+        explanation:
+        "The Dog object can use both the inherited sound() method and its own bark() method."
+    },
+
+
+    {
+        question:
+        "Create a Person parent class with a name attribute. Create a Student child class that inherits from Person and has a course attribute. Display both values.",
+
+        answer:
+`class Person:
+
+    def __init__(self):
+        self.name = "Harsh"
+
+class Student(Person):
+
+    def __init__(self):
+        super().__init__()
+        self.course = "Python"
+
+student1 = Student()
+
+print(student1.name)
+print(student1.course)`,
+
+        output:
+`Harsh
+Python`,
+
+        hint:
+        "Use super().__init__() inside Student so that the parent constructor initializes name.",
+
+        explanation:
+        "super().__init__() calls the parent constructor, allowing Student to use the name attribute created by Person."
+    },
+
+
+    {
+        question:
+        "Create a Person parent class with a display() method that prints 'Person'. Create a Student child class that calls the parent display() method using super().",
+
+        answer:
+`class Person:
+
+    def display(self):
+        print("Person")
+
+class Student(Person):
+
+    def display(self):
+        super().display()
+        print("Student")
+
+student1 = Student()
+
+student1.display()`,
+
+        output:
+`Person
+Student`,
+
+        hint:
+        "Override display() in Student. First call the parent method using super().display(), then print 'Student'.",
+
+        explanation:
+        "super().display() calls the display() method of the parent class before executing the child's own code."
+    }
+
+];
+
+
+let currentChallenge = 0;
+let score = 0;
+
+
+function normalizeCode(code) {
+
+    return code
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .trim()
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n")
+        .trim();
+
+}
+
+
+function loadChallenge() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    document.getElementById("challengeNumber")
+        .textContent = currentChallenge + 1;
+
+    document.getElementById("score")
+        .textContent = score;
+
+    document.getElementById("missionText")
+        .textContent = challenge.question;
+
+    document.getElementById("codeEditor")
+        .value = "";
+
+    document.getElementById("output")
+        .textContent =
+        "Output will appear here...";
+
+    document.getElementById("message")
+        .textContent = "";
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+    document.getElementById("hint")
+        .style.display = "none";
+
+    document.getElementById("nextBtn")
+        .style.display = "none";
+
+}
+
+
+function runCode() {
+
+    const userCode =
+        document.getElementById("codeEditor").value;
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const output =
+        document.getElementById("output");
+
+    const message =
+        document.getElementById("message");
+
+    const explanation =
+        document.getElementById("explanation");
+
+
+    if (
+        normalizeCode(userCode) ===
+        normalizeCode(challenge.answer)
+    ) {
+
+        output.textContent =
+            challenge.output;
+
+        message.textContent =
+            "✅ Correct! Excellent work.";
+
+        message.style.color =
+            "#00ff66";
+
+        explanation.innerHTML =
+            "<h3>Explanation</h3><p>" +
+            challenge.explanation +
+            "</p>";
+
+        score += 2;
+
+        document.getElementById("score")
+            .textContent = score;
+
+        document.getElementById("nextBtn")
+            .style.display = "block";
+
+    } else {
+
+        output.textContent =
+            "Try again. Check your code and syntax.";
+
+        message.textContent =
+            "❌ Your code does not match the expected solution.";
+
+        message.style.color =
+            "#ff4d6d";
+
+        explanation.innerHTML = "";
+
+    }
+
+}
+
+
+function showHint() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const hint =
+        document.getElementById("hint");
+
+    hint.textContent =
+        "💡 Hint: " + challenge.hint;
+
+    hint.style.display =
+        "block";
+
+}
+
+
+function resetCode() {
+
+    document.getElementById("codeEditor")
+        .value = "";
+
+    document.getElementById("output")
+        .textContent =
+        "Output will appear here...";
+
+    document.getElementById("message")
+        .textContent = "";
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+    document.getElementById("hint")
+        .style.display = "none";
+
+    document.getElementById("nextBtn")
+        .style.display = "none";
+
+}
+
+
+function nextChallenge() {
+
+    currentChallenge++;
+
+    if (
+        currentChallenge <
+        challenges.length
+    ) {
+
+        loadChallenge();
+
+    } else {
+
+        finishLevel29();
+
+    }
+
+}
+
+
+function finishLevel29() {
+
+    localStorage.setItem(
+        "level29Completed",
+        "true"
+    );
+
+    alert(
+        "🎉 Congratulations! Level 29 Completed!"
+    );
+
+    window.location.href =
+        "complete.html";
+
+}
+
+
+loadChallenge();
+
+</script>
+
+</body>
+</html>

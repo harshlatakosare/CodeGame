@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 31</title>
+
+<script src="game.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    background: #17243a;
+    color: #00ff66;
+    text-align: center;
+    padding: 18px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.game-container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.game-area {
+    flex: 1;
+}
+
+.editor-area {
+    flex: 1;
+    background: #1b263b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2,
+h3 {
+    color: #00ff66;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    background: #17243a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.info-box {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+pre {
+    background: #0b1220;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.mission {
+    border-left: 5px solid #00ff66;
+    padding-left: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 300px;
+    background: #0b1220;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.run-btn {
+    background: #20c997;
+    color: white;
+}
+
+.reset-btn {
+    background: #ffb703;
+    color: black;
+}
+
+.hint-btn {
+    background: #457b9d;
+    color: white;
+}
+
+.next-btn {
+    background: #00ff66;
+    color: black;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.output {
+    background: #0b1220;
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 80px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+
+.explanation {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 18px;
+    border-left: 5px solid #00ff66;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#hint {
+    display: none;
+    background: #17243a;
+    border-left: 5px solid #457b9d;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+#nextBtn {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .game-container {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    CODE GAME — LEVEL 31 🔐
+</header>
+
+<div class="game-container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="game-area">
+
+        <div class="status">
+
+            <span>
+                Score:
+                <span id="score">0</span> / 10
+            </span>
+
+            <span>
+                Challenge:
+                <span id="challengeNumber">1</span> / 5
+            </span>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h2>LEVEL 31 — ABSTRACTION 🔐</h2>
+
+            <h3>Concept</h3>
+
+            <p>
+                Abstraction means showing only the important
+                details and hiding unnecessary implementation details.
+            </p>
+
+            <p>
+                Python provides <b>ABC</b> and
+                <b>@abstractmethod</b> to create abstract classes.
+            </p>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h3>📚 Learn</h3>
+
+            <p><b>1. Abstract Class</b></p>
+
+<pre>
+from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def sound(self):
+        pass
+</pre>
+
+            <p>
+                An abstract class provides a basic structure
+                for its child classes.
+            </p>
+
+
+            <p><b>2. Abstract Method</b></p>
+
+<pre>
+@abstractmethod
+def sound(self):
+    pass
+</pre>
+
+            <p>
+                An abstract method is declared in the parent
+                class but its implementation is provided by
+                the child class.
+            </p>
+
+
+            <p><b>3. Implementing the Method</b></p>
+
+<pre>
+class Dog(Animal):
+
+    def sound(self):
+        print("Bark")
+</pre>
+
+            <p>
+                The child class must provide the implementation
+                of the abstract method.
+            </p>
+
+
+            <p><b>4. Import</b></p>
+
+<pre>
+from abc import ABC, abstractmethod
+</pre>
+
+            <p>
+                <b>ABC</b> is used for creating an abstract class
+                and <b>abstractmethod</b> is used for declaring
+                an abstract method.
+            </p>
+
+
+            <p><b>5. Important Point</b></p>
+
+            <p>
+                An abstract class is mainly used to define a
+                common structure that child classes must follow.
+            </p>
+
+        </div>
+
+
+        <div class="info-box mission">
+
+            <h3>🎯 Mission</h3>
+
+            <p id="missionText">
+                Create abstract classes and implement their
+                abstract methods in child classes.
+            </p>
+
+        </div>
+
+
+        <div class="info-box">
+
+            <h3>💡 Remember</h3>
+
+            <ul>
+                <li><b>ABC</b> means Abstract Base Class.</li>
+                <li><b>@abstractmethod</b> creates an abstract method.</li>
+                <li>An abstract class defines a common structure.</li>
+                <li>Child classes provide the implementation.</li>
+                <li>Use <b>from abc import ABC, abstractmethod</b>.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="editor-area">
+
+        <h2>💻 Write Your Python Code</h2>
+
+        <textarea
+            id="codeEditor"
+            placeholder="Write your Python code here..."
+        ></textarea>
+
+
+        <div>
+
+            <button
+                class="run-btn"
+                onclick="runCode()"
+            >
+                ▶ Run Code
+            </button>
+
+            <button
+                class="reset-btn"
+                onclick="resetCode()"
+            >
+                ↻ Reset
+            </button>
+
+            <button
+                class="hint-btn"
+                onclick="showHint()"
+            >
+                💡 Hint
+            </button>
+
+        </div>
+
+
+        <div id="hint"></div>
+
+
+        <div
+            id="output"
+            class="output"
+        >
+            Output will appear here...
+        </div>
+
+
+        <div id="message"></div>
+
+
+        <div
+            id="explanation"
+            class="explanation"
+        ></div>
+
+
+        <button
+            id="nextBtn"
+            class="next-btn"
+            onclick="nextChallenge()"
+        >
+            Next Challenge →
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const challenges = [
+
+    {
+        question:
+        "Create an abstract Animal class with an abstract sound() method. Create a Dog class that implements sound() and prints 'Bark'.",
+
+        answer:
+`from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def sound(self):
+        pass
+
+
+class Dog(Animal):
+
+    def sound(self):
+        print("Bark")
+
+
+dog1 = Dog()
+
+dog1.sound()`,
+
+        output:
+`Bark`,
+
+        hint:
+        "Import ABC and abstractmethod from abc. Create Animal(ABC), then declare sound() with @abstractmethod.",
+
+        explanation:
+        "Animal is an abstract class. Dog implements the abstract sound() method and prints Bark."
+    },
+
+
+    {
+        question:
+        "Create an abstract Animal class with an abstract sound() method. Create a Cat child class that implements sound() and prints 'Meow'.",
+
+        answer:
+`from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def sound(self):
+        pass
+
+
+class Cat(Animal):
+
+    def sound(self):
+        print("Meow")
+
+
+cat1 = Cat()
+
+cat1.sound()`,
+
+        output:
+`Meow`,
+
+        hint:
+        "Use Animal(ABC), create abstract sound(), and implement the same method inside Cat.",
+
+        explanation:
+        "Cat provides the required implementation of the abstract sound() method."
+    },
+
+
+    {
+        question:
+        "Create an abstract Shape class with an abstract area() method. Create a Circle class that implements area() and prints 'Circle Area'.",
+
+        answer:
+`from abc import ABC, abstractmethod
+
+class Shape(ABC):
+
+    @abstractmethod
+    def area(self):
+        pass
+
+
+class Circle(Shape):
+
+    def area(self):
+        print("Circle Area")
+
+
+circle1 = Circle()
+
+circle1.area()`,
+
+        output:
+`Circle Area`,
+
+        hint:
+        "Create Shape as an abstract class and declare area() with @abstractmethod. Implement area() in Circle.",
+
+        explanation:
+        "Shape defines the required area() method, while Circle provides its implementation."
+    },
+
+
+    {
+        question:
+        "Create an abstract Animal class with an abstract sound() method. Create Dog and Cat classes that implement sound(). Dog should print 'Bark' and Cat should print 'Meow'.",
+
+        answer:
+`from abc import ABC, abstractmethod
+
+class Animal(ABC):
+
+    @abstractmethod
+    def sound(self):
+        pass
+
+
+class Dog(Animal):
+
+    def sound(self):
+        print("Bark")
+
+
+class Cat(Animal):
+
+    def sound(self):
+        print("Meow")
+
+
+dog1 = Dog()
+cat1 = Cat()
+
+dog1.sound()
+cat1.sound()`,
+
+        output:
+`Bark
+Meow`,
+
+        hint:
+        "Create one abstract parent class and two child classes. Both child classes must implement sound().",
+
+        explanation:
+        "Animal provides the common abstract structure. Dog and Cat provide their own implementations."
+    },
+
+
+    {
+        question:
+        "Create an abstract Payment class with an abstract pay() method. Create UPI and Card classes that implement pay(). UPI should print 'Paid by UPI' and Card should print 'Paid by Card'.",
+
+        answer:
+`from abc import ABC, abstractmethod
+
+class Payment(ABC):
+
+    @abstractmethod
+    def pay(self):
+        pass
+
+
+class UPI(Payment):
+
+    def pay(self):
+        print("Paid by UPI")
+
+
+class Card(Payment):
+
+    def pay(self):
+        print("Paid by Card")
+
+
+upi1 = UPI()
+card1 = Card()
+
+upi1.pay()
+card1.pay()`,
+
+        output:
+`Paid by UPI
+Paid by Card`,
+
+        hint:
+        "Payment should be the abstract class. Create UPI and Card as child classes and implement pay() in both.",
+
+        explanation:
+        "Payment defines the common pay() structure, while UPI and Card provide different implementations."
+    }
+
+];
+
+
+let currentChallenge = 0;
+let score = 0;
+
+
+function normalizeCode(code) {
+
+    return code
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .trim()
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n")
+        .trim();
+
+}
+
+
+function loadChallenge() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+
+    document.getElementById("challengeNumber")
+        .textContent = currentChallenge + 1;
+
+
+    document.getElementById("score")
+        .textContent = score;
+
+
+    document.getElementById("missionText")
+        .textContent = challenge.question;
+
+
+    document.getElementById("codeEditor")
+        .value = "";
+
+
+    document.getElementById("output")
+        .textContent =
+        "Output will appear here...";
+
+
+    document.getElementById("message")
+        .textContent = "";
+
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+
+    document.getElementById("hint")
+        .style.display = "none";
+
+
+    document.getElementById("nextBtn")
+        .style.display = "none";
+
+}
+
+
+function runCode() {
+
+    const userCode =
+        document.getElementById("codeEditor").value;
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const output =
+        document.getElementById("output");
+
+    const message =
+        document.getElementById("message");
+
+    const explanation =
+        document.getElementById("explanation");
+
+
+    if (
+        normalizeCode(userCode) ===
+        normalizeCode(challenge.answer)
+    ) {
+
+        output.textContent =
+            challenge.output;
+
+
+        message.textContent =
+            "✅ Correct! Excellent work.";
+
+        message.style.color =
+            "#00ff66";
+
+
+        explanation.innerHTML =
+            "<h3>Explanation</h3><p>" +
+            challenge.explanation +
+            "</p>";
+
+
+        score += 2;
+
+
+        document.getElementById("score")
+            .textContent = score;
+
+
+        document.getElementById("nextBtn")
+            .style.display = "block";
+
+    } else {
+
+        output.textContent =
+            "Try again. Check your code and syntax.";
+
+
+        message.textContent =
+            "❌ Your code does not match the expected solution.";
+
+        message.style.color =
+            "#ff4d6d";
+
+
+        explanation.innerHTML = "";
+
+    }
+
+}
+
+
+function showHint() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const hint =
+        document.getElementById("hint");
+
+
+    hint.textContent =
+        "💡 Hint: " + challenge.hint;
+
+
+    hint.style.display =
+        "block";
+
+}
+
+
+function resetCode() {
+
+    document.getElementById("codeEditor")
+        .value = "";
+
+
+    document.getElementById("output")
+        .textContent =
+        "Output will appear here...";
+
+
+    document.getElementById("message")
+        .textContent = "";
+
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+
+    document.getElementById("hint")
+        .style.display = "none";
+
+
+    document.getElementById("nextBtn")
+        .style.display = "none";
+
+}
+
+
+function nextChallenge() {
+
+    currentChallenge++;
+
+
+    if (
+        currentChallenge <
+        challenges.length
+    ) {
+
+        loadChallenge();
+
+    } else {
+
+        finishLevel31();
+
+    }
+
+}
+
+
+function finishLevel31() {
+
+    localStorage.setItem(
+        "level31Completed",
+        "true"
+    );
+
+
+    alert(
+        "🎉 Congratulations! Level 31 Completed!"
+    );
+
+
+    window.location.href =
+        "complete.html";
+
+}
+
+
+loadChallenge();
+
+</script>
+
+</body>
+</html>

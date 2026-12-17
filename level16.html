@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Code Game - Level 16</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            background: #17243a;
+            color: #00ff66;
+            text-align: center;
+            padding: 18px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .game-container {
+            display: flex;
+            gap: 25px;
+            padding: 25px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .game-area {
+            flex: 1;
+        }
+
+        .editor-area {
+            flex: 1;
+            background: #1b263b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        h2,
+        h3 {
+            color: #00ff66;
+        }
+
+        .status {
+            display: flex;
+            justify-content: space-between;
+            background: #17243a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .info-box {
+            background: #17243a;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        pre {
+            background: #0b1220;
+            color: #00ff66;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .mission {
+            border-left: 5px solid #00ff66;
+            padding-left: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: #0b1220;
+            color: #00ff66;
+            border: 1px solid #00ff66;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: Consolas, monospace;
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        button {
+            border: none;
+            padding: 12px 18px;
+            margin: 8px 5px 8px 0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .run-btn {
+            background: #20c997;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #ffb703;
+            color: black;
+        }
+
+        .hint-btn {
+            background: #457b9d;
+            color: white;
+        }
+
+        .next-btn {
+            background: #00ff66;
+            color: black;
+            width: 100%;
+            display: none;
+        }
+
+        .output {
+            background: #0b1220;
+            border: 1px solid #00ff66;
+            color: #00ff66;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 80px;
+            white-space: pre-wrap;
+            margin-top: 10px;
+        }
+
+        .message {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .explanation {
+            background: #17243a;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 18px;
+            border-left: 5px solid #00ff66;
+            display: none;
+        }
+
+        .hint-box {
+            background: #17243a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 12px;
+            color: white;
+            display: none;
+        }
+
+        @media (max-width: 800px) {
+            .game-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        CODE GAME — LEVEL 16
+    </header>
+
+    <div class="game-container">
+
+        <!-- LEFT SIDE -->
+
+        <div class="game-area">
+
+            <h2>LEVEL 16 — STRING PROGRAMS 🔤</h2>
+
+            <div class="status">
+                <span id="score">Score: 0 / 10</span>
+                <span id="challengeNumber">Challenge: 1 / 5</span>
+            </div>
+
+            <!-- CONCEPT -->
+
+            <div class="info-box">
+
+                <h3>📚 Concept</h3>
+
+                <p>
+                    In this level, you will work with Python strings
+                    using multiple concepts together.
+                </p>
+
+                <ul>
+                    <li>String variables</li>
+                    <li>Indexing</li>
+                    <li>Slicing</li>
+                    <li>String methods</li>
+                    <li>len()</li>
+                    <li>for loop with strings</li>
+                </ul>
+
+            </div>
+
+            <!-- LEARN -->
+
+            <div class="info-box">
+
+                <h3>📖 Learn</h3>
+
+                <p><b>1. String Variable</b></p>
+
+<pre>
+name = "Python"
+
+print(name)
+</pre>
+
+                <p>
+                    A string is a sequence of characters written
+                    inside quotes.
+                </p>
+
+
+                <p><b>2. String Indexing</b></p>
+
+<pre>
+word = "Code"
+
+print(word[0])
+print(word[2])
+</pre>
+
+                <p>
+                    Indexing is used to access individual characters.
+                    The first character has index 0.
+                </p>
+
+
+                <p><b>3. String Slicing</b></p>
+
+<pre>
+word = "Python"
+
+print(word[0:3])
+</pre>
+
+                <p>
+                    Slicing is used to get a part of a string.
+                </p>
+
+
+                <p><b>4. len() Function</b></p>
+
+<pre>
+word = "Hello"
+
+print(len(word))
+</pre>
+
+                <p>
+                    The <b>len()</b> function returns the number of
+                    characters in a string.
+                </p>
+
+
+                <p><b>5. String Methods</b></p>
+
+<pre>
+text = "hello"
+
+print(text.upper())
+</pre>
+
+                <p>
+                    String methods can be used to modify or process
+                    string data.
+                </p>
+
+
+                <p><b>6. Loop Through a String</b></p>
+
+<pre>
+word = "Code"
+
+for letter in word:
+    print(letter)
+</pre>
+
+                <p>
+                    A loop can process each character of a string
+                    one by one.
+                </p>
+
+            </div>
+
+            <!-- EXAMPLE -->
+
+            <div class="info-box">
+
+                <h3>💡 Example</h3>
+
+<pre>
+text = "hello"
+
+print(text.upper())
+</pre>
+
+                <p><b>Output:</b></p>
+
+<pre>
+HELLO
+</pre>
+
+            </div>
+
+            <!-- MISSION -->
+
+            <div class="info-box mission">
+
+                <h3>🎯 Mission</h3>
+
+                <p id="question">
+                    Store the word "Programming" in a variable and
+                    print its length.
+                </p>
+
+                <p>
+                    Write your Python code in the editor and run it.
+                </p>
+
+            </div>
+
+            <!-- REMEMBER -->
+
+            <div class="info-box">
+
+                <h3>🧠 Remember</h3>
+
+                <p>
+                    String indexing starts from 0.
+                    Read carefully whether the question asks for
+                    a character, part of a string, length, or
+                    string operation.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+
+        <div class="editor-area">
+
+            <h2>💻 Code Editor</h2>
+
+            <textarea id="code"
+                placeholder="Write your Python code here..."></textarea>
+
+            <br>
+
+            <button class="run-btn" onclick="runCode()">
+                ▶ Run Code
+            </button>
+
+            <button class="reset-btn" onclick="resetCode()">
+                ↺ Reset
+            </button>
+
+            <button class="hint-btn" onclick="showHint()">
+                💡 Hint
+            </button>
+
+            <div id="hintBox" class="hint-box"></div>
+
+            <h3>Output</h3>
+
+            <div id="output" class="output"></div>
+
+            <div id="message" class="message"></div>
+
+            <div id="explanation" class="explanation"></div>
+
+            <button id="nextButton"
+                class="next-btn"
+                onclick="nextChallenge()">
+                Next Challenge →
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const challenges = [
+
+            {
+                question: `Store the word "Programming" in a variable and print its length.`,
+
+                answer: `word = "Programming"
+
+print(len(word))`,
+
+                output: `11`,
+
+                hint: `Store the word in a variable and use the len() function.`,
+
+                explanation: `The len() function counts the number of characters in the string.`
+            },
+
+
+            {
+                question: `Store the word "Computer" in a variable and print its first and last character.`,
+
+                answer: `word = "Computer"
+
+print(word[0])
+print(word[-1])`,
+
+                output: `C
+r`,
+
+                hint: `The first character uses index 0. The last character can be accessed using negative indexing.`,
+
+                explanation: `String indexing allows individual characters to be accessed.`
+            },
+
+
+            {
+                question: `Store the word "PythonProgramming" and print only "Python" using string slicing.`,
+
+                answer: `word = "PythonProgramming"
+
+print(word[0:6])`,
+
+                output: `Python`,
+
+                hint: `Use slicing with the starting index and ending index. Remember that the ending index is not included.`,
+
+                explanation: `Slicing extracts a portion of a string using start and end positions.`
+            },
+
+
+            {
+                question: `Store the string "hello world" and print it in uppercase.`,
+
+                answer: `text = "hello world"
+
+print(text.upper())`,
+
+                output: `HELLO WORLD`,
+
+                hint: `Use the string method that converts all characters to uppercase.`,
+
+                explanation: `The upper() method converts lowercase letters into uppercase letters.`
+            },
+
+
+            {
+                question: `Store the word "Code" and print each character on a separate line using a for loop.`,
+
+                answer: `word = "Code"
+
+for letter in word:
+    print(letter)`,
+
+                output: `C
+o
+d
+e`,
+
+                hint: `Use a for loop directly on the string. Print the loop variable in every iteration.`,
+
+                explanation: `A for loop processes every character of the string one by one.`
+            }
+
+        ];
+
+
+        let currentChallenge = 0;
+        let score = 0;
+
+
+        function normalizeCode(code) {
+
+            return code
+                .replace(/\r\n/g, "\n")
+                .replace(/\r/g, "\n")
+                .trim();
+
+        }
+
+
+        function loadChallenge() {
+
+            const challenge = challenges[currentChallenge];
+
+            document.getElementById("challengeNumber").textContent =
+                `Challenge: ${currentChallenge + 1} / ${challenges.length}`;
+
+            document.getElementById("question").textContent =
+                challenge.question;
+
+            document.getElementById("score").textContent =
+                `Score: ${score} / 10`;
+
+            document.getElementById("code").value = "";
+
+            document.getElementById("output").textContent = "";
+
+            document.getElementById("message").textContent = "";
+
+            document.getElementById("explanation").style.display =
+                "none";
+
+            document.getElementById("hintBox").style.display =
+                "none";
+
+            document.getElementById("nextButton").style.display =
+                "none";
+
+        }
+
+
+        function runCode() {
+
+            const userCode =
+                document.getElementById("code").value;
+
+            const challenge =
+                challenges[currentChallenge];
+
+            const output =
+                document.getElementById("output");
+
+            const message =
+                document.getElementById("message");
+
+            const explanation =
+                document.getElementById("explanation");
+
+
+            if (userCode.trim() === "") {
+
+                output.textContent = "";
+
+                message.textContent =
+                    "⚠️ Please write your code first.";
+
+                message.style.color =
+                    "#ffb703";
+
+                return;
+
+            }
+
+
+            if (
+                normalizeCode(userCode) ===
+                normalizeCode(challenge.answer)
+            ) {
+
+                output.textContent =
+                    challenge.output;
+
+                message.textContent =
+                    "✅ Correct! Excellent work.";
+
+                message.style.color =
+                    "#00ff66";
+
+                explanation.innerHTML =
+                    `<b>Explanation:</b><br>${challenge.explanation}`;
+
+                explanation.style.display =
+                    "block";
+
+
+                score += 2;
+
+                document.getElementById("score").textContent =
+                    `Score: ${score} / 10`;
+
+                document.getElementById("nextButton").style.display =
+                    "block";
+
+            } else {
+
+                output.textContent = "";
+
+                message.textContent =
+                    "❌ Code does not match the expected solution. Check your code and try again.";
+
+                message.style.color =
+                    "#ff6b6b";
+
+                explanation.style.display =
+                    "none";
+
+            }
+
+        }
+
+
+        function showHint() {
+
+            const challenge =
+                challenges[currentChallenge];
+
+            const hintBox =
+                document.getElementById("hintBox");
+
+            hintBox.textContent =
+                "💡 Hint: " + challenge.hint;
+
+            hintBox.style.display =
+                "block";
+
+        }
+
+
+        function resetCode() {
+
+            document.getElementById("code").value = "";
+
+            document.getElementById("output").textContent = "";
+
+            document.getElementById("message").textContent = "";
+
+            document.getElementById("explanation").style.display =
+                "none";
+
+            document.getElementById("hintBox").style.display =
+                "none";
+
+        }
+
+
+        function nextChallenge() {
+
+            currentChallenge++;
+
+            if (currentChallenge < challenges.length) {
+
+                loadChallenge();
+
+            } else {
+
+                finishLevel16();
+
+            }
+
+        }
+
+
+        function finishLevel16() {
+
+            localStorage.setItem(
+                "level16Completed",
+                "true"
+            );
+
+            alert(
+                "🎉 Congratulations! You completed Level 16!"
+            );
+
+            window.location.href =
+                "complete.html";
+
+        }
+
+
+        loadChallenge();
+
+    </script>
+
+</body>
+
+</html>

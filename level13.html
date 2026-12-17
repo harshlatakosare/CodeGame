@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Code Game - Level 13</title>
+
+    <script src="game.js"></script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            background: #17243a;
+            color: #00ff66;
+            text-align: center;
+            padding: 18px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .game-container {
+            display: flex;
+            gap: 25px;
+            padding: 25px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .game-area {
+            flex: 1;
+        }
+
+        .editor-area {
+            flex: 1;
+            background: #1b263b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #00ff66;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #00ff66;
+            margin-bottom: 10px;
+        }
+
+        h3 {
+            color: #00ff66;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            display: flex;
+            justify-content: space-between;
+            background: #17243a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .status div {
+            flex: 1;
+            text-align: center;
+        }
+
+        .info-box {
+            background: #17243a;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .info-box p {
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        pre {
+            background: #0b1220;
+            color: #00ff66;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        .mission {
+            border-left: 4px solid #00ff66;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            resize: vertical;
+            background: #0b1220;
+            color: #00ff66;
+            border: 1px solid #00ff66;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: Consolas, monospace;
+            font-size: 15px;
+            outline: none;
+        }
+
+        textarea:focus {
+            box-shadow: 0 0 8px #00ff66;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .run {
+            background: #20c997;
+            color: white;
+        }
+
+        .reset {
+            background: #ffb703;
+            color: black;
+        }
+
+        .hint {
+            background: #457b9d;
+            color: white;
+        }
+
+        .next {
+            background: #00ff66;
+            color: black;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .output-box {
+            background: #0b1220;
+            border: 1px solid #00ff66;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            min-height: 70px;
+            white-space: pre-wrap;
+            color: #00ff66;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .explanation {
+            background: #17243a;
+            border-left: 4px solid #00ff66;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 800px) {
+
+            .game-container {
+                flex-direction: column;
+                padding: 15px;
+            }
+
+            .status {
+                flex-direction: column;
+            }
+
+            header {
+                font-size: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+    🔢 CODE GAME — LEVEL 13
+</header>
+
+
+<div class="game-container">
+
+
+    <!-- LEFT SIDE -->
+
+    <div class="game-area">
+
+        <h1>LEVEL 13 — EVEN & ODD PROGRAMS 🔢</h1>
+
+
+        <div class="status">
+
+            <div>
+                <strong>Score</strong><br>
+                <span id="scoreDisplay">0 / 10</span>
+            </div>
+
+            <div>
+                <strong>Challenge</strong><br>
+                <span id="challengeDisplay">1 / 5</span>
+            </div>
+
+        </div>
+
+
+        <!-- CONCEPT -->
+
+        <div class="info-box">
+
+            <h3>📘 Concept: Even & Odd Numbers</h3>
+
+            <p>
+                Is level mein hum check karenge ki koi number
+                even hai ya odd.
+            </p>
+
+            <p>
+                Iske liye hum <strong>if-else</strong>,
+                <strong>modulus (%) operator</strong>,
+                variables aur loops ka use karenge.
+            </p>
+
+        </div>
+
+
+        <!-- LEARN -->
+
+        <div class="info-box">
+
+            <h3>📚 Learn</h3>
+
+            <p>
+                Agar kisi number ko 2 se divide karne par
+                remainder 0 aaye, to number even hota hai.
+            </p>
+
+<pre>
+number = 10
+
+remainder = number % 2
+
+print(remainder)
+</pre>
+
+        </div>
+
+
+        <!-- EXAMPLE -->
+
+        <div class="info-box">
+
+            <h3>💡 Example</h3>
+
+<pre>
+
+number = 10
+
+remainder = number % 2
+
+print(remainder)
+</pre>
+
+            <p>
+                Output:
+            </p>
+
+<pre>
+Odd
+</pre>
+
+        </div>
+
+
+        <!-- MISSION -->
+
+        <div class="info-box mission">
+
+            <h3>🎯 Mission</h3>
+
+            <p id="question">
+                Check whether the given number is even or odd.
+            </p>
+
+        </div>
+
+
+        <!-- REMEMBER -->
+
+        <div class="info-box">
+
+            <h3>🧠 Remember</h3>
+
+            <p>
+                <strong>%</strong> operator remainder find karta hai.
+            </p>
+
+            <p>
+                Agar <strong>number % 2 == 0</strong> hai,
+                to number even hai.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT SIDE -->
+
+    <div class="editor-area">
+
+        <h2>💻 Write Your Python Code</h2>
+
+        <textarea
+            id="code"
+            placeholder="Write your Python code here..."
+        ></textarea>
+
+
+        <div class="buttons">
+
+            <button
+                class="run"
+                onclick="runCode()">
+                ▶ Run Code
+            </button>
+
+            <button
+                class="reset"
+                onclick="resetCode()">
+                🔄 Reset
+            </button>
+
+            <button
+                class="hint"
+                onclick="showHint()">
+                💡 Hint
+            </button>
+
+        </div>
+
+
+        <div class="output-box">
+
+            <strong>Output:</strong>
+
+            <div id="output"></div>
+
+        </div>
+
+
+        <div
+            id="message"
+            class="message">
+        </div>
+
+
+        <div id="explanation"></div>
+
+
+        <button
+            id="nextButton"
+            class="next"
+            onclick="nextChallenge()"
+            style="display:none;">
+
+            ➡ Next Challenge
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+const challenges = [
+
+    {
+
+        question:
+        `Check whether the given number is even or odd.
+
+Use:
+number = 10`,
+
+        answer:
+`number = 10
+
+if number % 2 == 0:
+    print("Even")
+else:
+    print("Odd")`,
+
+        output:
+`Even`,
+
+        hint:
+`Store 10 in a variable named number.
+
+Use the % operator to find the remainder.
+
+If number % 2 == 0, print "Even".
+Otherwise print "Odd".`,
+
+        explanation:
+        `You used the modulus operator (%) with if-else to check whether 10 is even or odd.`
+
+    },
+
+
+    {
+
+        question:
+        `Take a number from the user and check whether it is even or odd.`,
+
+        answer:
+`number = int(input("Enter a number: "))
+
+if number % 2 == 0:
+    print("Even")
+else:
+    print("Odd")`,
+
+        output:
+`Enter a number: 8
+Even`,
+
+        hint:
+`Take the number using input().
+
+Convert the input into an integer using int().
+
+Then use number % 2 == 0.`,
+
+        explanation:
+        `You took input from the user and used if-else with the modulus operator to check the number.`
+
+    },
+
+
+    {
+
+        question:
+        `Print all even numbers from 1 to 20.`,
+
+        answer:
+`for i in range(1, 21):
+    if i % 2 == 0:
+        print(i)`,
+
+        output:
+`2
+4
+6
+8
+10
+12
+14
+16
+18
+20`,
+
+        hint:
+`Use a for loop from 1 to 20.
+
+Check each number using:
+
+i % 2 == 0
+
+Print the number when the condition is true.`,
+
+        explanation:
+        `You used a loop and checked every number with the modulus operator to print only even numbers.`
+
+    },
+
+
+    {
+
+        question:
+        `Print all odd numbers from 1 to 20.`,
+
+        answer:
+`for i in range(1, 21):
+    if i % 2 != 0:
+        print(i)`,
+
+        output:
+`1
+3
+5
+7
+9
+11
+13
+15
+17
+19`,
+
+        hint:
+        `Use a for loop from 1 to 20.
+
+Check whether:
+
+i % 2 != 0
+
+If the condition is true, print i.`,
+
+        explanation:
+        `You used a loop and checked the remainder to find and print all odd numbers.`
+
+    },
+
+
+    {
+
+        question:
+        `Count how many even and odd numbers are present from 1 to 20.`,
+
+        answer:
+`even = 0
+odd = 0
+
+for i in range(1, 21):
+
+    if i % 2 == 0:
+        even = even + 1
+    else:
+        odd = odd + 1
+
+print("Even:", even)
+print("Odd:", odd)`,
+
+        output:
+`Even: 10
+Odd: 10`,
+
+        hint:
+        `Create two variables:
+
+even = 0
+odd = 0
+
+Use a loop from 1 to 20.
+
+If the number is even, increase even by 1.
+
+Otherwise, increase odd by 1.`,
+
+        explanation:
+        `You used counters with a loop and if-else to count even and odd numbers separately.`
+
+    }
+
+];
+
+
+let currentChallenge = 0;
+
+let score = 0;
+
+
+function normalizeCode(code) {
+
+    return code
+        .replace(/\r\n/g, "\n")
+        .trim()
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n");
+
+}
+
+
+function loadChallenge() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+
+    document.getElementById("question").innerText =
+        challenge.question;
+
+
+    document.getElementById("challengeDisplay").innerText =
+        (currentChallenge + 1) + " / " + challenges.length;
+
+
+    document.getElementById("scoreDisplay").innerText =
+        score + " / 10";
+
+
+    document.getElementById("code").value = "";
+
+
+    document.getElementById("output").innerText = "";
+
+
+    document.getElementById("message").innerHTML = "";
+
+
+    document.getElementById("explanation").innerHTML = "";
+
+
+    document.getElementById("nextButton").style.display =
+        "none";
+
+}
+
+
+function runCode() {
+
+    const userCode =
+        normalizeCode(
+            document.getElementById("code").value
+        );
+
+
+    const challenge =
+        challenges[currentChallenge];
+
+
+    const expected =
+        normalizeCode(challenge.answer);
+
+
+    const output =
+        document.getElementById("output");
+
+
+    const message =
+        document.getElementById("message");
+
+
+    const explanation =
+        document.getElementById("explanation");
+
+
+    if (userCode === expected) {
+
+        output.innerText =
+            challenge.output;
+
+
+        message.innerHTML =
+            "✅ Correct!";
+
+
+        explanation.innerHTML = `
+
+            <div class="explanation">
+
+                🎉 ${challenge.explanation}
+
+            </div>
+
+        `;
+
+
+        score += 2;
+
+
+        document.getElementById("scoreDisplay").innerText =
+            score + " / 10";
+
+
+        document.getElementById("nextButton").style.display =
+            "block";
+
+    }
+
+    else {
+
+        output.innerText =
+            "Code does not match the expected solution.";
+
+
+        message.innerHTML =
+            "❌ Incorrect. Try again!";
+
+
+        explanation.innerHTML = `
+
+            <div class="explanation">
+
+                💡 Check your spelling, indentation,
+                operators, brackets and quotation marks.
+                Then try again.
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+function showHint() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+
+    document.getElementById("explanation").innerHTML = `
+
+        <div class="explanation">
+
+            ${challenge.hint.replace(/\n/g, "<br>")}
+
+        </div>
+
+    `;
+
+}
+
+
+function resetCode() {
+
+    document.getElementById("code").value = "";
+
+    document.getElementById("output").innerText = "";
+
+    document.getElementById("message").innerHTML = "";
+
+    document.getElementById("explanation").innerHTML = "";
+
+}
+
+
+function nextChallenge() {
+
+    if (currentChallenge < challenges.length - 1) {
+
+        currentChallenge++;
+
+        loadChallenge();
+
+    }
+
+    else {
+
+        finishLevel13();
+
+    }
+
+}
+
+
+function finishLevel13() {
+
+    localStorage.setItem(
+        "level13Completed",
+        "true"
+    );
+
+
+    alert(
+        "🎉 Congratulations! Level 13 Completed!"
+    );
+
+
+    window.location.href =
+        "level13.html";
+
+}
+
+
+loadChallenge();
+
+</script>
+
+
+</body>
+
+</html>

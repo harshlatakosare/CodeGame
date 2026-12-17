@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Code Game - Level 15</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        header {
+            background: #17243a;
+            color: #00ff66;
+            text-align: center;
+            padding: 18px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .game-container {
+            display: flex;
+            gap: 25px;
+            padding: 25px;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .game-area {
+            flex: 1;
+        }
+
+        .editor-area {
+            flex: 1;
+            background: #1b263b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        h2,
+        h3 {
+            color: #00ff66;
+        }
+
+        .status {
+            display: flex;
+            justify-content: space-between;
+            background: #17243a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        .info-box {
+            background: #17243a;
+            padding: 18px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+        }
+
+        pre {
+            background: #0b1220;
+            color: #00ff66;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .mission {
+            border-left: 5px solid #00ff66;
+            padding-left: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: #0b1220;
+            color: #00ff66;
+            border: 1px solid #00ff66;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: Consolas, monospace;
+            font-size: 15px;
+            resize: vertical;
+        }
+
+        button {
+            border: none;
+            padding: 12px 18px;
+            margin: 8px 5px 8px 0;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .run-btn {
+            background: #20c997;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #ffb703;
+            color: black;
+        }
+
+        .hint-btn {
+            background: #457b9d;
+            color: white;
+        }
+
+        .next-btn {
+            background: #00ff66;
+            color: black;
+            width: 100%;
+            display: none;
+        }
+
+        .output {
+            background: #0b1220;
+            border: 1px solid #00ff66;
+            color: #00ff66;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 80px;
+            white-space: pre-wrap;
+            margin-top: 10px;
+        }
+
+        .message {
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        .explanation {
+            background: #17243a;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 18px;
+            border-left: 5px solid #00ff66;
+            display: none;
+        }
+
+        .hint-box {
+            background: #17243a;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 12px;
+            color: #ffffff;
+            display: none;
+        }
+
+        @media (max-width: 800px) {
+            .game-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        CODE GAME — LEVEL 15
+    </header>
+
+    <div class="game-container">
+
+        <!-- LEFT SIDE -->
+        <div class="game-area">
+
+            <h2>LEVEL 15 — MULTIPLE CONCEPTS 🔥</h2>
+
+            <div class="status">
+                <span id="score">Score: 0 / 10</span>
+                <span id="challengeNumber">Challenge: 1 / 5</span>
+            </div>
+
+            <!-- CONCEPT -->
+            <div class="info-box">
+
+                <h3>📚 Concept</h3>
+
+                <p>
+                    In this level, you will use multiple Python concepts together.
+                </p>
+
+                <ul>
+                    <li>for loop</li>
+                    <li>range()</li>
+                    <li>if condition</li>
+                    <li>Modulo operator (%)</li>
+                    <li>and / not conditions</li>
+                    <li>Counters</li>
+                    <li>Accumulators</li>
+                    <li>Multiplication</li>
+                </ul>
+
+            </div>
+
+            <!-- LEARN -->
+            <div class="info-box">
+
+                <h3>📖 Learn</h3>
+
+                <p><b>1. for loop with range()</b></p>
+
+<pre>
+for i in range(1, 6):
+    print(i)
+</pre>
+
+                <p>
+                    The <b>for loop</b> repeats a block of code.
+                    The <b>range()</b> function generates numbers in a sequence.
+                </p>
+
+
+                <p><b>2. Modulo (%)</b></p>
+
+<pre>
+number = 8
+
+print(number % 2)
+</pre>
+
+                <p>
+                    The <b>%</b> operator gives the remainder after division.
+                </p>
+
+
+                <p><b>3. if condition</b></p>
+
+<pre>
+number = 8
+
+if number > 5:
+    print("Greater")
+else:
+    print("Smaller")
+</pre>
+
+
+                <p><b>4. Counter</b></p>
+
+<pre>
+count = 0
+
+for i in range(1, 6):
+
+    if i > 3:
+        count = count + 1
+
+print(count)
+</pre>
+
+                <p>
+                    A counter is used to count how many times a condition is true.
+                </p>
+
+
+                <p><b>5. Combining concepts</b></p>
+
+<pre>
+for i in range(1, 6):
+
+    if i > 3:
+        print(i)
+</pre>
+
+                <p>
+                    Multiple concepts can be combined to solve a problem.
+                </p>
+
+            </div>
+
+            <!-- EXAMPLE -->
+            <div class="info-box">
+
+                <h3>💡 Example</h3>
+
+<pre>
+for i in range(1, 6):
+
+    if i % 2 == 0:
+        print(i)
+</pre>
+
+                <p><b>Output:</b></p>
+
+<pre>
+2
+4
+</pre>
+
+            </div>
+
+            <!-- MISSION -->
+            <div class="info-box mission">
+
+                <h3>🎯 Mission</h3>
+
+                <p id="question">
+                    Create a multiplication table of 7 from 1 to 10.
+                </p>
+
+                <p>
+                    Write your Python code in the editor and run it.
+                </p>
+
+            </div>
+
+            <!-- REMEMBER -->
+            <div class="info-box">
+
+                <h3>🧠 Remember</h3>
+
+                <p>
+                    Use the correct loop, condition and operators.
+                    Read the question carefully before writing your code.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE -->
+        <div class="editor-area">
+
+            <h2>💻 Code Editor</h2>
+
+            <textarea id="code" placeholder="Write your Python code here..."></textarea>
+
+            <br>
+
+            <button class="run-btn" onclick="runCode()">
+                ▶ Run Code
+            </button>
+
+            <button class="reset-btn" onclick="resetCode()">
+                ↺ Reset
+            </button>
+
+            <button class="hint-btn" onclick="showHint()">
+                💡 Hint
+            </button>
+
+            <div id="hintBox" class="hint-box"></div>
+
+            <h3>Output</h3>
+
+            <div id="output" class="output"></div>
+
+            <div id="message" class="message"></div>
+
+            <div id="explanation" class="explanation"></div>
+
+            <button id="nextButton" class="next-btn" onclick="nextChallenge()">
+                Next Challenge →
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const challenges = [
+
+            {
+                question: `Create a multiplication table of 7 from 1 to 10.
+
+Print:
+7
+14
+21
+...
+70`,
+
+                answer: `number = 7
+
+for i in range(1, 11):
+    print(number * i)`,
+
+                output: `7
+14
+21
+28
+35
+42
+49
+56
+63
+70`,
+
+                hint: `Store 7 in a variable. Use a for loop with range(1, 11). Multiply the number by the loop variable.`,
+
+                explanation: `A for loop repeats the multiplication for numbers from 1 to 10.`
+            },
+
+
+            {
+                question: `From 1 to 30, print all numbers that are divisible by both 2 and 3.`,
+
+                answer: `for i in range(1, 31):
+
+    if i % 2 == 0 and i % 3 == 0:
+        print(i)`,
+
+                output: `6
+12
+18
+24
+30`,
+
+                hint: `Use range(1, 31). Check two conditions using % and the and operator.`,
+
+                explanation: `A number divisible by both 2 and 3 must satisfy both conditions.`
+            },
+
+
+            {
+                question: `Calculate the product of all numbers from 1 to 5.
+
+Print the final product.`,
+
+                answer: `product = 1
+
+for i in range(1, 6):
+    product = product * i
+
+print(product)`,
+
+                output: `120`,
+
+                hint: `Start product with 1. Use a loop from 1 to 5 and multiply product by each number.`,
+
+                explanation: `The product variable stores the result of multiplication during every loop iteration.`
+            },
+
+
+            {
+                question: `Count the numbers from 1 to 50 that are divisible by 4 but are NOT divisible by 8.`,
+
+                answer: `count = 0
+
+for i in range(1, 51):
+
+    if i % 4 == 0 and i % 8 != 0:
+        count = count + 1
+
+print(count)`,
+
+                output: `6`,
+
+                hint: `Use two conditions: divisible by 4 and not divisible by 8. Increase the counter when both conditions are true.`,
+
+                explanation: `The counter increases only when a number satisfies both conditions.`
+            },
+
+
+            {
+                question: `From 1 to 100, find numbers divisible by both 3 and 5.
+
+Count how many such numbers exist and also calculate their sum.
+
+Print both Count and Sum.`,
+
+                answer: `count = 0
+sum = 0
+
+for i in range(1, 101):
+
+    if i % 3 == 0 and i % 5 == 0:
+        count = count + 1
+        sum = sum + i
+
+print("Count:", count)
+print("Sum:", sum)`,
+
+                output: `Count: 6
+Sum: 315`,
+
+                hint: `Use a counter and a sum variable. Check divisibility by both 3 and 5 using the and operator.`,
+
+                explanation: `The counter stores how many numbers satisfy the condition, while the sum variable stores their total.`
+            }
+
+        ];
+
+
+        let currentChallenge = 0;
+        let score = 0;
+
+
+        function normalizeCode(code) {
+
+            return code
+                .replace(/\r\n/g, "\n")
+                .replace(/\r/g, "\n")
+                .trim();
+
+        }
+
+
+        function loadChallenge() {
+
+            const challenge = challenges[currentChallenge];
+
+            document.getElementById("challengeNumber").textContent =
+                `Challenge: ${currentChallenge + 1} / ${challenges.length}`;
+
+            document.getElementById("question").textContent =
+                challenge.question;
+
+            document.getElementById("score").textContent =
+                `Score: ${score} / 10`;
+
+            document.getElementById("code").value = "";
+
+            document.getElementById("output").textContent = "";
+
+            document.getElementById("message").textContent = "";
+
+            document.getElementById("explanation").style.display = "none";
+
+            document.getElementById("hintBox").style.display = "none";
+
+            document.getElementById("nextButton").style.display = "none";
+
+        }
+
+
+        function runCode() {
+
+            const userCode =
+                document.getElementById("code").value;
+
+            const challenge =
+                challenges[currentChallenge];
+
+            const output =
+                document.getElementById("output");
+
+            const message =
+                document.getElementById("message");
+
+            const explanation =
+                document.getElementById("explanation");
+
+            if (userCode.trim() === "") {
+
+                output.textContent = "";
+
+                message.textContent =
+                    "⚠️ Please write your code first.";
+
+                return;
+
+            }
+
+
+            if (
+                normalizeCode(userCode) ===
+                normalizeCode(challenge.answer)
+            ) {
+
+                output.textContent =
+                    challenge.output;
+
+                message.textContent =
+                    "✅ Correct! Excellent work.";
+
+                message.style.color =
+                    "#00ff66";
+
+                explanation.innerHTML =
+                    `<b>Explanation:</b><br>${challenge.explanation}`;
+
+                explanation.style.display =
+                    "block";
+
+
+                score += 2;
+
+                document.getElementById("score").textContent =
+                    `Score: ${score} / 10`;
+
+                document.getElementById("nextButton").style.display =
+                    "block";
+
+            } else {
+
+                output.textContent = "";
+
+                message.textContent =
+                    "❌ Code does not match the expected solution. Check your code and try again.";
+
+                message.style.color =
+                    "#ff6b6b";
+
+                explanation.style.display =
+                    "none";
+
+            }
+
+        }
+
+
+        function showHint() {
+
+            const challenge =
+                challenges[currentChallenge];
+
+            const hintBox =
+                document.getElementById("hintBox");
+
+            hintBox.textContent =
+                "💡 Hint: " + challenge.hint;
+
+            hintBox.style.display =
+                "block";
+
+        }
+
+
+        function resetCode() {
+
+            document.getElementById("code").value = "";
+
+            document.getElementById("output").textContent = "";
+
+            document.getElementById("message").textContent = "";
+
+            document.getElementById("explanation").style.display =
+                "none";
+
+            document.getElementById("hintBox").style.display =
+                "none";
+
+        }
+
+
+        function nextChallenge() {
+
+            currentChallenge++;
+
+            if (currentChallenge < challenges.length) {
+
+                loadChallenge();
+
+            } else {
+
+                finishLevel15();
+
+            }
+
+        }
+
+
+        function finishLevel15() {
+
+            localStorage.setItem(
+                "level15Completed",
+                "true"
+            );
+
+            alert(
+                "🎉 Congratulations! You completed Level 15!"
+            );
+
+            window.location.href =
+                "complete.html";
+
+        }
+
+
+        loadChallenge();
+
+    </script>
+
+</body>
+
+</html>

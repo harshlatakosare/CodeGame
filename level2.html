@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 2</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+/* HEADER */
+
+header {
+    background: #17243a;
+    padding: 18px;
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: #00ff66;
+}
+
+/* MAIN */
+
+.game-container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+}
+
+.game-area,
+.editor-area {
+    flex: 1;
+}
+
+/* LEFT SIDE */
+
+.game-area h2 {
+    color: #00ff66;
+}
+
+/* INFO BOX */
+
+.info-box {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.info-box h3 {
+    color: #00ff66;
+    margin-top: 0;
+}
+
+/* STATUS */
+
+.status {
+    background: #17243a;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.status span {
+    color: #00ff66;
+    font-weight: bold;
+}
+
+/* CODE EXAMPLE */
+
+pre {
+    background: #0b1220;
+    color: #00ff88;
+    padding: 12px;
+    border-radius: 7px;
+    font-family: monospace;
+    overflow-x: auto;
+}
+
+/* EDITOR */
+
+.editor-area {
+    background: #1b263b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.editor-area h2 {
+    color: #00ff66;
+}
+
+textarea {
+    width: 100%;
+    height: 250px;
+
+    background: #0b1220;
+    color: #00ff88;
+
+    border: 1px solid #34445c;
+    border-radius: 8px;
+
+    padding: 14px;
+
+    font-size: 16px;
+    font-family: monospace;
+
+    resize: vertical;
+}
+
+/* BUTTONS */
+
+button {
+    padding: 12px 18px;
+    margin: 10px 5px 0 0;
+
+    border: none;
+    border-radius: 7px;
+
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.run {
+    background: #20c997;
+}
+
+.reset {
+    background: #ffb703;
+}
+
+.hint {
+    background: #457b9d;
+    color: white;
+}
+
+.next {
+    background: #00ff66;
+    color: #07100a;
+}
+
+/* OUTPUT */
+
+.output-box {
+    background: #0b1220;
+    border: 1px solid #34445c;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+.output-title {
+    color: #00ff66;
+    font-weight: bold;
+}
+
+#output {
+    margin-top: 10px;
+    color: #00ff88;
+    font-family: monospace;
+    white-space: pre-wrap;
+}
+
+/* MESSAGE */
+
+#message {
+    margin-top: 18px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+/* EXPLANATION */
+
+.explanation {
+    background: #17243a;
+    border-left: 4px solid #00ff66;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 7px;
+    line-height: 1.5;
+}
+
+/* COMPLETE */
+
+.complete-box {
+    background: #17243a;
+    border: 2px solid #00ff66;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.complete-box h2 {
+    color: #00ff66;
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    .game-container {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    🐍 CODE GAME — LEVEL 2
+</header>
+
+<div class="game-container">
+
+<!-- ================= LEFT SIDE ================= -->
+
+<div class="game-area">
+
+    <h2>LEVEL 2 — VARIABLES 🧠</h2>
+
+    <div class="status">
+
+        ⭐ Score:
+        <span id="score">0</span> / 10
+
+        &nbsp;&nbsp;&nbsp;
+
+        🏆 Challenge:
+        <span id="challengeNumber">1</span> / 5
+
+    </div>
+
+    <!-- CONCEPT -->
+
+    <div class="info-box">
+
+        <h3>📚 Learn: Variables</h3>
+
+        <p>
+            A variable is used to store a value.
+        </p>
+
+        <p>
+            Python mein variable banane ke liye
+            variable ka naam aur value likhte hain.
+        </p>
+
+        <pre>city = "Delhi"
+country = "India"
+year = 2026</pre>
+
+        <p>
+            Yahan <b>city</b>, <b>country</b> aur
+            <b>year</b> variables hain.
+        </p>
+
+        <p>
+            Variables mein hum different types ki values
+            store kar sakte hain.
+        </p>
+
+    </div>
+
+    <!-- CURRENT QUESTION -->
+
+    <div class="info-box">
+
+        <h3>🎯 Challenge</h3>
+
+        <p id="missionText">
+            Create a variable named age
+            and store the value 18.
+        </p>
+
+    </div>
+
+    <!-- IMPORTANT -->
+
+    <div class="info-box">
+
+        <h3>💡 Remember</h3>
+
+        <p>
+            Python mein assignment ke liye
+            <b>=</b> operator use hota hai.
+        </p>
+
+        <pre>student = "Rahul"</pre>
+
+        <p>
+            Yahan <b>student</b> variable mein
+            <b>"Rahul"</b> text store kiya gaya hai.
+        </p>
+
+        <p>
+            Semicolon <b>;</b> lagana necessary nahi hai.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- ================= RIGHT SIDE ================= -->
+
+<div class="editor-area">
+
+    <h2>💻 PYTHON CODE EDITOR</h2>
+
+    <p>
+        Challenge ka Python code likho:
+    </p>
+
+    <textarea
+        id="code"
+        placeholder='Example:
+city = "Delhi"'></textarea>
+
+    <br>
+
+    <button class="run" onclick="runCode()">
+        ▶ RUN CODE
+    </button>
+
+    <button class="reset" onclick="resetGame()">
+        🔄 RESET
+    </button>
+
+    <button class="hint" onclick="showHint()">
+        💡 HINT
+    </button>
+
+    <!-- OUTPUT -->
+
+    <div class="output-box">
+
+        <div class="output-title">
+            🖥️ OUTPUT
+        </div>
+
+        <div id="output">
+            Output will appear here...
+        </div>
+
+    </div>
+
+    <div id="message"></div>
+
+    <div id="explanation"></div>
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     GAME.JS CONNECTION
+========================= -->
+
+<script src="game.js"></script>
+
+
+<script>
+
+/* =========================
+   CHALLENGES
+========================= */
+
+const challenges = [
+
+    {
+        question:
+        "Create a variable named age and store the value 18.",
+
+        answer:
+        "age = 18",
+
+        output:
+        "age = 18",
+
+        hint:
+        "💡 Create a variable named age and assign the value 18 using the = operator.",
+
+        explanation:
+        "Correct! You created a variable named age and stored the value 18."
+    },
+
+
+    {
+        question:
+        "Create a variable named marks and store the value 90.",
+
+        answer:
+        "marks = 90",
+
+        output:
+        "marks = 90",
+
+        hint:
+        "💡 Create a variable named marks and assign the value 90.",
+
+        explanation:
+        "Great! You created a variable named marks and stored 90 in it."
+    },
+
+
+    {
+        question:
+        "Create a variable named score and store the value 100.",
+
+        answer:
+        "score = 100",
+
+        output:
+        "score = 100",
+
+        hint:
+        "💡 Create a variable named score and assign the value 100 using =.",
+
+        explanation:
+        "Excellent! The score variable now stores the value 100."
+    },
+
+
+    {
+        question:
+        'Create a variable named name and store the text "Harsh".',
+
+        answer:
+        'name = "Harsh"',
+
+        output:
+        'name = "Harsh"',
+
+        hint:
+        '💡 Create a variable named name and store the required text value inside quotation marks.',
+
+        explanation:
+        "Correct! You learned how to store text inside a variable."
+    },
+
+
+    {
+        question:
+        'Create a variable named language and store the text "Python".',
+
+        answer:
+        'language = "Python"',
+
+        output:
+        'language = "Python"',
+
+        hint:
+        '💡 Create a variable named language and store the required text inside quotation marks.',
+
+        explanation:
+        "Excellent! You can now store both numbers and text in variables."
+    }
+
+];
+
+
+let currentChallenge = 0;
+let score = 0;
+let challengeCompleted = false;
+
+
+/* =========================
+   LOAD CHALLENGE
+========================= */
+
+function loadChallenge() {
+
+    challengeCompleted = false;
+
+    const challenge =
+        challenges[currentChallenge];
+
+    document.getElementById("challengeNumber")
+        .innerText = currentChallenge + 1;
+
+    document.getElementById("missionText")
+        .innerText = challenge.question;
+
+    document.getElementById("code").value = "";
+
+    document.getElementById("output")
+        .innerText =
+        "Output will appear here...";
+
+    document.getElementById("message")
+        .innerHTML = "";
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+}
+
+
+/* =========================
+   NORMALIZE CODE
+========================= */
+
+function normalizeCode(code) {
+
+    return code
+        .trim()
+        .replace(/\s+/g, " ");
+
+}
+
+
+/* =========================
+   RUN CODE
+========================= */
+
+function runCode() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const code =
+        normalizeCode(
+            document.getElementById("code").value
+        );
+
+    const expected =
+        normalizeCode(
+            challenge.answer
+        );
+
+
+    /* CHECK */
+
+    if (code === expected) {
+
+        /*
+         * Prevent scoring the same
+         * challenge more than once.
+         */
+
+        if (challengeCompleted) {
+            return;
+        }
+
+        challengeCompleted = true;
+
+        document.getElementById("output")
+            .innerText = challenge.output;
+
+        score += 2;
+
+        document.getElementById("score")
+            .innerText = score;
+
+        document.getElementById("message")
+            .innerHTML =
+            "✅ Correct Answer! 🎉";
+
+        document.getElementById("explanation")
+            .innerHTML = `
+
+            <div class="explanation">
+
+                📚 <b>What you learned:</b>
+
+                <br><br>
+
+                ${challenge.explanation}
+
+            </div>
+
+        `;
+
+
+        /* =========================
+           LAST CHALLENGE
+        ========================= */
+
+        if (
+            currentChallenge ===
+            challenges.length - 1
+        ) {
+
+            showComplete();
+
+            return;
+
+        }
+
+
+        /* =========================
+           NEXT CHALLENGE
+        ========================= */
+
+        document.getElementById("explanation")
+            .innerHTML += `
+
+            <button
+                class="next"
+                onclick="nextChallenge()">
+
+                ➡️ NEXT CHALLENGE
+
+            </button>
+
+        `;
+
+    }
+
+    else {
+
+        document.getElementById("output")
+            .innerText =
+            "No output — code is incorrect.";
+
+        document.getElementById("message")
+            .innerHTML =
+            "❌ Incorrect Answer";
+
+        document.getElementById("explanation")
+            .innerHTML = `
+
+            <div class="explanation">
+
+                💡 <b>Try Again!</b>
+
+                <br><br>
+
+                Check the variable name,
+                value and Python syntax.
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* =========================
+   NEXT CHALLENGE
+========================= */
+
+function nextChallenge() {
+
+    currentChallenge++;
+
+    loadChallenge();
+
+}
+
+
+/* =========================
+   HINT
+========================= */
+
+function showHint() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    document.getElementById("message")
+        .innerHTML =
+        "💡 HINT";
+
+    document.getElementById("explanation")
+        .innerHTML = `
+
+        <div class="explanation">
+
+            ${challenge.hint}
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+function resetGame() {
+
+    document.getElementById("code")
+        .value = "";
+
+    document.getElementById("output")
+        .innerText =
+        "Output will appear here...";
+
+    document.getElementById("message")
+        .innerHTML =
+        "🔄 Challenge Reset";
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+}
+
+
+/* =========================
+   COMPLETE LEVEL 2
+========================= */
+
+function showComplete() {
+
+    /*
+     * Level 2 = 5 challenges
+     * Each challenge = 2 marks
+     * Total = 10 marks
+     */
+
+    completeLevel(2, 10);
+
+    document.getElementById("explanation")
+        .innerHTML = `
+
+        <div class="complete-box">
+
+            <h2>
+                🎉 LEVEL 2 COMPLETE!
+            </h2>
+
+            <p>
+                ⭐ Total Score:
+                <b>${score} / 10</b>
+            </p>
+
+            <p>
+                🐍 You learned Python Variables!
+            </p>
+
+            <p>
+                Next concept:
+                <b>if-else conditions</b>
+            </p>
+
+            <button
+                class="next"
+                onclick="location.href='level3.html'">
+
+                ➡️ NEXT LEVEL
+
+            </button>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+loadChallenge();
+
+</script>
+
+</body>
+
+</html>

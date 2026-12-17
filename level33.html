@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Code Game - Level 33</title>
+
+<script src="game.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+
+header {
+    background: #17243a;
+    color: #00ff66;
+    text-align: center;
+    padding: 18px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.game-container {
+    display: flex;
+    gap: 25px;
+    padding: 25px;
+    max-width: 1400px;
+    margin: auto;
+}
+
+.game-area {
+    flex: 1;
+}
+
+.editor-area {
+    flex: 1;
+    background: #1b263b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+h2,
+h3 {
+    color: #00ff66;
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    background: #17243a;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.info-box {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+pre {
+    background: #0b1220;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.mission {
+    border-left: 5px solid #00ff66;
+    padding-left: 15px;
+}
+
+textarea {
+    width: 100%;
+    height: 300px;
+    background: #0b1220;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    border-radius: 8px;
+    padding: 15px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.run-btn {
+    background: #20c997;
+    color: white;
+}
+
+.reset-btn {
+    background: #ffb703;
+    color: black;
+}
+
+.hint-btn {
+    background: #457b9d;
+    color: white;
+}
+
+.next-btn {
+    background: #00ff66;
+    color: black;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.output {
+    background: #0b1220;
+    border: 1px solid #00ff66;
+    color: #00ff66;
+    padding: 15px;
+    border-radius: 8px;
+    min-height: 80px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+}
+
+.explanation {
+    background: #17243a;
+    padding: 18px;
+    border-radius: 10px;
+    margin-top: 18px;
+    border-left: 5px solid #00ff66;
+}
+
+#message {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+#hint {
+    display: none;
+    background: #17243a;
+    border-left: 5px solid #457b9d;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+}
+
+#nextBtn {
+    display: none;
+}
+
+@media (max-width: 800px) {
+    .game-container {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    CODE GAME — LEVEL 33 🔢
+</header>
+
+<div class="game-container">
+
+<div class="game-area">
+
+<div class="status">
+    <span>
+        Score:
+        <span id="score">0</span> / 10
+    </span>
+
+    <span>
+        Challenge:
+        <span id="challengeNumber">1</span> / 5
+    </span>
+</div>
+
+
+<div class="info-box">
+
+    <h2>LEVEL 33 — NUMPY BASICS 🔢</h2>
+
+    <h3>Concept</h3>
+
+    <p>
+        NumPy is a Python library used for numerical computing.
+        It provides a special array structure called <b>ndarray</b>.
+    </p>
+
+    <p>
+        NumPy arrays can store numerical data in one or more dimensions.
+        They are useful for working with large amounts of numerical data.
+    </p>
+
+</div>
+
+
+<div class="info-box">
+
+    <h3>📚 Learn</h3>
+
+    <p><b>NumPy</b></p>
+
+    <p>
+        NumPy provides arrays that are designed for numerical operations.
+    </p>
+
+    <p><b>ndarray</b></p>
+
+    <p>
+        The main array object provided by NumPy is called
+        <b>ndarray</b>.
+    </p>
+
+    <p><b>1D Array</b></p>
+
+    <p>
+        A one-dimensional array contains values arranged in a single
+        sequence.
+    </p>
+
+    <p><b>2D Array</b></p>
+
+    <p>
+        A two-dimensional array contains rows and columns.
+    </p>
+
+    <p><b>3D Array</b></p>
+
+    <p>
+        A three-dimensional array contains multiple two-dimensional
+        arrays.
+    </p>
+
+    <p>
+        NumPy arrays can be created using the <b>array()</b> function.
+    </p>
+
+</div>
+
+
+<div class="info-box mission">
+
+    <h3>🎯 Mission</h3>
+
+    <p id="missionText">
+        Create and work with basic NumPy arrays.
+    </p>
+
+</div>
+
+
+<div class="info-box">
+
+    <h3>💡 Remember</h3>
+
+    <ul>
+        <li>NumPy is used for numerical computing.</li>
+        <li>The main NumPy array object is called <b>ndarray</b>.</li>
+        <li>Arrays can have one or more dimensions.</li>
+        <li>1D arrays contain a sequence of values.</li>
+        <li>2D arrays contain rows and columns.</li>
+    </ul>
+
+</div>
+
+</div>
+
+
+<div class="editor-area">
+
+<h2>💻 Write Your Python Code</h2>
+
+<textarea
+    id="codeEditor"
+    placeholder="Write your Python code here..."
+></textarea>
+
+<div>
+
+<button class="run-btn" onclick="runCode()">
+    ▶ Run Code
+</button>
+
+<button class="reset-btn" onclick="resetCode()">
+    ↻ Reset
+</button>
+
+<button class="hint-btn" onclick="showHint()">
+    💡 Hint
+</button>
+
+</div>
+
+<div id="hint"></div>
+
+<div id="output" class="output">
+    Output will appear here...
+</div>
+
+<div id="message"></div>
+
+<div id="explanation" class="explanation"></div>
+
+<button
+    id="nextBtn"
+    class="next-btn"
+    onclick="nextChallenge()"
+>
+    Next Challenge →
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+const challenges = [
+
+{
+    question:
+    "Import NumPy and create a 1D array containing 10, 20 and 30. Print the array.",
+
+    answer:
+`import numpy as np
+arr = np.array([10, 20, 30])
+print(arr)`,
+
+    output:
+`[10 20 30]`,
+
+    hint:
+    "Import NumPy using an alias and use the array creation function.",
+
+    explanation:
+    "A 1D NumPy array stores values in a single sequence."
+},
+
+{
+    question:
+    "Create a 2D NumPy array containing two rows: [1, 2] and [3, 4]. Print the array.",
+
+    answer:
+`import numpy as np
+arr = np.array([[1, 2], [3, 4]])
+print(arr)`,
+
+    output:
+`[[1 2]
+ [3 4]]`,
+
+    hint:
+    "A 2D array can be created using two inner lists.",
+
+    explanation:
+    "A 2D NumPy array contains values arranged in rows and columns."
+},
+
+{
+    question:
+    "Create a 3D NumPy array using the values [[1, 2], [3, 4]] and [[5, 6], [7, 8]]. Print the array.",
+
+    answer:
+`import numpy as np
+arr = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])
+print(arr)`,
+
+    output:
+`[[[1 2]
+  [3 4]]
+
+ [[5 6]
+  [7 8]]]`,
+
+    hint:
+    "A 3D array contains multiple 2D arrays.",
+
+    explanation:
+    "A 3D NumPy array contains multiple 2D structures."
+},
+
+{
+    question:
+    "Create a 3 × 3 NumPy array containing only zeros and print it.",
+
+    answer:
+`import numpy as np
+arr = np.zeros((3, 3))
+print(arr)`,
+
+    output:
+`[[0. 0. 0.]
+ [0. 0. 0.]
+ [0. 0. 0.]]`,
+
+    hint:
+    "Use the NumPy function designed to create an array filled with zeros.",
+
+    explanation:
+    "The zeros function creates an array in which every element is zero."
+},
+
+{
+    question:
+    "Create a 2 × 2 NumPy array containing only ones and print it.",
+
+    answer:
+`import numpy as np
+arr = np.ones((2, 2))
+print(arr)`,
+
+    output:
+`[[1. 1.]
+ [1. 1.]]`,
+
+    hint:
+    "Use the NumPy function designed to create an array filled with ones.",
+
+    explanation:
+    "The ones function creates an array in which every element is one."
+}
+
+];
+
+
+let currentChallenge = 0;
+let score = 0;
+
+
+function normalizeCode(code) {
+
+    return code
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .trim()
+        .split("\n")
+        .map(line => line.trimEnd())
+        .join("\n")
+        .trim();
+
+}
+
+
+function loadChallenge() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    document.getElementById("challengeNumber")
+        .textContent = currentChallenge + 1;
+
+    document.getElementById("score")
+        .textContent = score;
+
+    document.getElementById("missionText")
+        .textContent = challenge.question;
+
+    document.getElementById("codeEditor")
+        .value = "";
+
+    document.getElementById("output")
+        .textContent =
+        "Output will appear here...";
+
+    document.getElementById("message")
+        .textContent = "";
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+    document.getElementById("hint")
+        .style.display = "none";
+
+    document.getElementById("nextBtn")
+        .style.display = "none";
+
+}
+
+
+function runCode() {
+
+    const userCode =
+        document.getElementById("codeEditor").value;
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const output =
+        document.getElementById("output");
+
+    const message =
+        document.getElementById("message");
+
+    const explanation =
+        document.getElementById("explanation");
+
+
+    if (
+        normalizeCode(userCode) ===
+        normalizeCode(challenge.answer)
+    ) {
+
+        output.textContent =
+            challenge.output;
+
+        message.textContent =
+            "✅ Correct! Excellent work.";
+
+        message.style.color =
+            "#00ff66";
+
+        explanation.innerHTML =
+            "<h3>Explanation</h3><p>" +
+            challenge.explanation +
+            "</p>";
+
+        score += 2;
+
+        document.getElementById("score")
+            .textContent = score;
+
+        document.getElementById("nextBtn")
+            .style.display = "block";
+
+    } else {
+
+        output.textContent =
+            "Try again. Check your code and syntax.";
+
+        message.textContent =
+            "❌ Your code does not match the expected solution.";
+
+        message.style.color =
+            "#ff4d6d";
+
+        explanation.innerHTML = "";
+    }
+
+}
+
+
+function showHint() {
+
+    const challenge =
+        challenges[currentChallenge];
+
+    const hint =
+        document.getElementById("hint");
+
+    hint.textContent =
+        "💡 Hint: " + challenge.hint;
+
+    hint.style.display =
+        "block";
+
+}
+
+
+function resetCode() {
+
+    document.getElementById("codeEditor")
+        .value = "";
+
+    document.getElementById("output")
+        .textContent =
+        "Output will appear here...";
+
+    document.getElementById("message")
+        .textContent = "";
+
+    document.getElementById("explanation")
+        .innerHTML = "";
+
+    document.getElementById("hint")
+        .style.display = "none";
+
+    document.getElementById("nextBtn")
+        .style.display = "none";
+
+}
+
+
+function nextChallenge() {
+
+    currentChallenge++;
+
+    if (
+        currentChallenge <
+        challenges.length
+    ) {
+
+        loadChallenge();
+
+    } else {
+
+        finishLevel33();
+
+    }
+
+}
+
+
+function finishLevel33() {
+
+    localStorage.setItem(
+        "level33Completed",
+        "true"
+    );
+
+    alert(
+        "🎉 Congratulations! Level 33 Completed!"
+    );
+
+    window.location.href =
+        "complete.html";
+
+}
+
+
+loadChallenge();
+
+</script>
+
+</body>
+</html>
